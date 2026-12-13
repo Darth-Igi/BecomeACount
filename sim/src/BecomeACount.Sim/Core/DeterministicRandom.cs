@@ -16,6 +16,31 @@ public sealed class DeterministicRandom
 
     public static DeterministicRandom FromState(ulong state) => new(state);
 
+    /// <summary>
+    /// Unabhängiger Strom aus Seed und zwei Schlüsseln (SplitMix64-Mischung). Verbraucht keinen anderen Strom;
+    /// der Strom hängt nur von den drei Werten ab (ADR 0004, Abschnitt 7).
+    /// </summary>
+    public static DeterministicRandom Derive(ulong seed, ulong key1, ulong key2)
+    {
+        unchecked
+        {
+            ulong z = Mix(seed + 0x9E3779B97F4A7C15UL);
+            z = Mix((z ^ key1) + 0x9E3779B97F4A7C15UL);
+            z = Mix((z ^ key2) + 0x9E3779B97F4A7C15UL);
+            return new DeterministicRandom(z);
+        }
+    }
+
+    private static ulong Mix(ulong z)
+    {
+        unchecked
+        {
+            z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9UL;
+            z = (z ^ (z >> 27)) * 0x94D049BB133111EBUL;
+            return z ^ (z >> 31);
+        }
+    }
+
     public ulong NextULong()
     {
         unchecked

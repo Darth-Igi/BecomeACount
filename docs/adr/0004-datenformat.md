@@ -1,6 +1,7 @@
 # ADR 0004: Datenformat für Inhalte (Region, Ort, Haus, Person, Recht) und Loader
 
-Datum: 13.12.2026 · Status: angenommen (13.12.2026) · Ticket: T03 · Bezug: ADR 0002, Skills `determinismus`, `historische-quellen`
+Datum: 13.12.2026 · Status: angenommen (13.12.2026), präzisiert durch Nachträge vom 13.12.2026 (Umsetzung T03) ·
+Ticket: T03 · Bezug: ADR 0002, ADR 0006, Skills `determinismus`, `historische-quellen`
 
 ## Kontext
 
@@ -27,7 +28,7 @@ data/
     region.schema.json  ort.schema.json  haus.schema.json  person.schema.json  recht.schema.json
   allgemein/                  regionsübergreifend, z. B. haus-reich, Erzbistum Mainz
     haeuser.json
-  regionen/<region>/          eine Region je Ordner, Ordnername = Id ohne Präfix (wetterau)
+  regionen/<region>/          eine Region je Ordner, Ordnername = Id ohne Präfix (wetterau; Konvention, Nachtrag N5)
     region.json  orte.json  haeuser.json  personen.json  rechte.json
 ```
 
@@ -36,7 +37,8 @@ data/
   { "$schema": "../../schema/ort.schema.json", "format": 1, "art": "orte", "eintraege": [ … ] }
   ```
   `art` ∈ `regionen | orte | haeuser | personen | rechte` bestimmt den Typ, nicht der Dateiname. Weitere Dateien
-  derselben Art sind erlaubt (z. B. `orte-wuestungen.json`). `startpunkte` und `ereignisse` sind für spätere ADRs reserviert.
+  derselben Art sind erlaubt (z. B. `orte-wuestungen.json`). `startpunkte` und `ereignisse` sind für spätere ADRs reserviert
+  (Hülle wird geprüft, Einträge nicht; Nachtrag N6).
 - Der Loader liest alle `*.json` unter `data/` außer `data/schema/`. Andere Dateien (README) werden ignoriert.
 - UTF-8, Byte-Order-Mark wird toleriert. Keine Kommentare, keine nachgestellten Kommas.
 - Schlüssel und Aufzählungswerte deutsch, klein, ASCII (`ergaenzt`, `muehlenbann`); mehrteilige Schlüssel in camelCase
@@ -143,7 +145,7 @@ Ablauf in festen Phasen; jede Phase läuft nur, wenn die vorige keine Fehler hat
 | D050 | Fehler | `oberhaupt` gehört nicht zum Haus |
 | D051 | Fehler | `vater` nicht männlich, `mutter` nicht weiblich |
 | D052 | Fehler | `gestorben` vor `geboren`; Elternteil nicht vor dem Kind geboren |
-| D053 | Fehler | Summe `anteil` je (`art`, Bezug) über 1000 Promille |
+| D053 | Fehler | Summe `anteil` je (`art`, Bezug) über 1000 Promille; gezählt werden nur Rechte, die kein anderes Recht als `oberrecht` nennt (Nachtrag N1) |
 | D054 | Fehler | `oberrecht` hat andere `art` oder anderen Bezug, oder sein `inhaber` ≠ `herr` |
 | D055 | Fehler | `stammsitz` eines Hauses liegt nicht in dessen `region` |
 | W001 | Warnung | `spanne` mit `ergaenzt` ohne `anmerkung` |
@@ -181,15 +183,17 @@ Regeln für Determinismus:
 - **Verweislisten** (`Nachbarorte`, Ehen, Rechte je Ort) werden nach dem Symmetrisieren nach Id sortiert und
   dedupliziert, bevor sie in den Katalog gehen.
 - **Kein `Dictionary`-Iterieren** im Loader für Ergebnisse oder Meldungen. Nachschlagen per Dictionary ist erlaubt,
-  Ausgabe nur über sortierte Listen. Meldungen sind nach (Datei ordinal, JSON-Pfad in Dokumentreihenfolge) sortiert.
+  Ausgabe nur über sortierte Listen. Meldungen sind nach (Datei ordinal, JSON-Pfad, Code, Text) sortiert; Vergleich
+  der JSON-Pfade siehe Nachtrag N3.
 - **Spannen → Startwert**: gleichverteilt in `[min, max]` über einen abgeleiteten Zufallsstrom
   `DeterministicRandom.Derive(seed, Fnv64(stringId), Fnv64(feldname))`. Der Strom hängt nur von Seed, Objekt-Id und
   Feld ab: Ein neu hinzugefügter Ort verschiebt nicht die Startwerte aller anderen. Der Haupt-Zufallsstrom
   `state.Random` wird beim Aufbau nicht verbraucht. (Ob gezogen oder der Mittelwert genommen wird: offene Frage 4 in `docs/design/offene-fragen.md`.)
 - **`ContentHash`**: FNV-1a 64 (`StateHasher`) über die kanonische Form aller simulationsrelevanten Felder des
   Katalogs, Typen in fester Reihenfolge (Region, Ort, Haus, Person, Recht), je Typ nach Id, Felder in Deklarations-
-  reihenfolge. Nicht enthalten sind reine Anzeigetexte und Herkunft (`beschreibung`, `anmerkung`, `nachweis`,
-  `namensformen`), damit Quellenkorrekturen keine Spielstände und Wiederholungen ungültig machen. `SimState` führt
+  reihenfolge. Nicht enthalten sind beschreibende Texte und Herkunft (`beschreibung`, `anmerkung`, `nachweis`,
+  `namensformen`), damit Quellenkorrekturen keine Spielstände und Wiederholungen ungültig machen. Namen
+  (`name`, `vorname`, `beiname`, `bezeichnung`) und die String-Ids **sind** enthalten (Nachtrag N7). `SimState` führt
   `ContentHash` als Feld und nimmt ihn in `ComputeHash()` auf, weil die Simulation statische Angaben (Koordinaten,
   Ortstyp, Rechtsart) direkt aus dem Katalog liest.
 - **Pflichttest**: Dieselben Daten in vertauschter Datei- und Eintragsreihenfolge ergeben denselben `ContentHash`
@@ -354,3 +358,88 @@ behandelt werden. Der Platzhalter `Household` bleibt bis zur Ablösung durch ein
   sind nicht Teil von Format v1 und folgen als additive Erweiterung bzw. eigenes ADR.
 - Rechtsarten sind eine feste Aufzählung, weil jede Art Spiellogik braucht; eine neue Art ist eine Code- und Datenänderung.
 - Mehrere Startjahre je Region sind in v1 nicht vorgesehen (S001); siehe offene Frage 8.
+
+## Nachträge 13.12.2026 (Umsetzung T03)
+
+Präzisierungen nach Umsetzung und QA-Abnahme des Loaders (`docs/qa/T03.md`, Abschnitt 4). Sie halten fest, wie
+der Loader in `sim/src/BecomeACount.Sim/Data/` arbeitet, und ändern keinen Grundsatz dieses ADR. Format bleibt v1.
+
+### N1. D053 und Afterlehen-Ketten
+
+- Die Anteilssumme je (`art`, Bezug) wird nur über Rechte gebildet, die **kein anderes Recht als `oberrecht` nennt**
+  (Blattrechte einer `oberrecht`-Kette). Grund: Lehnsherr und Lehnsmann (bzw. Afterlehnsmann) halten dieselbe Sache
+  zugleich, auf verschiedenen Stufen. Würden beide gezählt, läge jede Lehnskette mit vollem Anteil bei 2000 Promille.
+- Folge: Der `anteil` eines Rechts, das als `oberrecht` genannt wird, geht in **keine** Prüfung ein. Zwei Lücken:
+  1. Oberrecht A (1000) mit Afterlehen B (300), daneben ein freies Recht C (700): Blattsumme B + C = 1000, gültig.
+     Dass A und C zusammen 1700 Promille der obersten Ebene halten, bleibt unbemerkt. Ebenso wird der Teil, den
+     A selbst behält (700), nicht gezählt.
+  2. Oberrecht A (500) mit Afterlehen B (800): Der Lehnsmann hält mehr, als sein Herr verleihen kann.
+- Bewertung: Das ist ein echter Prüfungsmangel, aber heute ohne Wirkung, weil die Wetterau-Daten keine
+  `oberrecht`-Ketten enthalten (Lehen sind dort über `form: lehen` und `herr` beschrieben, z. B.
+  `recht-grundherrschaft-trais`). Er wird wirksam, sobald der `historiker` Afterlehen als eigene Rechte einträgt
+  oder die Simulation Rechte teilt und weiterverleiht.
+- **Vorschlag (nicht umgesetzt, eigener Auftrag an den `sim-programmierer` vor den ersten Daten mit `oberrecht`)**:
+  D053 auf die oberste Ebene umstellen und eine Kettenregel ergänzen. Beides zusammen deckt alle Ebenen ab:
+  - D053 neu: Summe `anteil` je (`art`, Bezug) über alle Rechte **ohne** `oberrecht` (Wurzelrechte) höchstens 1000.
+  - D056 neu (Fehler): Summe `anteil` der Rechte, die dasselbe `oberrecht` nennen, höchstens `anteil` dieses Oberrechts.
+  Bis dahin gilt die Blattregel oben. Die Umstellung ist eine Verschärfung der Prüfung ohne Formatänderung (Version
+  bleibt 1); sie kann bestehende Daten nur dann ablehnen, wenn diese tatsächlich überbucht sind.
+
+### N2. `ehen[].seit`
+
+`ehen[].seit` ist eine `jahresangabe` und wird vollständig geprüft (D012, D014), aber in Format v1 **nicht** in den
+Katalog übernommen: `PersonDef.Ehepartner` enthält nur die Partner-Ids. Es geht damit auch nicht in den `ContentHash`
+ein. Braucht die Simulation das Ehedatum (Erbfolge, Wittum), wird `PersonDef` um ein Feld erweitert; das ist eine
+additive Änderung ohne neue Formatversion, ändert aber den `ContentHash` aller Daten mit Ehedatum.
+
+### N3. Sortierung der Meldungen (QA-Punkte 3 und 4)
+
+„Dokumentreihenfolge“ (Abschnitt 7) ist ohne Positionsangaben aus `JsonDocument` nicht bestimmbar, insbesondere nicht
+die Reihenfolge der Felder in einem Objekt. Verbindlich ist daher die Ordnung nach
+
+1. Datei (relativer Pfad, ordinal),
+2. JSON-Pfad, gliedweise verglichen: Listenindizes numerisch (`[2]` vor `[10]`), Feldnamen ordinal, ein kürzerer
+   Pfad vor seinen Verlängerungen (`$.eintraege[0]` vor `$.eintraege[0].id`),
+3. Code (ordinal),
+4. Meldungstext (ordinal), damit die Ordnung total ist.
+
+Die Ordnung hängt nur vom Inhalt der Meldungen ab, nicht von Datei- oder Eintragsreihenfolge und nicht von der
+Kultur (QA-Test unter `tr-TR`, `de-DE`, `ar-SA`, `sv-SE`). Wird bei mehr als `MaxDiagnostics` Meldungen gekürzt,
+bleiben zuerst Fehler, mit dem Rest Warnungen erhalten; die Ausgabe bleibt in obiger Ordnung. So verdrängen Warnungen
+aus früheren Dateien keine Fehler aus späteren.
+
+### N5. Ordnername der Region ist Konvention
+
+„Ordnername = Id ohne Präfix“ ist eine **Konvention** für die Ablage, keine Prüfung. Es gibt keinen Warnungscode.
+Begründung:
+
+- Der Loader bestimmt den Typ eines Eintrags aus `art` und die Zugehörigkeit eines Ortes aus seinem Feld `region`,
+  nie aus Pfaden (Abschnitt 1). Eine Pfadprüfung wäre die einzige Regel, die vom Ablageort abhängt, und müsste für
+  jede `IDataSource` (Dateisystem, `res://`, später Mods) gleich funktionieren.
+- Der wahrscheinliche Fehlerfall, ein kopierter Regionsordner mit unveränderten Ids, wird bereits durch D030 (doppelte
+  Id) gemeldet. Ein abweichender Ordnername allein hat keine Wirkung auf Katalog, Hash oder Spiel.
+- Die echten Daten halten die Konvention ein (`regionen/wetterau`, `region-wetterau`). Prüfung bei Durchsicht durch
+  den `historiker` bzw. im Review.
+
+### N6. Reservierte Arten `startpunkte` und `ereignisse`
+
+Dateien mit `art` `startpunkte` oder `ereignisse` durchlaufen die Hüllenprüfung (`format` → D002; `art`,
+`eintraege` vorhanden, Liste, nicht leer → D003; doppelte Schlüssel → D016; gültiges JSON → D001). Ihre Einträge
+werden bis zur Formatfestlegung im jeweiligen ADR **nicht** gelesen und nicht geprüft; sie erzeugen keine Meldungen
+und gehen weder in den Katalog noch in den `ContentHash` ein. Das ist eine bewusste, auf diese zwei Arten begrenzte
+Ausnahme vom Grundsatz „Tippfehler nie still ignorieren“. Das ADR, das eine der Arten festlegt, macht ihre Prüfung
+zur Pflicht (Struktur, Herkunft, Verweise wie in Abschnitt 6).
+
+### N7. `ContentHash` umfasst Namen
+
+In den `ContentHash` gehen neben allen simulationsrelevanten Werten auch die String-Ids (`Key`) und die Namen ein:
+`name` (Region, Ort, Haus), `vorname` und `beiname` (Person), `bezeichnung` (Recht). Nicht enthalten bleiben
+`beschreibung`, `anmerkung`, `nachweis`, `namensformen` und alle `quelle`-Angaben.
+
+Grund: Der Kern erzeugt Chronik- und Ereignistexte mit diesen Namen; Wiederholungen und Chronik sollen nach einer
+Namensänderung nicht stillschweigend andere Texte zeigen. Die Wahl ist bewusst streng; ob Namen später aus dem Hash
+herausgenommen werden, entscheidet sich mit Stufe 2 von ADR 0006. Folge nach ADR 0006, Abschnitt 5:
+Eine Namenskorrektur (auch eine reine Schreibweise) ändert den `ContentHash` und macht bestehende Spielstände bis zur
+Stufe 2 des Inhaltsabgleichs unladbar (L021). Das ist mit der Antwort auf offene Frage 12 (13.12.2026: bis zum ersten
+externen Spieltest Ablehnung, danach Abgleich über die String-Ids) so akzeptiert. Korrekturen, die keinen Spielstand
+berühren sollen, gehören in `namensformen` oder `anmerkung`.

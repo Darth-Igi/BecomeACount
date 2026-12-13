@@ -43,6 +43,8 @@ public sealed class SimState
     public List<SimEvent> Events { get; } = new();
     /// <summary>Nächste fortlaufende Ereignis-Id.</summary>
     public long NextEventId { get; set; } = 1;
+    /// <summary>Prüfsumme des geladenen Inhaltskatalogs (0 = keine Inhaltsdaten); siehe ADR 0004.</summary>
+    public ulong ContentHash { get; set; }
 
     /// <summary>Ereignis für den aktuellen Tag anlegen.</summary>
     public void Emit(SimEventType type, int householdId = 0, long value = 0) =>
@@ -52,6 +54,7 @@ public sealed class SimState
     {
         var h = new StateHasher();
         h.Add(Tick).Add(Date.Year).Add(Date.DayOfYear).Add(Random.State).Add(NextEventId);
+        if (ContentHash != 0) h.Add(ContentHash);   // nur mit geladenen Inhaltsdaten, damit ältere Referenzsummen gültig bleiben
         foreach (var household in Households.OrderBy(x => x.Id))
             household.AddToHash(h);
         return h.Value;

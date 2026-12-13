@@ -6,9 +6,9 @@ Der Lead verteilt die Tickets in dieser Reihenfolge; Tickets ohne gegenseitige A
 
 | Ticket | Titel | Agent | hängt ab von | Status |
 |---|---|---|---|---|
-| T01 | Spielkalender und Zinstermine im Kern | sim-programmierer | – | offen |
+| T01 | Spielkalender und Zinstermine im Kern | sim-programmierer | – | fertig |
 | T02 | Determinismus-Harness und CI-Test | sim-programmierer, qa-tester | T01 | teilweise (Spielstand-Test wartet auf Spielstand-ADR) |
-| T03 | Datenformat und Loader für Regionen, Häuser, Orte | sim-architekt, sim-programmierer | – | offen |
+| T03 | Datenformat und Loader für Regionen, Häuser, Orte | sim-architekt, sim-programmierer | – | fertig (ADR 0004, Loader, Wetterau-Daten) |
 | T04 | Godot-Projekt bindet den Kern ein, Zeitsteuerung | godot-programmierer | T01 | offen |
 | T05 | Detailkarte: Gelände, 300 Platzhalter-Gebäude, Kamera | godot-programmierer | T04 | offen |
 | T06 | Regionalkarte (Platzhalter) und Kartenwechsel mit Laden | godot-programmierer | T04 | offen |
@@ -17,6 +17,9 @@ Der Lead verteilt die Tickets in dieser Reihenfolge; Tickets ohne gegenseitige A
 | T09 | Heimatort-Kandidaten in der Wetterau um 1250 | historiker | – | fertig (Trais; Daten folgen mit T03) |
 | T10 | Prototyp-Bericht und Engine-Bestätigung | qa-tester, Lead | T02, T05, T06, T07, T11 | offen |
 | T11 | Lokale Modelle einrichten, TRELLIS.2 gegen Meshy vergleichen | asset-produzent, art-director, Mensch | – | offen |
+| T12 | Startzustand aus Inhaltsdaten (StartStateBuilder, S001–S004) | sim-programmierer, qa-tester | T03 | offen |
+| T13 | Spielstände nach ADR 0006 | sim-programmierer, qa-tester | T12 | offen |
+| T14 | Anteilsprüfung über Afterlehen-Ketten (D053 neu, D056) | sim-programmierer | T03 | offen |
 
 T11 ist in `docs/pipeline/LOKAL-EINRICHTEN.md` beschrieben. Die Installation von ComfyUI und TRELLIS.2 macht der Mensch;
 erst danach läuft T07 mit lokalen Bildern.
@@ -96,3 +99,28 @@ Akzeptanz: `docs/historie/heimatort.md` mit Empfehlung; Daten für den favorisie
 Zusammenfassung aller Messwerte und Erfahrungen; Empfehlung: Engine bestätigen oder ADR 0001 überarbeiten.
 
 Akzeptanz: `docs/qa/prototyp-bericht.md`; der Lead legt ihn dem Menschen zur Entscheidung vor.
+
+## T12 – Startzustand aus Inhaltsdaten
+
+`StartStateBuilder` nach ADR 0004: aus dem `ContentCatalog` und dem Seed den Startzustand einer Partie bauen
+(Orte, Häuser, Personen, Rechte als Zustandsobjekte; Spannen über `Spanne.Sample`), Fehlercodes S001–S004.
+
+Akzeptanz: Tests je S-Code; gleicher Seed und gleiche Daten ergeben gleiche `ComputeHash()`; Wetterau-Daten
+ergeben einen gültigen Startzustand mit Trais als Heimatort.
+
+## T13 – Spielstände
+
+Umsetzungsliste aus ADR 0006: gemeinsame Feldliste für Hash und Spielstand, Befehlswarteschlange im Zustand,
+`CommandCodec`, kanonisches JSON mit gzip, Versionsfeld, Ablehnungsregeln (L-Codes). Schließt den offenen
+Spielstand-Test aus T02 ab.
+
+Akzeptanz: Roundtrip-Test aus T02 grün (50 Jahre, speichern, laden, 50 Jahre, gleiche Prüfsumme, nicht leere
+Warteschlange); Speichern–Laden–Speichern ergibt gleiche Bytes; Negativtest je L-Code; neue Referenzprüfsumme
+in `docs/qa/T02.md` dokumentiert.
+
+## T14 – Anteilsprüfung über Afterlehen-Ketten
+
+Vorschlag aus ADR 0004, Nachtrag N1: D053 zählt nur Rechte ohne `oberrecht`; neuer Fehler D056: Summe der Anteile
+unter einem Oberrecht übersteigt nicht dessen Anteil. Vor den ersten Daten mit `oberrecht` umsetzen.
+
+Akzeptanz: ADR 0004 ergänzt (sim-architekt); Negativtests für überbuchte oberste Ebene und zu großes Afterlehen.

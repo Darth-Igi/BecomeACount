@@ -13,6 +13,9 @@ public sealed class StateHasher
 
     public ulong Value => _hash;
 
+    /// <summary>Stabile 64-Bit-Prüfsumme eines Textes (nie string.GetHashCode verwenden).</summary>
+    public static ulong Fnv64(string text) => new StateHasher().Add(text).Value;
+
     public StateHasher Add(long value)
     {
         unchecked

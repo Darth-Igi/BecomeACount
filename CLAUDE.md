@@ -23,7 +23,7 @@ bleibt er so stehen. Projekt, Namensräume und Dateien heißen `BecomeACount`.
 - Zufall nur über `DeterministicRandom` aus dem Zustand. Nie `System.Random`, `Guid.NewGuid`, `DateTime.Now`.
 - Sammlungen beim Iterieren stabil sortieren (nach Id). Kein `Dictionary`-Iterieren ohne Sortierung.
 - Jede Zustandsänderung durch den Spieler läuft über einen Befehl mit Tick.
-- Neue Zustandsfelder in `ComputeHash()` aufnehmen. `dotnet test sim` muss grün sein.
+- Neue Zustandsfelder in `Write`/`Read` aufnehmen (eine Feldliste für Hash und Spielstand, ADR 0006), `SaveFormat.Version` erhöhen. `dotnet test sim` muss grün sein.
 
 ## Befehle
 

@@ -7,7 +7,7 @@ Der Lead verteilt die Tickets in dieser Reihenfolge; Tickets ohne gegenseitige A
 | Ticket | Titel | Agent | hängt ab von | Status |
 |---|---|---|---|---|
 | T01 | Spielkalender und Zinstermine im Kern | sim-programmierer | – | fertig |
-| T02 | Determinismus-Harness und CI-Test | sim-programmierer, qa-tester | T01 | teilweise (Spielstand-Test wartet auf Spielstand-ADR) |
+| T02 | Determinismus-Harness und CI-Test | sim-programmierer, qa-tester | T01 | fertig |
 | T03 | Datenformat und Loader für Regionen, Häuser, Orte | sim-architekt, sim-programmierer | – | fertig (ADR 0004, Loader, Wetterau-Daten) |
 | T04 | Godot-Projekt bindet den Kern ein, Zeitsteuerung | godot-programmierer | T01 | offen |
 | T05 | Detailkarte: Gelände, 300 Platzhalter-Gebäude, Kamera | godot-programmierer | T04 | offen |
@@ -18,9 +18,10 @@ Der Lead verteilt die Tickets in dieser Reihenfolge; Tickets ohne gegenseitige A
 | T10 | Prototyp-Bericht und Engine-Bestätigung | qa-tester, Lead | T02, T05, T06, T07, T11 | offen |
 | T11 | Lokale Modelle einrichten, TRELLIS.2 gegen Meshy vergleichen | asset-produzent, art-director, Mensch | – | offen |
 | T12 | Startzustand aus Inhaltsdaten (StartStateBuilder, S001–S004) | sim-programmierer, qa-tester | T03 | offen |
-| T13 | Spielstände nach ADR 0006 | sim-programmierer, qa-tester | T12 | offen |
+| T13 | Spielstände nach ADR 0006 | sim-programmierer, qa-tester | T12 | fertig (Nachbesserungen siehe docs/qa/T13.md) |
 | T14 | Anteilsprüfung über Afterlehen-Ketten (D053 neu, D056) | sim-programmierer | T03 | offen |
-| T15 | Keine historische Zukunft im Startzustand (Lebensstand, S003 „nicht lebend“) | sim-programmierer | T12 | offen |
+| T15 | Keine historische Zukunft im Startzustand (Lebensstand, S003 „nicht lebend“) | sim-programmierer | T12 | fertig |
+| T16 | Speichern und Laden im Frontend (Slots, Autosave, Chronik-Modus) | godot-programmierer, ui-programmierer | T13, T04 | offen |
 
 T11 ist in `docs/pipeline/LOKAL-EINRICHTEN.md` beschrieben. Die Installation von ComfyUI und TRELLIS.2 macht der Mensch;
 erst danach läuft T07 mit lokalen Bildern.
@@ -136,3 +137,12 @@ aus Jahreszahlen nach dem Startjahr aus (in Skill `determinismus` bzw. Review-Ch
 
 Akzeptanz: Tests für Tod nach Startjahr (lebt, kein Todesjahr im Zustand), ungeborener Rechtsinhaber (S003);
 Hash-Reflexionstest weiter grün; `dotnet test sim` grün.
+
+## T16 – Speichern und Laden im Frontend
+
+ADR 0006, Abschnitt 10: Dateien, Slots, `.bak`, Autosave und Chronik-Modus (genau ein Stand, kein Zurückladen)
+gehören ins Frontend; der Kern arbeitet nur mit Streams. Schreiben auf die Platte im Hintergrund-Task
+(Messung T13: Schreiben 35–65 ms, Laden 80–160 ms). Lademenü liest nur den Kopf (`SaveFormat.ReadHeader`).
+
+Akzeptanz: Speichern und Laden aus dem Spiel; Prüfsumme in der Anzeige nach Laden gleich; Ablehnungsgründe
+(L-Codes) verständlich angezeigt (Deutsch/Englisch).

@@ -28,8 +28,8 @@ Gleitkomma ist im Frontend (`game/`) erlaubt: Kamera, Animation, Darstellung.
 - **Wahrscheinlichkeit**: `state.Random.ChancePromille(150)` statt `random < 0.15`.
 - **Prozentrechnung**: `wert * promille / 1000` (Reihenfolge: erst multiplizieren, dann teilen; auf Überlauf achten, `long` verwenden).
 - **Rundung**: ganzzahlige Division schneidet ab. Wenn kaufmännisch runden nötig ist: `(a * 2 + b) / (b * 2)`.
-- **Neue Zustandsfelder**: in `ComputeHash()` aufnehmen, sonst bleiben Abweichungen unbemerkt.
-- **Neue Befehle**: unveränderlich (`record`), enthalten alle Parameter, keine Referenzen auf Live-Objekte.
+- **Neue Zustandsfelder**: in `Write(IStateWriter)` und `Read(IStateReader)` des Zustandsobjekts aufnehmen (eine Feldliste für Hash und Spielstand, ADR 0006), dann `SaveFormat.Version` erhöhen und `SaveFormat.StructureFingerprint` neu setzen. Der `StrukturWaechterTests` meldet fehlende Schritte.
+- **Neue Befehle**: unveränderlich (`record`), enthalten alle Parameter, keine Referenzen auf Live-Objekte; mit festem Namen in `CommandCodec` registrieren (sonst lehnt das Speichern ab), `SaveFormat.Version` erhöhen.
 - **Reihenfolge der Systeme** in `Step()` ist Teil des Spieldesigns: nicht umsortieren ohne ADR.
 - **Keine historische Zukunft im Zustand** (ADR 0004, N9; T15): Daten dürfen Jahreszahlen nach dem Startjahr
   enthalten (Tod, Geburt, `seit`). Der Startzustand übernimmt sie nicht als Termin: Wer nach dem Startjahr stirbt,

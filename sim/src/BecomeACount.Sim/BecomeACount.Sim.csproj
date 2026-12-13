@@ -10,4 +10,8 @@
     <Deterministic>true</Deterministic>
   </PropertyGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="BecomeACount.Sim.Tests" />
+  </ItemGroup>
+
 </Project>

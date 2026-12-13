@@ -13,7 +13,7 @@ Ablauf für jedes Ticket:
 1. Spezifikation in `docs/design/` und das Ticket in `docs/backlog/` lesen. Fehlt etwas Wesentliches, abbrechen und die Frage an den Lead melden.
 2. Zuerst Tests in `sim/tests/` schreiben (xUnit), die die Akzeptanzkriterien abbilden.
 3. Umsetzen, bis `dotnet test sim` grün ist.
-4. Neue Zustandsfelder in `ComputeHash()` aufnehmen und den Determinismus-Test laufen lassen.
+4. Neue Zustandsfelder in `Write`/`Read` aufnehmen, `SaveFormat.Version` erhöhen (ADR 0006) und den Determinismus-Test laufen lassen.
 5. Designwerte als benannte Konstanten oder aus `data/`, nie als magische Zahlen. Neue Werte in `docs/design/werte.md` nachtragen.
 
 Regeln: alle aus dem Skill `determinismus`. Keine Godot-Typen im Kern. Keine Ein-/Ausgabe außer über die

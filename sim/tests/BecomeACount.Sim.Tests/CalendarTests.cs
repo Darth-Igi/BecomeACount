@@ -1,5 +1,6 @@
 using BecomeACount.Sim;
 using BecomeACount.Sim.Core;
+using BecomeACount.Sim.Events;
 using Xunit;
 
 namespace BecomeACount.Sim.Tests;
@@ -26,9 +27,28 @@ public class CalendarTests
     public void EinJahrSimulation_EndetAmNeujahr()
     {
         var sim = Simulation.CreatePrototype(1);
-        sim.StepDays(GameDate.DaysPerYear);
+        var ereignisse = new List<SimEvent>();
+        for (int i = 0; i < GameDate.DaysPerYear; i++)
+        {
+            sim.Step();
+            ereignisse.AddRange(sim.LastEvents);
+        }
         Assert.Equal(new GameDate(1251, 1), sim.State.Date);
-        Assert.Contains(sim.State.Log, line => line.Contains("Ernte"));
-        Assert.Contains(sim.State.Log, line => line.Contains("Martini") || line.Contains("Zins"));
+        // Das Log ist nur Debug-Ausgabe (ADR 0006); geprüft werden die Ereignisse.
+        Assert.Single(ereignisse, e => e.Type == SimEventType.ErnteEingefahren);
+        Assert.Single(ereignisse, e => e.Type == SimEventType.ZinsterminFaellig);
+        Assert.Single(ereignisse, e => e.Type == SimEventType.ZinsBezahlt);
     }
+
+    [Fact]
+    public void Log_IstBegrenzt_UndKeinTeilDesZustands()
+    {
+        var sim = Simulation.CreatePrototype(1);
+        ulong vorher = sim.State.ComputeHash();
+        for (int i = 0; i < SimState_LogMax() + 50; i++) sim.State.AddLog("x");
+        Assert.Equal(SimState_LogMax(), sim.State.Log.Count);
+        Assert.Equal(vorher, sim.State.ComputeHash());
+    }
+
+    private static int SimState_LogMax() => World.SimState.LogMaxZeilen;
 }

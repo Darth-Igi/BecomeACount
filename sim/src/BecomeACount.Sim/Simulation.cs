@@ -1,5 +1,6 @@
 using BecomeACount.Sim.Commands;
 using BecomeACount.Sim.Core;
+using BecomeACount.Sim.Data;
 using BecomeACount.Sim.Events;
 using BecomeACount.Sim.World;
 
@@ -9,22 +10,36 @@ namespace BecomeACount.Sim;
 /// Einstiegspunkt der Simulation. Kennt keine Engine, keine Uhrzeit und keinen Zufall
 /// außer <see cref="DeterministicRandom"/>. Das Godot-Frontend ruft <see cref="Step"/>
 /// so oft auf, wie es die eingestellte Spielgeschwindigkeit verlangt.
+/// Hält außer <see cref="State"/> und der Katalogreferenz keinen veränderlichen Zustand (ADR 0006).
 /// </summary>
 public sealed class Simulation
 {
-    private readonly List<ICommand> _pending = new();
-
+    /// <summary>Der gesamte Spielzustand.</summary>
     public SimState State { get; }
 
-    public Simulation(SimState state) => State = state;
+    /// <summary>Geladener Inhaltskatalog (unveränderlich, nicht im Spielstand); null beim Prototyp ohne Inhalte.</summary>
+    public ContentCatalog? Catalog { get; }
+
+    /// <summary>Läuft gerade <see cref="Step"/>? Gespeichert wird nur zwischen zwei Schritten (ADR 0006).</summary>
+    public bool IsStepping { get; private set; }
+
+    /// <summary>Neue Simulation über einem Zustand.</summary>
+    public Simulation(SimState state, ContentCatalog? catalog = null)
+    {
+        State = state;
+        Catalog = catalog;
+    }
 
     /// <summary>Platzhalter-Startzustand für den Prototyp (Start 1250, ein Bauernhaushalt).</summary>
     public static Simulation CreatePrototype(ulong seed)
     {
+        const int prototypStartjahr = 1250;
         var state = new SimState
         {
-            Date = GameDate.Start(1250),
+            Date = GameDate.Start(prototypStartjahr),
             Random = new DeterministicRandom(seed),
+            Seed = seed,
+            Startjahr = prototypStartjahr,
         };
         state.Households.Add(new Household
         {
@@ -39,12 +54,21 @@ public sealed class Simulation
         return new Simulation(state);
     }
 
+    /// <summary>Reiht einen Befehl ein; die Warteschlange bleibt nach (Tick, Sequenz, Einreihungsnummer) sortiert.</summary>
     public void Enqueue(ICommand command)
     {
         if (command.ExecuteAtTick < State.Tick)
             throw new InvalidOperationException("Befehl liegt in der Vergangenheit.");
-        _pending.Add(command);
+        CommandCodec.KeyOf(command);   // nicht speicherbare Befehle schon beim Einreihen ablehnen
+        var queue = State.PendingCommands;
+        var entry = new QueuedCommand(State.NextCommandSerial++, command);
+        int i = queue.Count;
+        while (i > 0 && Vor(entry.Command, queue[i - 1].Command)) i--;   // die Nummer wächst: gleiche Schlüssel bleiben in Einreihungsreihenfolge
+        queue.Insert(i, entry);
     }
+
+    private static bool Vor(ICommand a, ICommand b) =>
+        a.ExecuteAtTick != b.ExecuteAtTick ? a.ExecuteAtTick < b.ExecuteAtTick : a.Sequence < b.Sequence;
 
     /// <summary>
     /// Ereignisse des zuletzt simulierten Tages in stabiler Reihenfolge (nach Id).
@@ -55,30 +79,34 @@ public sealed class Simulation
     /// <summary>Einen Spieltag simulieren.</summary>
     public void Step()
     {
-        State.Events.Clear();
-        foreach (var command in _pending
-                     .Where(c => c.ExecuteAtTick == State.Tick)
-                     .OrderBy(c => c.Sequence)
-                     .ToList())
+        IsStepping = true;
+        try
         {
-            command.Apply(State);
-            _pending.Remove(command);
+            State.Events.Clear();
+            var queue = State.PendingCommands;
+            while (queue.Count > 0 && queue[0].Command.ExecuteAtTick <= State.Tick)
+            {
+                queue[0].Command.Apply(State);
+                queue.RemoveAt(0);
+            }
+
+            KalenderEreignisse();
+
+            foreach (var household in State.Households.OrderBy(h => h.Id))
+            {
+                Verbrauch(household);
+                if (State.Date.DayOfYear == GameDate.Michaelis) Ernte(household);
+                if (State.Date.DayOfYear == GameDate.Martini) Zinstermin(household);
+                Mahnwesen(household);
+            }
+
+            State.Date = State.Date.NextDay();
+            State.Tick++;
         }
-
-        KalenderEreignisse();
-
-        foreach (var household in State.Households.OrderBy(h => h.Id))
-        {
-            Verbrauch(household);
-            if (State.Date.DayOfYear == GameDate.Michaelis) Ernte(household);
-            if (State.Date.DayOfYear == GameDate.Martini) Zinstermin(household);
-            Mahnwesen(household);
-        }
-
-        State.Date = State.Date.NextDay();
-        State.Tick++;
+        finally { IsStepping = false; }
     }
 
+    /// <summary>Mehrere Spieltage simulieren.</summary>
     public void StepDays(int days)
     {
         for (int i = 0; i < days; i++) Step();
@@ -114,7 +142,7 @@ public sealed class Simulation
         long ertrag = (long)household.Morgen * jeMorgen;
         household.GetreideScheffel += ertrag;
         State.Emit(SimEventType.ErnteEingefahren, household.Id, ertrag);
-        State.Log.Add($"{State.Date}: Ernte {ertrag} Scheffel{(missernte ? " (Missernte)" : "")}.");
+        State.AddLog($"{State.Date}: Ernte {ertrag} Scheffel{(missernte ? " (Missernte)" : "")}.");
     }
 
     private void Zinstermin(Household household)
@@ -125,13 +153,13 @@ public sealed class Simulation
             // Offene Schuld läuft bereits: neuer Zins kommt dazu, Stufe und Frist bleiben.
             household.SchuldPfennig += household.ZinsPfennig;
             household.UnbezahlteZinsen++;
-            State.Log.Add($"{State.Date}: Zins zu Martini zur offenen Schuld addiert.");
+            State.AddLog($"{State.Date}: Zins zu Martini zur offenen Schuld addiert.");
         }
         else if (household.Pfennig >= household.ZinsPfennig)
         {
             household.Pfennig -= household.ZinsPfennig;
             State.Emit(SimEventType.ZinsBezahlt, household.Id, household.ZinsPfennig);
-            State.Log.Add($"{State.Date}: Zins zu Martini bezahlt.");
+            State.AddLog($"{State.Date}: Zins zu Martini bezahlt.");
         }
         else
         {
@@ -140,7 +168,7 @@ public sealed class Simulation
             household.Mahnstufe = Mahnstufe.Mahnung;
             household.FristEndeTick = State.Tick + MahnWerte.MahnfristTage;
             State.Emit(SimEventType.Mahnung, household.Id, household.SchuldPfennig);
-            State.Log.Add($"{State.Date}: Zins nicht bezahlt (Mahnstufe {household.UnbezahlteZinsen}).");
+            State.AddLog($"{State.Date}: Zins nicht bezahlt (Mahnstufe {household.UnbezahlteZinsen}).");
         }
     }
 
@@ -153,7 +181,7 @@ public sealed class Simulation
         {
             household.Pfennig -= household.SchuldPfennig;
             State.Emit(SimEventType.ZinsNachgezahlt, household.Id, household.SchuldPfennig);
-            State.Log.Add($"{State.Date}: Schuld nachgezahlt.");
+            State.AddLog($"{State.Date}: Schuld nachgezahlt.");
             household.SchuldPfennig = 0;
             household.Mahnstufe = Mahnstufe.Keine;
             household.FristEndeTick = 0;
@@ -168,14 +196,14 @@ public sealed class Simulation
             household.Mahnstufe = Mahnstufe.Busse;
             household.FristEndeTick = State.Tick + MahnWerte.BussefristTage;
             State.Emit(SimEventType.Busse, household.Id, household.SchuldPfennig);
-            State.Log.Add($"{State.Date}: Buße verhängt.");
+            State.AddLog($"{State.Date}: Buße verhängt.");
         }
         else if (household.Mahnstufe == Mahnstufe.Busse)
         {
             household.Mahnstufe = Mahnstufe.Klage;
             household.FristEndeTick = 0; // weitere Stufen (Lehnsentzug, Fehde) offen
             State.Emit(SimEventType.Klage, household.Id, household.SchuldPfennig);
-            State.Log.Add($"{State.Date}: Klage erhoben.");
+            State.AddLog($"{State.Date}: Klage erhoben.");
         }
     }
 }

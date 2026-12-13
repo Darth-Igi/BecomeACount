@@ -36,6 +36,17 @@ public sealed class HausState
     internal void AddToHash(StateHasher h) => h.Add(Id.Value).Add(Oberhaupt.Value).Add(Stand is { } s ? (long)s : 0);
 }
 
+/// <summary>Lebensstand einer Person zum aktuellen Spielzeitpunkt (Werte ab 1, ADR 0004 N9).</summary>
+public enum Lebensstand
+{
+    /// <summary>Noch nicht geboren (Geburtsjahr nach dem Startjahr).</summary>
+    Ungeboren = 1,
+    /// <summary>Lebt.</summary>
+    Lebt = 2,
+    /// <summary>Tot (Todesjahr höchstens das Startjahr bzw. im Spiel eingetreten).</summary>
+    Tot = 3,
+}
+
 /// <summary>
 /// Person (geladen oder im Spiel geboren). Jahresangaben werden mit ihrem Wert übernommen; Unsicherheitsgrenzen
 /// bleiben im Katalog (vorläufig, ADR 0004).
@@ -48,7 +59,9 @@ public sealed class PersonState
     public Geschlecht Geschlecht { get; init; }
     /// <summary>Geburtsjahr.</summary>
     public int Geboren { get; init; }
-    /// <summary>Todesjahr, 0 = lebt.</summary>
+    /// <summary>Lebensstand; maßgeblich für „lebt / tot / ungeboren“.</summary>
+    public Lebensstand Lebensstand { get; set; } = Lebensstand.Lebt;
+    /// <summary>Todesjahr; nur bei <see cref="Lebensstand.Tot"/> gesetzt, sonst 0 (kein historisches Todesjahr in der Zukunft).</summary>
     public int Gestorben { get; set; }
     /// <summary>Haus (0 = keines).</summary>
     public HausId Haus { get; set; }
@@ -63,12 +76,9 @@ public sealed class PersonState
     /// <summary>Ehepartner, nach Id sortiert.</summary>
     public List<PersonId> Ehepartner { get; } = new();
 
-    /// <summary>Lebt die Person im Jahr <paramref name="jahr"/>? (geboren und nicht vor oder in dem Jahr gestorben)</summary>
-    public bool LebtIm(int jahr) => Geboren <= jahr && (Gestorben == 0 || Gestorben > jahr);
-
     internal void AddToHash(StateHasher h)
     {
-        h.Add(Id.Value).Add((long)Geschlecht).Add(Geboren).Add(Gestorben).Add(Haus.Value).Add(Vater.Value).Add(Mutter.Value)
+        h.Add(Id.Value).Add((long)Geschlecht).Add(Geboren).Add((long)Lebensstand).Add(Gestorben).Add(Haus.Value).Add(Vater.Value).Add(Mutter.Value)
             .Add(Residenz.Value).Add(Stellung is { } s ? (long)s : 0).Add(Ehepartner.Count);
         foreach (var e in Ehepartner) h.Add(e.Value);
     }

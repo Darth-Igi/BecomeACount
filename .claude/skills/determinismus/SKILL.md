@@ -31,6 +31,12 @@ Gleitkomma ist im Frontend (`game/`) erlaubt: Kamera, Animation, Darstellung.
 - **Neue Zustandsfelder**: in `ComputeHash()` aufnehmen, sonst bleiben Abweichungen unbemerkt.
 - **Neue Befehle**: unveränderlich (`record`), enthalten alle Parameter, keine Referenzen auf Live-Objekte.
 - **Reihenfolge der Systeme** in `Step()` ist Teil des Spieldesigns: nicht umsortieren ohne ADR.
+- **Keine historische Zukunft im Zustand** (ADR 0004, N9; T15): Daten dürfen Jahreszahlen nach dem Startjahr
+  enthalten (Tod, Geburt, `seit`). Der Startzustand übernimmt sie nicht als Termin: Wer nach dem Startjahr stirbt,
+  lebt (`Lebensstand.Lebt`, `Gestorben = 0`); wer danach geboren wird, ist `Ungeboren`; Rechte mit späterem `seit`
+  starten inaktiv. Kein System löst Tod, Geburt, Aktivierung oder Ereignis aus einer solchen Jahreszahl aus –
+  ab Spielstart entwickelt sich die Region frei (GDD). Review-Frage: „Liest dieses System ein Jahr aus den
+  Inhaltsdaten, das nach `Startjahr` liegt, und löst daraus etwas aus?“ Wenn ja: ablehnen.
 
 ## Pflichtprüfung
 

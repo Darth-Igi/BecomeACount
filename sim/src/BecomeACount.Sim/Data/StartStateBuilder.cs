@@ -49,6 +49,11 @@ public sealed class StartBuildResult
 /// Baut aus Katalog und Seed den Startzustand (ADR 0004, Abschnitt 7). Meldungen: S001 Startjahr passt nicht zum
 /// Stichjahr, S002 Oberhaupt nicht lebend, S003 Rechtsträger tot, S004 Recht erst später (Warnung); ergänzt
 /// (nicht im ADR): S005 Heimatort unbekannt oder wüst.
+/// <para>
+/// Regel (T15, ADR 0004 N9): Der Startzustand enthält keine historische Zukunft. Todesjahre nach dem Startjahr werden
+/// nicht übernommen (die Person lebt, <c>Gestorben</c> = 0); Geburt nach dem Startjahr ergibt <c>Ungeboren</c>.
+/// Kein System löst etwas aus Jahreszahlen nach dem Startjahr aus; ab Spielstart entwickelt sich die Region frei.
+/// </para>
 /// </summary>
 public static class StartStateBuilder
 {
@@ -68,6 +73,9 @@ public static class StartStateBuilder
                 Err("S001", r.Key, $"Startjahr {jahr} passt nicht zum Stichjahr {r.Stichjahr} der Region (Format v1: ein Stichjahr je Region).");
 
         bool Tot(PersonId p) => p.Value != 0 && catalog.Person(p).Gestorben is { } g && g.Wert <= jahr;
+        bool Ungeboren(PersonId p) => p.Value != 0 && catalog.Person(p).Geboren.Wert > jahr;
+        bool NichtLebend(PersonId p) => Tot(p) || Ungeboren(p);
+        string Grund(PersonId p) => Ungeboren(p) ? $"noch nicht geboren (geboren {catalog.Person(p).Geboren.Wert})" : "schon tot";
 
         // S002: Oberhaupt muss zum Startjahr geboren und noch nicht gestorben sein. Tod im Startjahr zählt als tot.
         foreach (var h in catalog.Haeuser)
@@ -78,13 +86,13 @@ public static class StartStateBuilder
                 else if (Tot(o)) Err("S002", h.Key, $"Oberhaupt {p.Key} ist {jahr} schon tot (gestorben {p.Gestorben!.Value.Wert}).");
             }
 
-        // S003: Inhaber und Herr dürfen keine zum Startjahr toten Personen sein.
+        // S003: Inhaber und Herr dürfen zum Startjahr weder tot noch ungeboren sein (analog S002).
         foreach (var r in catalog.Rechte)
         {
-            if (r.Inhaber.Art == RechtstraegerArt.Person && Tot(new PersonId(r.Inhaber.Value)))
-                Err("S003", r.Key, $"Inhaber {catalog.Person(new PersonId(r.Inhaber.Value)).Key} ist {jahr} schon tot.");
-            if (r.Herr is { Art: RechtstraegerArt.Person } herr && Tot(new PersonId(herr.Value)))
-                Err("S003", r.Key, $"Herr {catalog.Person(new PersonId(herr.Value)).Key} ist {jahr} schon tot.");
+            if (r.Inhaber.Art == RechtstraegerArt.Person && NichtLebend(new PersonId(r.Inhaber.Value)))
+                Err("S003", r.Key, $"Inhaber {catalog.Person(new PersonId(r.Inhaber.Value)).Key} ist {jahr} {Grund(new PersonId(r.Inhaber.Value))}.");
+            if (r.Herr is { Art: RechtstraegerArt.Person } herr && NichtLebend(new PersonId(herr.Value)))
+                Err("S003", r.Key, $"Herr {catalog.Person(new PersonId(herr.Value)).Key} ist {jahr} {Grund(new PersonId(herr.Value))}.");
             if (r.Seit is { } seit && seit.Wert > jahr)
                 diags.Add(new("S004", DiagnosticSeverity.Warnung, DiagFile, "$", r.Key,
                     $"Recht gilt erst seit {seit.Wert}, nach dem Startjahr {jahr}; es startet inaktiv."));
@@ -133,7 +141,8 @@ public static class StartStateBuilder
                 Id = p.Id,
                 Geschlecht = p.Geschlecht,
                 Geboren = p.Geboren.Wert,   // Unsicherheitsgrenzen bleiben im Katalog
-                Gestorben = p.Gestorben?.Wert ?? 0,
+                Lebensstand = p.Geboren.Wert > jahr ? Lebensstand.Ungeboren : Tot(p.Id) ? Lebensstand.Tot : Lebensstand.Lebt,
+                Gestorben = Tot(p.Id) ? p.Gestorben!.Value.Wert : 0,   // Tod nach dem Startjahr nicht übernehmen
                 Haus = p.Haus ?? default,
                 Vater = p.Vater ?? default,
                 Mutter = p.Mutter ?? default,

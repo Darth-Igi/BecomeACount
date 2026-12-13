@@ -43,9 +43,8 @@ public class StartStateBuilderTests
         c.TryGetPerson("person-philipp", out var ph);
         var p = s.Personen[ph.Value - 1];
         Assert.Equal(1225, p.Geboren);
-        Assert.Equal(1270, p.Gestorben);
-        Assert.True(p.LebtIm(1250));
-        Assert.False(p.LebtIm(1270));
+        Assert.Equal(0, p.Gestorben);   // Tod 1270 liegt nach dem Startjahr und kommt nicht in den Zustand
+        Assert.Equal(Lebensstand.Lebt, p.Lebensstand);
         c.TryGetPerson("person-ulrich-1", out var ul);
         c.TryGetPerson("person-adelheid", out var ad);
         Assert.Equal(new[] { ad }, s.Personen[ul.Value - 1].Ehepartner);
@@ -115,6 +114,7 @@ public class StartStateBuilderTests
         Aendert(s => s.Haeuser[0].Oberhaupt = new PersonId(3));
         Aendert(s => s.Haeuser[0].Stand = Stand.Graf);
         Aendert(s => s.Personen[0].Gestorben = 1260);
+        Aendert(s => s.Personen[0].Lebensstand = Lebensstand.Tot);
         Aendert(s => s.Personen[0].Residenz = new OrtId(1));
         Aendert(s => s.Personen[0].Ehepartner.Add(new PersonId(2)));
         Aendert(s => s.Rechte[0].AnteilPromille--);
@@ -201,6 +201,23 @@ public class StartStateBuilderTests
         var r2 = Build(herr);
         Assert.False(r2.Success);
         Assert.Contains(r2.Diagnostics, d => d.Code == "S003" && d.EntryId == "recht-zehnt-trais-b" && d.Message.StartsWith("Herr"));
+    }
+
+    [Fact]
+    public void S003_InhaberOderHerrUngeboren()
+    {
+        // Inhaber des Vogtei-Rechts wird person-konrad (ohne Kinder); Geburt nach dem Startjahr.
+        var files = Valid().Mut(Rechte, "\"inhaber\": \"person-ulrich-1\"", "\"inhaber\": \"person-konrad\"")
+            .Mut(Personen, "\"geboren\": 1200,", "\"geboren\": 1260,");
+        var r = Build(files);
+        Assert.False(r.Success);
+        Assert.Contains(r.Diagnostics, d => d.Code == "S003" && d.EntryId == "recht-vogtei-wetterau" && d.Message.Contains("noch nicht geboren"));
+
+        var herr = Valid().Mut(Rechte, "\"form\": \"pfand\", \"herr\": \"haus-muenzenberg\"", "\"form\": \"pfand\", \"herr\": \"person-konrad\"")
+            .Mut(Personen, "\"geboren\": 1200,", "\"geboren\": 1255,");
+        var r2 = Build(herr);
+        Assert.False(r2.Success);
+        Assert.Contains(r2.Diagnostics, d => d.Code == "S003" && d.EntryId == "recht-zehnt-trais-b" && d.Message.StartsWith("Herr") && d.Message.Contains("noch nicht geboren"));
     }
 
     [Fact]

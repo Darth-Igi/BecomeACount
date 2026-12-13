@@ -72,12 +72,13 @@ public class StartStateQaTests
     }
 
     [Fact]
-    public void Tod_NachDemStartjahr_IstErlaubt_UndDerTodWirdUebernommen()
+    public void Tod_NachDemStartjahr_IstErlaubt_PersonLebt_KeinTodesjahrImZustand()
     {
         var files = Valid().Mut(Personen, "\"geboren\": 1190,", "\"geboren\": 1190, \"gestorben\": 1251,");
         var r = StartStateBuilder.Build(ContentLoader.LoadOrThrow(new InMemoryDataSource(files)), new StartOptions(1, 1250, "ort-trais"));
         Assert.True(r.Success, string.Join("\n", r.Diagnostics));
-        Assert.Contains(r.State!.Personen, p => p.Gestorben == 1251 && p.LebtIm(1250));
+        Assert.DoesNotContain(r.State!.Personen, p => p.Gestorben != 0);
+        Assert.DoesNotContain(r.State.Personen, p => p.Lebensstand == Lebensstand.Tot);
     }
 
     [Fact]
@@ -87,8 +88,8 @@ public class StartStateQaTests
         var r = StartStateBuilder.Build(ContentLoader.LoadOrThrow(new InMemoryDataSource(files)), new StartOptions(1, 1250, "ort-trais"));
         Assert.True(r.Success, string.Join("\n", r.Diagnostics));
         var p = r.State!.Personen.Single(x => x.Geboren == 1260);
-        Assert.False(p.LebtIm(1250));
-        Assert.True(p.LebtIm(1260));
+        Assert.Equal(Lebensstand.Ungeboren, p.Lebensstand);
+        Assert.Equal(0, p.Gestorben);
     }
 
     [Fact]

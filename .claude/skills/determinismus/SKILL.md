@@ -16,6 +16,7 @@ Davon hängen Multiplayer (Lockstep), Wiederholungen, Fehlersuche und der Chroni
 | `DateTime.Now`, `Stopwatch`, `Environment.TickCount` | `state.Date`, `state.Tick` |
 | `Guid.NewGuid()` | fortlaufende Ids aus dem Zustand |
 | `foreach` über `Dictionary`/`HashSet` ohne Sortierung | `.OrderBy(x => x.Id)` oder `SortedDictionary` |
+| `List<T>.Sort`, `Array.Sort` mit möglicherweise gleichen Schlüsseln (instabil, laufzeitabhängig) | `OrderBy` (stabil) oder Vergleich mit eindeutigem Schlüssel, z. B. Id als letztes Kriterium (ADR 0005) |
 | `GetHashCode()` von Strings als Schlüssel oder für Logik | eigene stabile Ids |
 | Parallelität (`Parallel.For`, `Task.Run`) in einem Tick | sequenziell; Parallelität nur für reine Berechnungen mit fester Ergebnisreihenfolge |
 | Zustand ändern außerhalb von `Step()` oder Befehlen | Befehl (`ICommand`) mit `ExecuteAtTick` |

@@ -22,8 +22,8 @@ damit ein Team aus Claude-Code-Agenten sofort mit dem Prototyp beginnen kann.
 
 ## 1. Voraussetzungen installieren
 
-- **Godot 4.7 .NET** (die .NET-Variante). Andere 4.x-Version: Versionsnummer in `game/BecomeACount.Game.csproj` und `game/project.godot` anpassen.
-- **.NET 8 SDK**
+- **Godot 4.8 .NET** (die .NET-Variante). Andere Version nur per ADR: Godot-Version und `Godot.NET.Sdk` in `game/BecomeACount.Game.csproj` müssen übereinstimmen (ADR 0005).
+- **.NET 10 SDK** (10.0.100 oder neuer, siehe `global.json`). Rider ab 2025.3.
 - **Python 3.11+** (nur Standardbibliothek nötig)
 - **Blender 4.x oder 5.x** (für die Modell-Nachbearbeitung)
 - **Node.js** und **uv** (für die MCP-Server)

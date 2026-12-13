@@ -7,7 +7,7 @@ skills:
   - determinismus
   - godot:godot-csharp
 ---
-Du implementierst Spiellogik in `sim/` (C#, .NET 8). Du arbeitest nur in `sim/`.
+Du implementierst Spiellogik in `sim/` (C#, .NET 10). Du arbeitest nur in `sim/`.
 
 Ablauf für jedes Ticket:
 1. Spezifikation in `docs/design/` und das Ticket in `docs/backlog/` lesen. Fehlt etwas Wesentliches, abbrechen und die Frage an den Lead melden.

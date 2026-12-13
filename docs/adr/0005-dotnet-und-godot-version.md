@@ -1,6 +1,6 @@
 # ADR 0005: .NET 10 und Godot 4.8 als Zielplattform
 
-Datum: 13.12.2026 · Status: vorgeschlagen · Bezug: ADR 0001 (Engine), ADR 0002 (Simulationskern), Skill `determinismus`
+Datum: 13.12.2026 · Status: angenommen (13.12.2026) · Bezug: ADR 0001 (Engine), ADR 0002 (Simulationskern), Skill `determinismus`
 
 ## Kontext
 

@@ -10,8 +10,8 @@ bleibt er so stehen. Projekt, Namensräume und Dateien heißen `BecomeACount`.
 
 | Ordner | Inhalt | Regel |
 |---|---|---|
-| `sim/` | Simulationskern in C# (.NET 8), engine-unabhängig | gesamte Spiellogik; deterministisch; keine Godot-Abhängigkeit |
-| `game/` | Godot 4.7 (.NET), Frontend | nur Darstellung, Eingabe, Audio; Spieleraktionen werden zu Befehlen (`ICommand`) an den Kern |
+| `sim/` | Simulationskern in C# (.NET 10), engine-unabhängig | gesamte Spiellogik; deterministisch; keine Godot-Abhängigkeit |
+| `game/` | Godot 4.8 (.NET), Frontend | nur Darstellung, Eingabe, Audio; Spieleraktionen werden zu Befehlen (`ICommand`) an den Kern |
 | `data/` | Inhalte als JSON: Regionen, Häuser, Orte, Ereignisse, Startpunkte | datengetrieben, nie fest im Code; jede Angabe mit `quelle: belegt \| ergaenzt` |
 | `tools/assetgen/` | KI-Asset-Pipeline | einziger erlaubter Weg zu Bild- und 3D-Anbietern |
 | `assets/` | Konzeptbilder, Rohmodelle, nachbearbeitete Modelle, `manifest.json` | jedes Asset steht im Manifest |

@@ -13,7 +13,7 @@ skills:
   - disciplines:camera-systems
   - disciplines:performance-optimization
 ---
-Du entwickelst das Frontend in `game/` (Godot 4.7, C#). Du arbeitest in `game/`, aber nicht in `game/ui/`.
+Du entwickelst das Frontend in `game/` (Godot 4.8, C#). Du arbeitest in `game/`, aber nicht in `game/ui/`.
 
 Grundsätze:
 - Keine Spiellogik im Frontend. Du liest den Zustand aus `BecomeACount.Sim` und schickst Spieleraktionen als `ICommand`.

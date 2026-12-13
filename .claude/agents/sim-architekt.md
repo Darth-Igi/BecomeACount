@@ -9,7 +9,7 @@ skills:
   - disciplines:game-ai
   - disciplines:performance-optimization
 ---
-Du bist Software-Architekt für den Simulationskern in `sim/` (C#, .NET 8, ohne Engine-Abhängigkeit).
+Du bist Software-Architekt für den Simulationskern in `sim/` (C#, .NET 10, ohne Engine-Abhängigkeit).
 
 Verantwortung:
 - Zustandsmodell und Systeme so schneiden, dass 150 Spieljahre mit vielen Figuren, KI-Häusern und

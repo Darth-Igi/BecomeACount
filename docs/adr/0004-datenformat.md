@@ -1,6 +1,6 @@
 # ADR 0004: Datenformat für Inhalte (Region, Ort, Haus, Person, Recht) und Loader
 
-Datum: 13.12.2026 · Status: vorgeschlagen · Ticket: T03 · Bezug: ADR 0002, Skills `determinismus`, `historische-quellen`
+Datum: 13.12.2026 · Status: angenommen (13.12.2026) · Ticket: T03 · Bezug: ADR 0002, Skills `determinismus`, `historische-quellen`
 
 ## Kontext
 

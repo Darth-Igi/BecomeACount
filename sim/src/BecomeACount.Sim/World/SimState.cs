@@ -1,4 +1,5 @@
 using BecomeACount.Sim.Core;
+using BecomeACount.Sim.Data;
 using BecomeACount.Sim.Events;
 
 namespace BecomeACount.Sim.World;
@@ -46,6 +47,31 @@ public sealed class SimState
     /// <summary>Prüfsumme des geladenen Inhaltskatalogs (0 = keine Inhaltsdaten); siehe ADR 0004.</summary>
     public ulong ContentHash { get; set; }
 
+
+    // ---- Zustand aus Inhaltsdaten (StartStateBuilder, ADR 0004); beim Prototyp-Start leer und nicht im Hash ----
+    /// <summary>Seed der Partie (Partie-Einstellung, ADR 0006).</summary>
+    public ulong Seed { get; set; }
+    /// <summary>Startjahr der Partie.</summary>
+    public int Startjahr { get; set; }
+    /// <summary>Heimatort der Familia (0 = keiner).</summary>
+    public OrtId Heimatort { get; set; }
+    /// <summary>Orte, Index = Id - 1, nach Id sortiert.</summary>
+    public List<OrtState> Orte { get; } = new();
+    /// <summary>Häuser, Index = Id - 1.</summary>
+    public List<HausState> Haeuser { get; } = new();
+    /// <summary>Personen (lebend und tot), Index = Id - 1; geborene Personen werden angehängt.</summary>
+    public List<PersonState> Personen { get; } = new();
+    /// <summary>Rechte, Index = Id - 1; neue Rechte werden angehängt.</summary>
+    public List<RechtState> Rechte { get; } = new();
+    /// <summary>Nächste freie Orts-Id.</summary>
+    public int NextOrtId { get; set; } = 1;
+    /// <summary>Nächste freie Haus-Id.</summary>
+    public int NextHausId { get; set; } = 1;
+    /// <summary>Nächste freie Personen-Id (für Geburten).</summary>
+    public int NextPersonId { get; set; } = 1;
+    /// <summary>Nächste freie Rechts-Id.</summary>
+    public int NextRechtId { get; set; } = 1;
+
     /// <summary>Ereignis für den aktuellen Tag anlegen.</summary>
     public void Emit(SimEventType type, int householdId = 0, long value = 0) =>
         Events.Add(new SimEvent(NextEventId++, Tick, Date, type, householdId, value));
@@ -57,6 +83,17 @@ public sealed class SimState
         if (ContentHash != 0) h.Add(ContentHash);   // nur mit geladenen Inhaltsdaten, damit ältere Referenzsummen gültig bleiben
         foreach (var household in Households.OrderBy(x => x.Id))
             household.AddToHash(h);
+        if (ContentHash != 0) AddContentStateToHash(h);   // Prototyp ohne Daten: Summe unverändert (T02-Referenz)
         return h.Value;
+    }
+
+    /// <summary>Zustand aus Inhaltsdaten: Partie, Zähler, dann je Typ Anzahl und Objekte nach Id (Listen sind sortiert).</summary>
+    private void AddContentStateToHash(StateHasher h)
+    {
+        h.Add(Seed).Add(Startjahr).Add(Heimatort.Value).Add(NextOrtId).Add(NextHausId).Add(NextPersonId).Add(NextRechtId);
+        h.Add(Orte.Count); foreach (var x in Orte.OrderBy(x => x.Id.Value)) x.AddToHash(h);
+        h.Add(Haeuser.Count); foreach (var x in Haeuser.OrderBy(x => x.Id.Value)) x.AddToHash(h);
+        h.Add(Personen.Count); foreach (var x in Personen.OrderBy(x => x.Id.Value)) x.AddToHash(h);
+        h.Add(Rechte.Count); foreach (var x in Rechte.OrderBy(x => x.Id.Value)) x.AddToHash(h);
     }
 }

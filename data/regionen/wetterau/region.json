@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/region.schema.json",
+  "format": 1,
+  "art": "regionen",
+  "eintraege": [
+    {
+      "id": "region-wetterau",
+      "name": "Wetterau",
+      "stichjahr": 1250,
+      "beschreibung": "Nördliche Wetterau um 1250: Kernraum der Reichsministerialen von Münzenberg zwischen Butzbach, Lich, Hungen und Laubach, mit der Burg Münzenberg, dem Zisterzienserkloster Arnsburg und dem Wettertal. Ulrich II. von Münzenberg ist der letzte Mann seines Hauses; sein Tod 1255 löst die Münzenberger Erbteilung aus.",
+      "quelle": "ergaenzt",
+      "nachweis": [
+        {
+          "art": "lexikon",
+          "titel": "Münzenberg, Herren von. In: Neue Deutsche Biographie 18",
+          "autor": "Dieter Rübsamen",
+          "erscheinungsjahr": 1997,
+          "fundstelle": "S. 551–552",
+          "url": "https://www.deutsche-biographie.de/gnd119295091.html"
+        }
+      ],
+      "anmerkung": "Die Landschaft Wetterau und der Münzenberger Besitzraum sind belegt (NDB). Zuschnitt der Spielregion und Stichjahr sind Festlegungen des Projekts (GDD: Start 1250). Eine Kartenausdehnung (ausdehnung) ist bewusst noch nicht gesetzt, weil sie eine Designentscheidung ist (siehe offene Fragen)."
+    }
+  ]
+}

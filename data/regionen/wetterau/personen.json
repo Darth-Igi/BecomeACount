@@ -1,0 +1,413 @@
+{
+  "$schema": "../../schema/person.schema.json",
+  "format": 1,
+  "art": "personen",
+  "eintraege": [
+    {
+      "id": "person-ulrich-1-muenzenberg",
+      "vorname": "Ulrich",
+      "beiname": "I. von Münzenberg",
+      "haus": "haus-muenzenberg",
+      "geschlecht": "m",
+      "geboren": {
+        "wert": 1180,
+        "unsicher": true,
+        "fruehestens": 1165,
+        "spaetestens": 1190,
+        "quelle": "ergaenzt",
+        "anmerkung": "Geschätzt aus der ersten Erwähnung 1211."
+      },
+      "gestorben": {
+        "wert": 1240,
+        "unsicher": true,
+        "fruehestens": 1239,
+        "spaetestens": 1240,
+        "quelle": "ergaenzt",
+        "anmerkung": "NDB: erwähnt 1211–1239. Tod 1239/40 erschlossen."
+      },
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "lexikon",
+          "titel": "Münzenberg, Herren von. In: Neue Deutsche Biographie 18",
+          "autor": "Dieter Rübsamen",
+          "erscheinungsjahr": 1997,
+          "fundstelle": "S. 551–552",
+          "url": "https://www.deutsche-biographie.de/gnd119295091.html"
+        }
+      ],
+      "anmerkung": "Verstorben; nur für die Abstammung der Erben von 1255 (Ulrich II. und seine Schwestern) geführt. Ehefrau nicht ermittelt, daher keine Mutter bei den Kindern."
+    },
+    {
+      "id": "person-ulrich-2-muenzenberg",
+      "vorname": "Ulrich",
+      "beiname": "II. von Münzenberg",
+      "haus": "haus-muenzenberg",
+      "geschlecht": "m",
+      "geboren": {
+        "wert": 1210,
+        "unsicher": true,
+        "fruehestens": 1200,
+        "spaetestens": 1215,
+        "quelle": "ergaenzt",
+        "anmerkung": "Geschätzt aus der ersten Erwähnung 1231."
+      },
+      "vater": "person-ulrich-1-muenzenberg",
+      "stellung": "oberhaupt",
+      "residenz": "ort-muenzenberg",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "lexikon",
+          "titel": "Münzenberg, Herren von. In: Neue Deutsche Biographie 18",
+          "autor": "Dieter Rübsamen",
+          "erscheinungsjahr": 1997,
+          "fundstelle": "S. 551–552 (erwähnt 1231–1255, letzter Mann des Hauses)",
+          "url": "https://www.deutsche-biographie.de/gnd119295091.html"
+        },
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Nr. 57 (April 1250), S. 40: Ulrich von Münzenberg bestätigt eine Schenkung",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=50"
+        }
+      ],
+      "anmerkung": "Historisch gestorben 1255 ohne Sohn; gestorben ist bewusst nicht gesetzt, weil die Daten den Stand 1250 beschreiben und der Erbfall nach GDD frei ist (offene Fragen 10 und 15). Ehefrau nicht ermittelt."
+    },
+    {
+      "id": "person-adelheid-muenzenberg",
+      "vorname": "Adelheid",
+      "beiname": "von Münzenberg",
+      "haus": "haus-hanau",
+      "geschlecht": "w",
+      "geboren": {
+        "wert": 1225,
+        "unsicher": true,
+        "fruehestens": 1215,
+        "spaetestens": 1230,
+        "quelle": "ergaenzt",
+        "anmerkung": "Geschätzt aus der Heirat 1243/45."
+      },
+      "vater": "person-ulrich-1-muenzenberg",
+      "stellung": "familie",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "fachliteratur",
+          "titel": "Hanau (mit H.-Lichtenberg und H.-Münzenberg) (A). In: Höfe und Residenzen im spätmittelalterlichen Reich. Grafen und Herren (Residenzenforschung 15.IV)",
+          "autor": "Uta Löwenstein",
+          "erscheinungsjahr": 2012,
+          "fundstelle": "S. 550 (eine von sieben Erbtöchtern; Heirat 1243/45; 1273 aus der Ministerialität entlassen)",
+          "url": "https://adw-goe.de/fileadmin/forschungsprojekte/resikom/dokumente/pdfs/HBIV/A_B_C_Hanau.pdf"
+        },
+        {
+          "art": "wikipedia",
+          "titel": "Münzenberger Erbschaft. In: Wikipedia (Schwestern Ulrichs II., nach Demandt 1972 und Löwenstein 2014)",
+          "url": "https://de.wikipedia.org/wiki/M%C3%BCnzenberger_Erbschaft"
+        }
+      ],
+      "anmerkung": "Im Haus des Ehemanns geführt; der Erbanspruch auf Münzenberg ergibt sich aus vater. Rechtlich Reichsministerialin bis zur Freilassung 1273."
+    },
+    {
+      "id": "person-isengard-muenzenberg",
+      "vorname": "Isengard",
+      "beiname": "von Münzenberg",
+      "haus": "haus-falkenstein",
+      "geschlecht": "w",
+      "geboren": {
+        "wert": 1222,
+        "unsicher": true,
+        "fruehestens": 1210,
+        "spaetestens": 1232,
+        "quelle": "ergaenzt",
+        "anmerkung": "Geschätzt: Tochter Ulrichs I. (gest. 1239/40), Mutter von Söhnen, die 1266/70 handeln."
+      },
+      "vater": "person-ulrich-1-muenzenberg",
+      "stellung": "familie",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "fachliteratur",
+          "titel": "Falkenstein (B). In: Höfe und Residenzen im spätmittelalterlichen Reich. Grafen und Herren (Residenzenforschung 15.IV)",
+          "autor": "Sven Rabeler",
+          "erscheinungsjahr": 2012,
+          "fundstelle": "S. 415 (Isengard mit Philipp I. von Falkenstein verheiratet)",
+          "url": "https://adw-goe.de/fileadmin/forschungsprojekte/resikom/dokumente/pdfs/HBIV/A_B_C_Falkenstein.pdf"
+        }
+      ],
+      "anmerkung": "Im Haus des Ehemanns geführt; Erbanspruch über vater."
+    },
+    {
+      "id": "person-philipp-1-falkenstein",
+      "vorname": "Philipp",
+      "beiname": "I. von Falkenstein",
+      "haus": "haus-falkenstein",
+      "geschlecht": "m",
+      "geboren": {
+        "wert": 1205,
+        "unsicher": true,
+        "fruehestens": 1195,
+        "spaetestens": 1213,
+        "quelle": "ergaenzt",
+        "anmerkung": "Geschätzt: nennt sich spätestens 1233 nach der Burg Falkenstein."
+      },
+      "ehen": [
+        {
+          "partner": "person-isengard-muenzenberg",
+          "seit": {
+            "wert": 1240,
+            "unsicher": true,
+            "fruehestens": 1228,
+            "spaetestens": 1248,
+            "quelle": "ergaenzt",
+            "anmerkung": "Heiratsjahr nicht ermittelt; vor der Geburt der Söhne angesetzt."
+          }
+        }
+      ],
+      "stellung": "oberhaupt",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "fachliteratur",
+          "titel": "Falkenstein (A). In: Höfe und Residenzen im spätmittelalterlichen Reich. Grafen und Herren (Residenzenforschung 15.IV)",
+          "autor": "Sven Rabeler",
+          "erscheinungsjahr": 2012,
+          "fundstelle": "S. 413 (= Philipp IV. von Bolanden; Reichstruchsess 1246–1253; Kämmereramt 1257; gest. 1270/72)",
+          "url": "https://adw-goe.de/fileadmin/forschungsprojekte/resikom/dokumente/pdfs/HBIV/A_B_C_Falkenstein.pdf"
+        },
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Nr. 81 (Jan. 1259), S. 54; Nr. 125 (8.3.1270), S. 79",
+          "url": "https://mdz-nbn-resolving.de/details:bsb11697662"
+        }
+      ],
+      "anmerkung": "1250 Reichstruchsess (Hofamt am Königshof; als Recht in Format v1 nicht abbildbar, siehe offene Fragen). Historisch gestorben 1270/72; gestorben bewusst nicht gesetzt."
+    },
+    {
+      "id": "person-philipp-2-falkenstein",
+      "vorname": "Philipp",
+      "beiname": "II. von Falkenstein",
+      "haus": "haus-falkenstein",
+      "geschlecht": "m",
+      "geboren": {
+        "wert": 1244,
+        "unsicher": true,
+        "fruehestens": 1235,
+        "spaetestens": 1250,
+        "quelle": "ergaenzt",
+        "anmerkung": "Geschätzt: handelt 1270 als mündiger Sohn, erste Teilung 1266/71."
+      },
+      "vater": "person-philipp-1-falkenstein",
+      "mutter": "person-isengard-muenzenberg",
+      "stellung": "familie",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "fachliteratur",
+          "titel": "Falkenstein (A und B). In: Höfe und Residenzen im spätmittelalterlichen Reich. Grafen und Herren (Residenzenforschung 15.IV)",
+          "autor": "Sven Rabeler",
+          "erscheinungsjahr": 2012,
+          "fundstelle": "S. 413, 415 (Söhne Philipps I.: Philipp II., gest. 1293; Werner I.)",
+          "url": "https://adw-goe.de/fileadmin/forschungsprojekte/resikom/dokumente/pdfs/HBIV/A_B_C_Falkenstein.pdf"
+        },
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Nr. 125 (8.3.1270), S. 79: Zustimmung der Kinder Philipp und Wernher",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=89"
+        }
+      ],
+      "anmerkung": "Mutterschaft Isengards nicht ausdrücklich belegt, aber naheliegend, weil die Söhne das Münzenberger Erbe fortführen. Ob er 1250 schon geboren war, ist unsicher. Historisch gestorben 1293."
+    },
+    {
+      "id": "person-werner-1-falkenstein",
+      "vorname": "Werner",
+      "beiname": "I. von Falkenstein",
+      "haus": "haus-falkenstein",
+      "geschlecht": "m",
+      "geboren": {
+        "wert": 1246,
+        "unsicher": true,
+        "fruehestens": 1235,
+        "spaetestens": 1250,
+        "quelle": "ergaenzt",
+        "anmerkung": "Geschätzt wie bei seinem Bruder Philipp II."
+      },
+      "vater": "person-philipp-1-falkenstein",
+      "mutter": "person-isengard-muenzenberg",
+      "stellung": "familie",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "fachliteratur",
+          "titel": "Falkenstein (A und B). In: Höfe und Residenzen im spätmittelalterlichen Reich. Grafen und Herren (Residenzenforschung 15.IV)",
+          "autor": "Sven Rabeler",
+          "erscheinungsjahr": 2012,
+          "fundstelle": "S. 413, 415 (Werner I., gest. 1298/1300; Linie Lich)",
+          "url": "https://adw-goe.de/fileadmin/forschungsprojekte/resikom/dokumente/pdfs/HBIV/A_B_C_Falkenstein.pdf"
+        },
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Nr. 125 (8.3.1270), S. 79: Zustimmung der Kinder Philipp und Wernher",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=89"
+        }
+      ],
+      "anmerkung": "Mutterschaft wie bei Philipp II. erschlossen. Historisch gestorben 1298/1300."
+    },
+    {
+      "id": "person-reinhard-1-hanau",
+      "vorname": "Reinhard",
+      "beiname": "I. von Hanau",
+      "haus": "haus-hanau",
+      "geschlecht": "m",
+      "geboren": {
+        "wert": 1225,
+        "unsicher": true,
+        "fruehestens": 1215,
+        "spaetestens": 1230,
+        "quelle": "ergaenzt",
+        "anmerkung": "Wikipedia: um 1225. Die Erbteilung von 1234 blieb unvollzogen, was zu einem Minderjährigen passt."
+      },
+      "ehen": [
+        {
+          "partner": "person-adelheid-muenzenberg",
+          "seit": {
+            "wert": 1244,
+            "unsicher": true,
+            "fruehestens": 1243,
+            "spaetestens": 1245,
+            "quelle": "belegt",
+            "nachweis": [
+              {
+                "art": "fachliteratur",
+                "titel": "Hanau (A). In: Höfe und Residenzen im spätmittelalterlichen Reich. Grafen und Herren",
+                "autor": "Uta Löwenstein",
+                "erscheinungsjahr": 2012,
+                "fundstelle": "S. 550"
+              }
+            ]
+          }
+        }
+      ],
+      "stellung": "oberhaupt",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "fachliteratur",
+          "titel": "Hanau (mit H.-Lichtenberg und H.-Münzenberg) (A). In: Höfe und Residenzen im spätmittelalterlichen Reich. Grafen und Herren (Residenzenforschung 15.IV)",
+          "autor": "Uta Löwenstein",
+          "erscheinungsjahr": 2012,
+          "fundstelle": "S. 550 (Heirat 1243/45; 1269 Mainzer Truchsessenamt; 1275 Landvogt in der Wetterau)",
+          "url": "https://adw-goe.de/fileadmin/forschungsprojekte/resikom/dokumente/pdfs/HBIV/A_B_C_Hanau.pdf"
+        },
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Urkunde Juli 1277, S. 103 (nobilis vir, Reitersiegel)",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=113"
+        }
+      ],
+      "anmerkung": "Historisch gestorben 1281 (Wikipedia); gestorben bewusst nicht gesetzt."
+    },
+    {
+      "id": "person-konrad-trais",
+      "vorname": "Konrad",
+      "beiname": "Vogt von Trais",
+      "haus": "haus-trais",
+      "geschlecht": "m",
+      "geboren": {
+        "wert": 1215,
+        "unsicher": true,
+        "fruehestens": 1200,
+        "spaetestens": 1228,
+        "quelle": "ergaenzt",
+        "anmerkung": "Geschätzt: 1250 mündiger Bürge mit erwachsenen bzw. heranwachsenden Kindern."
+      },
+      "stellung": "vogt",
+      "residenz": "ort-trais",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Nr. 56 (6.4.1250), S. 39 f.: Cunradus advocatus de Treise als Bürge",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=49"
+        },
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Nr. 80 (25.1.1259), S. 53 f., Zeuge (OCR „Dreise“, am Scan prüfen)",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=63"
+        }
+      ],
+      "anmerkung": "Ein „Cunradus advocatus de Treise“ ist noch 1287 Zeuge (Baur S. 143); ob derselbe oder ein gleichnamiger Sohn, ist offen. Ehefrau nicht ermittelt."
+    },
+    {
+      "id": "person-elisabeth-trais",
+      "vorname": "Elisabeth",
+      "beiname": "von Trais",
+      "haus": "haus-trais",
+      "geschlecht": "w",
+      "geboren": {
+        "wert": 1232,
+        "unsicher": true,
+        "fruehestens": 1220,
+        "spaetestens": 1238,
+        "quelle": "ergaenzt",
+        "anmerkung": "Geschätzt: hat 1272 einen Sohn, der Mönch in Arnsburg ist."
+      },
+      "vater": "person-konrad-trais",
+      "stellung": "familie",
+      "residenz": "ort-trais",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "S. 212, Regest 13.12.1272: Tochter des Vogts zu Trais schenkt Güter in Ober-Hörgern an Arnsburg",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=222"
+        }
+      ],
+      "anmerkung": "Belegt als Tochter „des Advokaten zu Treise“, Schwester des Ritters Wernher; Schwester verheiratet mit Gerhard von Huftersheim; Sohn Konrad Mönch in Arnsburg. Der Name des Vaters steht nicht in der Urkunde; Konrad ist erschlossen. Ehemann nicht ermittelt; um 1250 vermutlich verheiratet oder vor der Heirat."
+    },
+    {
+      "id": "person-wernher-trais",
+      "vorname": "Wernher",
+      "beiname": "von Trais",
+      "haus": "haus-trais",
+      "geschlecht": "m",
+      "geboren": {
+        "wert": 1240,
+        "unsicher": true,
+        "fruehestens": 1228,
+        "spaetestens": 1249,
+        "quelle": "ergaenzt",
+        "anmerkung": "Geschätzt: 1272 Ritter, 1293 noch als Richter tätig."
+      },
+      "vater": "person-konrad-trais",
+      "stellung": "familie",
+      "residenz": "ort-trais",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "S. 212 (Regest 13.12.1272, Ritter Wernher); S. 217 (Nr. 124, 18.12.1293, Richter zu Kaichen)",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=227"
+        }
+      ],
+      "anmerkung": "Bruder Elisabeths, Sohn „des Advokaten zu Treise“; Konrad als Vater erschlossen. Dass der Ritter von 1272 und der Richter von 1293 dieselbe Person sind, ist wahrscheinlich, aber nicht gesichert."
+    }
+  ]
+}

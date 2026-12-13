@@ -1,0 +1,46 @@
+{
+  "$schema": "../schema/haus.schema.json",
+  "format": 1,
+  "art": "haeuser",
+  "eintraege": [
+    {
+      "id": "haus-reich",
+      "name": "Das Reich (König)",
+      "typ": "reich",
+      "beschreibung": "König und Reich als Lehns- und Dienstherr der Reichsministerialen. Um 1250 Ende der Stauferzeit (Tod Friedrichs II.), danach Interregnum. Kulisse ohne direkte Interaktion.",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "lexikon",
+          "titel": "Münzenberg, Herren von. In: Neue Deutsche Biographie 18",
+          "autor": "Dieter Rübsamen",
+          "erscheinungsjahr": 1997,
+          "fundstelle": "S. 551–552 (Münzenberger als Reichsministerialen der Salier- und Stauferzeit)",
+          "url": "https://www.deutsche-biographie.de/gnd119295091.html"
+        }
+      ],
+      "anmerkung": "Kulisse nach GDD (Reichsebene). Als Haus nötig, damit dienstherr der Reichsministerialen (Münzenberg, Falkenstein) auf ein Ziel verweist."
+    },
+    {
+      "id": "haus-fulda",
+      "name": "Abtei Fulda",
+      "typ": "geistlich",
+      "beschreibung": "Reichsabtei Fulda. Hält in der nördlichen Wetterau alte Besitz- und Kirchenrechte, die sie als Lehen ausgibt, u. a. an der Kirche zu Trais und am Hof Eberstadt.",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Nr. 126 (18.8.1270), S. 79: Abt und Konvent von Fulda billigen Verkauf des fuldischen Lehens Eberstadt",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=89"
+        },
+        {
+          "art": "lexikon",
+          "titel": "Trais, Wetteraukreis. In: Historisches Ortslexikon Hessen (LAGIS), Abschnitt Patronat",
+          "url": "https://lagis.hessen.de/de/orte/historisches-ortslexikon/alle-eintraege/12105_trais"
+        }
+      ]
+    }
+  ]
+}

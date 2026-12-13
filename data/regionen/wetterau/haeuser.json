@@ -1,0 +1,165 @@
+{
+  "$schema": "../../schema/haus.schema.json",
+  "format": 1,
+  "art": "haeuser",
+  "eintraege": [
+    {
+      "id": "haus-muenzenberg",
+      "name": "Herren von Münzenberg",
+      "typ": "geschlecht",
+      "stand": "herr",
+      "region": "region-wetterau",
+      "stammsitz": "ort-muenzenberg",
+      "oberhaupt": "person-ulrich-2-muenzenberg",
+      "dienstherr": "haus-reich",
+      "beschreibung": "Bedeutendstes Reichsministerialengeschlecht der nördlichen Wetterau (Hagen-Arnsburg-Münzenberg), mit grafengleicher Stellung: Besitz zwischen Butzbach, Lich, Hungen und Laubach, dazu Assenheim, Königstein und Gebiete an der unteren Nidda. Seit dem Thronstreit und der neuen Reichslandvogtei im Niedergang. 1250 lebt nur noch Ulrich II. als Mann des Hauses; die Erben sind seine Schwestern und deren Ehemänner.",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "lexikon",
+          "titel": "Münzenberg, Herren von. In: Neue Deutsche Biographie 18",
+          "autor": "Dieter Rübsamen",
+          "erscheinungsjahr": 1997,
+          "fundstelle": "S. 551–552",
+          "url": "https://www.deutsche-biographie.de/gnd119295091.html"
+        },
+        {
+          "art": "fachliteratur",
+          "titel": "Falkenstein (B). In: Höfe und Residenzen im spätmittelalterlichen Reich. Grafen und Herren (Residenzenforschung 15.IV)",
+          "autor": "Sven Rabeler",
+          "erscheinungsjahr": 2012,
+          "fundstelle": "S. 415 (Erbfall 1255, sechs erbberechtigte Schwestern)",
+          "url": "https://adw-goe.de/fileadmin/forschungsprojekte/resikom/dokumente/pdfs/HBIV/A_B_C_Falkenstein.pdf"
+        }
+      ],
+      "anmerkung": "Stand „herr“ ist eine vorläufige Einstufung (offene Frage 5): rechtlich unfreie Reichsministerialen, tatsächlich aber Burg, Gericht und Vogteien wie ein Herr. Die Unfreiheit drückt dienstherr haus-reich aus."
+    },
+    {
+      "id": "haus-falkenstein",
+      "name": "Herren von Falkenstein",
+      "typ": "geschlecht",
+      "stand": "herr",
+      "region": "region-wetterau",
+      "oberhaupt": "person-philipp-1-falkenstein",
+      "dienstherr": "haus-reich",
+      "beschreibung": "Linie der Reichsministerialen von Bolanden, seit spätestens 1233 nach der Burg Falkenstein am Donnersberg benannt. Philipp I. ist mit Isengard von Münzenberg verheiratet und erscheint 1246–1253 als Reichstruchsess; König Richard von Cornwall vergibt ihm 1257 das Reichskämmereramt. Nach 1255 verlagert das Haus seinen Schwerpunkt in die Wetterau und erwirbt bis 1285/86 fünf Sechstel des Münzenberger Erbes. Grafenerhebung 1397.",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "fachliteratur",
+          "titel": "Falkenstein (A und B). In: Höfe und Residenzen im spätmittelalterlichen Reich. Grafen und Herren (Residenzenforschung 15.IV)",
+          "autor": "Sven Rabeler",
+          "erscheinungsjahr": 2012,
+          "fundstelle": "S. 412–418",
+          "url": "https://adw-goe.de/fileadmin/forschungsprojekte/resikom/dokumente/pdfs/HBIV/A_B_C_Falkenstein.pdf"
+        },
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Nr. 81 (Jan. 1259), S. 54: Philipp von Falkenstein, imperialis aule camerarius, und Miterben",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=64"
+        }
+      ],
+      "anmerkung": "Kein stammsitz gesetzt: Die namengebende Burg Falkenstein liegt am Donnersberg (Pfalz), außerhalb der Region; die Burg Falkenstein im Taunus ist nicht der Stammsitz. Heimatregion 1250 eigentlich die Pfalz; als Wetterau-Haus geführt, weil es nach 1255 dort sein Hauptgewicht hat (siehe offene Fragen). Stand „herr“ vorläufig wie Münzenberg (offene Frage 5). Löffler 1994 ist noch nicht abgeglichen."
+    },
+    {
+      "id": "haus-hanau",
+      "name": "Herren von Hanau",
+      "typ": "geschlecht",
+      "stand": "herr",
+      "region": "region-wetterau",
+      "oberhaupt": "person-reinhard-1-hanau",
+      "beschreibung": "Edelfreie Herren, vorher von Dorfelden; Reinhard I. nennt sich nach der Burg Hanau (Hagenowe) am unteren Kinzigufer, die ihm bei einer 1234 mit seinem Bruder Heinrich vereinbarten, aber nicht vollzogenen Erbteilung zufiel. Seit 1243/45 mit Adelheid von Münzenberg verheiratet; nach 1255 Mitherr im Münzenberger Erbe, ab 1286 mit einem Sechstel. Siegel mit Reiterbild, in Urkunden „nobilis vir“.",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "fachliteratur",
+          "titel": "Hanau (mit H.-Lichtenberg und H.-Münzenberg) (A). In: Höfe und Residenzen im spätmittelalterlichen Reich. Grafen und Herren (Residenzenforschung 15.IV)",
+          "autor": "Uta Löwenstein",
+          "erscheinungsjahr": 2012,
+          "fundstelle": "S. 550–552",
+          "url": "https://adw-goe.de/fileadmin/forschungsprojekte/resikom/dokumente/pdfs/HBIV/A_B_C_Hanau.pdf"
+        },
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Urkunde Juli 1277, S. 103: nobilis vir dominus Reinhardus de Hagenowe, Reitersiegel",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=113"
+        }
+      ],
+      "anmerkung": "Kein dienstherr: Nach Löwenstein wurde Adelheid 1273 aus dem Ministerialenstand entlassen und „gleich ihm“ (Reinhard) für frei erklärt; Reinhard selbst war also frei. Stützt Korrekturvorschlag K1. Kein stammsitz gesetzt, weil Burg Hanau (noch) nicht als Ort angelegt ist."
+    },
+    {
+      "id": "haus-trais",
+      "name": "Herren von Trais",
+      "typ": "geschlecht",
+      "stand": "ritter",
+      "region": "region-wetterau",
+      "stammsitz": "ort-trais",
+      "oberhaupt": "person-konrad-trais",
+      "dienstherr": "haus-muenzenberg",
+      "beschreibung": "Ortsadel von Trais. 1198 bezeugt Wernher von Trais mit seinen Söhnen eine Fuldaer Urkunde. 1250 bürgt Konrad, Vogt von Trais, neben Friedberger Burgmannen für einen Verkauf an Arnsburg; er erscheint noch 1259 und (er selbst oder ein gleichnamiger Nachfolger) 1287 als Zeuge. Sein Sohn Wernher ist 1272 Ritter, 1293 Richter des Gerichts zu Kaichen. Das historische Vorbild für den Aufstieg aus dem Dorf in die Burgmannschaft.",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Nr. 2 (1198) S. 2; Nr. 56 (6.4.1250) S. 39 f.; Nr. 80 (1259) S. 53 f.; S. 143 (1287)",
+          "url": "https://mdz-nbn-resolving.de/details:bsb11697662"
+        },
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "S. 212 (Regest 13.12.1272) und S. 217 (Nr. 124, 18.12.1293)",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=222"
+        },
+        {
+          "art": "wikipedia",
+          "titel": "Trais (Münzenberg). In: Wikipedia, nach Küther 1959 (Herren von Trais als Burgmannen der Münzenberger)",
+          "url": "https://de.wikipedia.org/wiki/Trais-Münzenberg"
+        }
+      ],
+      "anmerkung": "Existenz, Vogtamt 1250 und Ritterwürde der nächsten Generation sind belegt. Ergänzt sind Stand „ritter“ für 1250 (offene Frage 5) und dienstherr Münzenberg (Burgmannen der Münzenberger nur nach Wikipedia/Küther). Küther 1959 abgleichen."
+    },
+    {
+      "id": "haus-arnsburg",
+      "name": "Kloster Arnsburg",
+      "typ": "geistlich",
+      "region": "region-wetterau",
+      "stammsitz": "ort-arnsburg",
+      "beschreibung": "Zisterzienserabtei, 1174 von Kuno I. von Münzenberg gestiftet. Erwirbt durch Kauf, Schenkung, Tausch und Pfand Höfe, Zehnte und Rechte in der ganzen Umgebung; Hauptabnehmer für verschuldeten Niederadel. 1259 ist Friedrich Abt.",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Nr. 1 (1174), S. 1; Nr. 80 (25.1.1259), S. 53 (Abt Friedrich)",
+          "url": "https://mdz-nbn-resolving.de/details:bsb11697662"
+        }
+      ]
+    },
+    {
+      "id": "haus-isenburg",
+      "name": "Herren von Isenburg",
+      "typ": "geschlecht",
+      "stand": "herr",
+      "beschreibung": "Edelfreies Geschlecht vom Westerwald. Heinrich I. von Isenburg-Grenzau erhielt durch seine Frau Irmgard von Cleeberg Teile des Erbes der Grafen von Mörle-Peilstein in der Wetterau (Kleeberg). Bei der Teilung 1258 zwischen Gerlach (Limburg) und Heinrich II. (Grenzau) wurden diese Güter verteilt. Für Gambach der fremde Grundherr an der Gemarkungsgrenze.",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "fachliteratur",
+          "titel": "Isenburg (A). In: Höfe und Residenzen im spätmittelalterlichen Reich. Grafen und Herren (Residenzenforschung 15.IV)",
+          "erscheinungsjahr": 2012,
+          "fundstelle": "S. 704–707, bes. S. 707 (Irmgard von Cleeberg)",
+          "url": "https://adw-goe.de/fileadmin/forschungsprojekte/resikom/dokumente/pdfs/HBIV/A_B_C_Isenburg.pdf"
+        }
+      ],
+      "anmerkung": "Ohne region und ohne Personen (Warnung W003 bewusst hingenommen): Das Haus sitzt außerhalb der Wetterau und dient nur als Inhaber der Rechte in Gambach. Die Isenburger um 1250 (Gerlach, später Limburg; Heinrich II., Grenzau) sind mit Lebensdaten noch nicht hinreichend belegt; Personen werden erst nach Prüfung angelegt, statt sie zu erfinden. Dass Gambach zum Kleeberger Erbe gehörte, steht nur beim Ortsverein (Stufe 3); siehe Rechte."
+    }
+  ]
+}

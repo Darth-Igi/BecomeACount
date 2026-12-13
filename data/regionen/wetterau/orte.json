@@ -1,0 +1,315 @@
+{
+  "$schema": "../../schema/ort.schema.json",
+  "format": 1,
+  "art": "orte",
+  "eintraege": [
+    {
+      "id": "ort-trais",
+      "name": "Trais",
+      "namensformen": [
+        {
+          "form": "Treise",
+          "jahr": 1198,
+          "nachweis": [
+            {
+              "art": "edition",
+              "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+              "autor": "Ludwig Baur",
+              "fundstelle": "Nr. 2 (1198), S. 1 f., Zeuge Wernherus de Treise",
+              "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=12"
+            }
+          ]
+        },
+        {
+          "form": "Dreise",
+          "jahr": 1259,
+          "nachweis": [
+            {
+              "art": "edition",
+              "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+              "autor": "Ludwig Baur",
+              "fundstelle": "Nr. 80 (25.1.1259), S. 53 f., Zeuge Cunradus advocatus de Dreise (OCR, am Scan prüfen)",
+              "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=63"
+            }
+          ]
+        }
+      ],
+      "region": "region-wetterau",
+      "typ": "dorf",
+      "lage": {
+        "koordinaten": { "breite": 50.465505, "laenge": 8.788994, "genauigkeit": "ort" },
+        "beschreibung": "Im Wettertal, etwa 1,5–2 km nördlich der Burg Münzenberg, 155 m ü. NN, 14,5 km nordöstlich von Friedberg. Nördlich das Limeskastell Alteburg, durch die Gemarkung eine Römerstraße; im Bereich der heutigen Autobahn ein ehemaliger römischer Gutshof.",
+        "gewaesser": "Wetter"
+      },
+      "ersterwaehnung": {
+        "wert": 790,
+        "quelle": "ergaenzt",
+        "nachweis": [
+          {
+            "art": "wikipedia",
+            "titel": "Trais (Münzenberg). In: Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Trais-Münzenberg"
+          }
+        ],
+        "anmerkung": "Schenkung an Lorsch 790 nach Wikipedia (Lorscher Codex); Nummer im Codex Laureshamensis (Glöckner) noch nicht geprüft. LAGIS nennt nur die Kirche im 10. Jahrhundert."
+      },
+      "siedlung": { "zustand": "bewohnt" },
+      "einwohner": {
+        "min": 80,
+        "max": 180,
+        "quelle": "ergaenzt",
+        "anmerkung": "Schätzung: etwa 15–30 Hofstellen zu 5–6 Köpfen. Vergleich: 1961 lebten 431 Menschen im Ort (LAGIS). Mittelalterliche Zahlen sind für Trais nicht überliefert."
+      },
+      "hufen": {
+        "min": 15,
+        "max": 40,
+        "quelle": "ergaenzt",
+        "anmerkung": "Schätzung. Obergrenze aus der Ackerfläche 1854 (1427 Morgen, LAGIS) bei rund 30 Morgen je Hufe; um 1250 vermutlich kleiner, Teile als Herren- und Kirchenland. Mit Küther 1959 prüfen."
+      },
+      "pfarrei": "ort-trais",
+      "nachbarorte": ["ort-muenzenberg", "ort-gambach", "ort-arnsburg"],
+      "beschreibung": "Pfarrdorf mit Mutterkirche (Maria, später auch Pankratius) für Münzenberg und Eberstadt; die Städter von Münzenberg gehören bis 1376 hierher. Kirchliche Rechte der Abtei Fulda. Ortsadel: die Herren von Trais, seit 1198 bezeugt, 1250 mit Konrad als Vogt. Mühle an der Wetter. Erzbistum Mainz, Archidiakonat Mariengreden, Dekanat Friedberg.",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "lexikon",
+          "titel": "Trais, Wetteraukreis. In: Historisches Ortslexikon Hessen (LAGIS), Ortskennziffer 440015040",
+          "fundstelle": "Lage, Koordinaten, Kirche, Pfarrzugehörigkeit, Patronat, Kirchliche Mittelbehörden",
+          "url": "https://lagis.hessen.de/de/orte/historisches-ortslexikon/alle-eintraege/12105_trais"
+        },
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Nr. 2 (1198), S. 1 f.; Nr. 56 (6.4.1250), S. 39 f.",
+          "url": "https://mdz-nbn-resolving.de/details:bsb11697662"
+        },
+        {
+          "art": "wikipedia",
+          "titel": "Trais (Münzenberg). In: Wikipedia (Einzelnachweise u. a. Küther 1959)",
+          "url": "https://de.wikipedia.org/wiki/Trais-Münzenberg"
+        }
+      ],
+      "anmerkung": "Heimatort des Spielers (Entscheidung 13.12.2026, offene Frage 9). Der heutige Name Trais-Münzenberg ist erst 1854 belegt (LAGIS) und liegt außerhalb des Spielzeitraums, daher nicht unter namensformen. Mühle (um 800) und Lage der Filiale Münzenberg bis 1376 nur nach Wikipedia; LAGIS nennt für 1323 Trais als Pfarrei mit den Filialen Eberstadt und Münzenberg."
+    },
+    {
+      "id": "ort-gambach",
+      "name": "Gambach",
+      "namensformen": [
+        {
+          "form": "Ganbacher marca",
+          "jahr": 798,
+          "nachweis": [
+            {
+              "art": "wikipedia",
+              "titel": "Gambach (Münzenberg). In: Wikipedia, nach Glöckner, Codex Laureshamensis III Nr. 2917",
+              "url": "https://de.wikipedia.org/wiki/Gambach_(Münzenberg)"
+            }
+          ]
+        },
+        {
+          "form": "Gambach",
+          "jahr": 1291,
+          "nachweis": [
+            {
+              "art": "edition",
+              "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+              "autor": "Ludwig Baur",
+              "fundstelle": "Urkunde vom 25.4.1291 (Schultheiß Arnold), S. 162 f.",
+              "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=172"
+            }
+          ]
+        }
+      ],
+      "region": "region-wetterau",
+      "typ": "dorf",
+      "lage": {
+        "koordinaten": { "breite": 50.461, "laenge": 8.723, "genauigkeit": "ort" },
+        "beschreibung": "Westlich von Münzenberg im Wettertal; die Westgrenze der Gemarkung bildet der Limes. Etwa 14,5 km nordwestlich von Friedberg.",
+        "gewaesser": "Wetter"
+      },
+      "ersterwaehnung": {
+        "wert": 798,
+        "quelle": "ergaenzt",
+        "nachweis": [
+          {
+            "art": "wikipedia",
+            "titel": "Gambach (Münzenberg). In: Wikipedia",
+            "url": "https://de.wikipedia.org/wiki/Gambach_(Münzenberg)"
+          }
+        ],
+        "anmerkung": "Lorscher Codex nach Wikipedia mit Verweis auf Glöckner, CL III Nr. 2917; Edition selbst noch nicht eingesehen."
+      },
+      "siedlung": { "zustand": "bewohnt" },
+      "einwohner": {
+        "min": 120,
+        "max": 250,
+        "quelle": "ergaenzt",
+        "anmerkung": "Schätzung. Eigene Pfarrei (um 1200) und eigener Gerichtsbezirk sprechen für ein größeres Dorf als Trais."
+      },
+      "pfarrei": "ort-gambach",
+      "nachbarorte": ["ort-muenzenberg"],
+      "beschreibung": "Größeres Dorf westlich von Münzenberg, um 1250 nicht münzenbergisch; Grundherren nach der Ortsüberlieferung die Herren von Kleeberg, deren Erbe über Irmgard von Cleeberg an die Isenburger gefallen war (1258 Teilung, Limburger Linie). Um 1200 von der Mutterkirche Trais gelöst. Gerichtsstätte ist der umwehrte Kirchhof; 1291 urkundet dort ein Schultheiß. Arnsburg erwirbt im 14. Jahrhundert Hof, Äcker und Weingärten.",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Urkunde vom 25.4.1291, S. 162 f.: Schultheiß Arnold, Vizepleban Winrich, actum in Gambach",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=172"
+        },
+        {
+          "art": "lexikon",
+          "titel": "Gambach, Wetteraukreis. In: Historisches Ortslexikon Hessen (LAGIS), Ortskennziffer 440015010",
+          "fundstelle": "Eintrag noch nicht ausgewertet (Textkopie fehlt)",
+          "url": "https://lagis.hessen.de/de/orte/historisches-ortslexikon/alle-eintraege/12080"
+        },
+        {
+          "art": "ueberblick",
+          "titel": "Freundeskreis Burg und Stadt Münzenberg e. V.: Stadtteil Gambach",
+          "url": "https://www.freundeskreis-muenzenberg.de/stadtteil-gambach/"
+        },
+        {
+          "art": "wikipedia",
+          "titel": "Gambach (Münzenberg). In: Wikipedia",
+          "url": "https://de.wikipedia.org/wiki/Gambach_(Münzenberg)"
+        }
+      ],
+      "anmerkung": "Lage und Ort sicher. Pfarrei um 1200 und Gericht auf dem Kirchhof nur nach Ortsverein und Wikipedia (Stufe 3–4). Koordinate auf etwa 100 m gerundet (Wikipedia); mit LAGIS ersetzen."
+    },
+    {
+      "id": "ort-muenzenberg",
+      "name": "Münzenberg",
+      "namensformen": [
+        {
+          "form": "Minzenberg",
+          "jahr": 1250,
+          "nachweis": [
+            {
+              "art": "edition",
+              "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+              "autor": "Ludwig Baur",
+              "fundstelle": "Nr. 57 (April 1250), S. 40",
+              "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=50"
+            }
+          ]
+        },
+        {
+          "form": "Mincenberc",
+          "jahr": 1258,
+          "nachweis": [
+            {
+              "art": "edition",
+              "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+              "autor": "Ludwig Baur",
+              "fundstelle": "Urkunde von 1258 (Philipp von Falkenstein und Miterben), S. 52 f.",
+              "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=62"
+            }
+          ]
+        }
+      ],
+      "region": "region-wetterau",
+      "typ": "stadt",
+      "lage": {
+        "koordinaten": { "breite": 50.45333, "laenge": 8.77611, "genauigkeit": "ort" },
+        "beschreibung": "Burgberg mit der staufischen Burg Münzenberg und der Stadt an seinem Fuß, über dem Wettertal; Straße Friedberg–Butzbach in der Nähe."
+      },
+      "siedlung": { "zustand": "bewohnt" },
+      "einwohner": {
+        "min": 200,
+        "max": 500,
+        "quelle": "ergaenzt",
+        "anmerkung": "Schätzung für eine junge Kleinstadt unter der Burg (Stadt seit 1244/45), ohne Burgbesatzung. Keine mittelalterliche Zählung bekannt."
+      },
+      "pfarrei": "ort-trais",
+      "nachbarorte": ["ort-arnsburg"],
+      "beschreibung": "Stammburg der Herren von Münzenberg mit kleiner Stadt am Burgberg (Stadt seit 1244/45). 1250 urkundet ein Schöffe von Münzenberg mit Zustimmung Ulrichs II. Kirchlich Filiale von Trais bis 1376. Nach 1255 Sitz der Gemeinherrschaft der Münzenberger Erben; Falkenstein baut um 1260 einen neuen Palas.",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "lexikon",
+          "titel": "Münzenberg, Herren von. In: Neue Deutsche Biographie 18",
+          "autor": "Dieter Rübsamen",
+          "erscheinungsjahr": 1997,
+          "fundstelle": "S. 551–552",
+          "url": "https://www.deutsche-biographie.de/gnd119295091.html"
+        },
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Nr. 57 (April 1250), S. 40: Wigand Faber, Schöffe in Münzenberg",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=50"
+        },
+        {
+          "art": "fachliteratur",
+          "titel": "Falkenstein (B). In: Höfe und Residenzen im spätmittelalterlichen Reich. Grafen und Herren (Residenzenforschung 15.IV)",
+          "autor": "Sven Rabeler",
+          "erscheinungsjahr": 2012,
+          "fundstelle": "S. 417 (Ausbau der Burg Münzenberg, Falkensteiner Palas)",
+          "url": "https://adw-goe.de/fileadmin/forschungsprojekte/resikom/dokumente/pdfs/HBIV/A_B_C_Falkenstein.pdf"
+        },
+        {
+          "art": "wikipedia",
+          "titel": "Münzenberg. In: Wikipedia (Stadtrecht 1244/45, Pfarrei 1376)",
+          "url": "https://de.wikipedia.org/wiki/Münzenberg"
+        }
+      ],
+      "anmerkung": "Burg und Stadt als ein Ort geführt. Stadtjahr 1244 oder 1245 schwankt in den Quellen; Lösung von Trais 1376 nur nach Wikipedia. Koordinate des Stadtkerns (Wikipedia)."
+    },
+    {
+      "id": "ort-arnsburg",
+      "name": "Kloster Arnsburg",
+      "namensformen": [
+        {
+          "form": "Arnisburg",
+          "jahr": 1174,
+          "nachweis": [
+            {
+              "art": "edition",
+              "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+              "autor": "Ludwig Baur",
+              "fundstelle": "Nr. 1 (1174), S. 1",
+              "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=11"
+            }
+          ]
+        }
+      ],
+      "region": "region-wetterau",
+      "typ": "kloster",
+      "lage": {
+        "koordinaten": { "breite": 50.49371, "laenge": 8.79212, "genauigkeit": "ort" },
+        "beschreibung": "Zisterzienserkloster an der Wetter, etwa 3 km nordnordöstlich von Trais, bei der älteren Burg Arnsburg und der aufgegebenen Benediktinergründung Altenburg (1151).",
+        "gewaesser": "Wetter"
+      },
+      "ersterwaehnung": 1174,
+      "siedlung": { "zustand": "bewohnt" },
+      "beschreibung": "Zisterze, 1174 von Kuno I. von Münzenberg gestiftet und aus Eberbach besiedelt. Um 1250 wird gebaut (Kreuzgang). Das Kloster kauft in der Umgebung planmäßig Höfe, Zehnte und Güter auf und wird zum wichtigsten Grundherrn neben den Münzenbergern.",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Nr. 1 (1174), S. 1: Überlassung des Ortes Aldinburg an die Brüder",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=11"
+        },
+        {
+          "art": "lexikon",
+          "titel": "Münzenberg, Herren von. In: Neue Deutsche Biographie 18",
+          "autor": "Dieter Rübsamen",
+          "erscheinungsjahr": 1997,
+          "fundstelle": "S. 551–552 (Altenburg 1151)",
+          "url": "https://www.deutsche-biographie.de/gnd119295091.html"
+        },
+        {
+          "art": "wikipedia",
+          "titel": "Kloster Arnsburg. In: Wikipedia (Koordinaten, Gründungsakt 16.7.1174, Bauten um 1250)",
+          "url": "https://de.wikipedia.org/wiki/Kloster_Arnsburg"
+        }
+      ],
+      "anmerkung": "Kein Dorf, sondern Klosteranlage mit Wirtschaftshof; für die Regionalkarte als Ort geführt. Koordinate nach Wikipedia."
+    }
+  ]
+}

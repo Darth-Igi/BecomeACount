@@ -1,0 +1,232 @@
+{
+  "$schema": "../../schema/recht.schema.json",
+  "format": 1,
+  "art": "rechte",
+  "eintraege": [
+    {
+      "id": "recht-grundherrschaft-trais",
+      "art": "grundherrschaft",
+      "bezeichnung": "Grundherrschaft zu Trais",
+      "ort": "ort-trais",
+      "inhaber": "haus-muenzenberg",
+      "form": "lehen",
+      "herr": "haus-fulda",
+      "quelle": "ergaenzt",
+      "nachweis": [
+        {
+          "art": "wikipedia",
+          "titel": "Trais (Münzenberg). In: Wikipedia, nach Küther 1959 (Fulda als Oberherr, Lehen der Münzenberger)",
+          "url": "https://de.wikipedia.org/wiki/Trais-Münzenberg"
+        },
+        {
+          "art": "lexikon",
+          "titel": "Trais, Wetteraukreis. In: Historisches Ortslexikon Hessen (LAGIS), Patronat (Fuldaer Besitz seit dem 10. Jh.)",
+          "url": "https://lagis.hessen.de/de/orte/historisches-ortslexikon/alle-eintraege/12105_trais"
+        },
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Nr. 126 (18.8.1270), S. 79: Nachbarhof Eberstadt als Fuldaer Lehen im Münzenberger Erbe",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=89"
+        }
+      ],
+      "anmerkung": "Widerspruch in der Literatur: Wikipedia nennt Trais einerseits Fuldaer Lehen der Münzenberger, andererseits Allod im Erbe von 1255. Gewählt ist die Lehnsform, weil Fuldaer Rechte in Trais (Kirche, Zehnt) und im Nachbarort Eberstadt belegt sind. Klärung durch Küther 1959."
+    },
+    {
+      "id": "recht-niedergericht-trais",
+      "art": "niedergericht",
+      "bezeichnung": "Dorfgericht zu Trais",
+      "ort": "ort-trais",
+      "inhaber": "haus-muenzenberg",
+      "form": "eigen",
+      "quelle": "ergaenzt",
+      "anmerkung": "Normalform in der Wetterau: Dorfgericht mit Schultheiß und Schöffen unter dem Ortsherrn. Für Trais um 1250 nicht einzeln belegt. Als Eigen gesetzt, weil Gericht und Vogtei die wahrscheinlichen Allodteile der Mischlage sind (siehe recht-grundherrschaft-trais)."
+    },
+    {
+      "id": "recht-vogtei-trais",
+      "art": "vogtei",
+      "bezeichnung": "Vogtei zu Trais",
+      "ort": "ort-trais",
+      "inhaber": "haus-trais",
+      "form": "lehen",
+      "herr": "haus-muenzenberg",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Nr. 56 (6.4.1250), S. 39 f.: Cunradus advocatus de Treise",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=49"
+        },
+        {
+          "art": "wikipedia",
+          "titel": "Trais (Münzenberg). In: Wikipedia, nach Küther 1959 (Herren von Trais zeitweise Inhaber der Vogtei)",
+          "url": "https://de.wikipedia.org/wiki/Trais-Münzenberg"
+        }
+      ],
+      "anmerkung": "Belegt ist, dass 1250 Konrad als Vogt von Trais auftritt. Ergänzt sind Form und Herr: Lehen der Münzenberger, weil die Herren von Trais als deren Burgmannen gelten. Möglich ist auch ein Amt auf Widerruf oder eine Untervogtei Fuldas."
+    },
+    {
+      "id": "recht-zehnt-trais",
+      "art": "zehnt",
+      "bezeichnung": "Zehnt zu Trais",
+      "ort": "ort-trais",
+      "inhaber": "haus-muenzenberg",
+      "form": "lehen",
+      "herr": "haus-fulda",
+      "quelle": "ergaenzt",
+      "nachweis": [
+        {
+          "art": "regest",
+          "titel": "Hessisches Staatsarchiv Marburg, Urk. 76 Fulda, Lehenreverse, Nr. 2837 (2.10.1378)",
+          "fundstelle": "Halber Zehnt zu Trais bei den Herren von Muschenheim, Verkauf mit Zustimmung von Fulda, Hanau, Falkenstein",
+          "url": "https://www.archivportal-d.de/item/PECIZLK4UYNK5V3GCTBJA5GSZY6W7ZWD"
+        }
+      ],
+      "anmerkung": "Rückschluss aus 1378: Der Zehnt ist Fuldaer Lehen; Hanau und Falkenstein müssen zustimmen, sind also Zwischenlehnsherren als Münzenberger Erben. Für 1250 daher Münzenberg als Fuldaer Lehnsträger angesetzt. Ob die Muschenheimer schon 1250 einen Teil als Afterlehen hielten, ist offen."
+    },
+    {
+      "id": "recht-patronat-trais",
+      "art": "patronat",
+      "bezeichnung": "Kirchensatz der Pfarrkirche Trais",
+      "ort": "ort-trais",
+      "inhaber": "haus-fulda",
+      "form": "eigen",
+      "quelle": "ergaenzt",
+      "nachweis": [
+        {
+          "art": "lexikon",
+          "titel": "Trais, Wetteraukreis. In: Historisches Ortslexikon Hessen (LAGIS), Patronat",
+          "fundstelle": "10. Jh. Fulda; 1. Hälfte 14. Jh. fuldisches Lehen der Herren von Hanau; 1323 an Arnsburg",
+          "url": "https://lagis.hessen.de/de/orte/historisches-ortslexikon/alle-eintraege/12105_trais"
+        }
+      ],
+      "anmerkung": "Fulda ist vor und nach 1250 Obereigentümer des Patronats. Ob es 1250 schon als Lehen ausgegeben war (an Münzenberg, über die Erbteilung später an Hanau?), ist nicht belegt; daher Fulda als unmittelbarer Inhaber."
+    },
+    {
+      "id": "recht-muehlenbann-trais",
+      "art": "muehlenbann",
+      "bezeichnung": "Mühle und Bann an der Wetter zu Trais",
+      "ort": "ort-trais",
+      "inhaber": "haus-muenzenberg",
+      "form": "eigen",
+      "quelle": "ergaenzt",
+      "nachweis": [
+        {
+          "art": "wikipedia",
+          "titel": "Trais (Münzenberg). In: Wikipedia (Kirche und Mühle um 800 genannt)",
+          "url": "https://de.wikipedia.org/wiki/Trais-Münzenberg"
+        }
+      ],
+      "anmerkung": "Eine Mühle ist seit etwa 800 genannt (nur Wikipedia). Bannrecht und Inhaber um 1250 sind ergänzt: Bannmühlen lagen in der Regel beim Ortsherrn."
+    },
+    {
+      "id": "recht-burg-muenzenberg",
+      "art": "burg",
+      "bezeichnung": "Burg Münzenberg",
+      "ort": "ort-muenzenberg",
+      "inhaber": "haus-muenzenberg",
+      "form": "eigen",
+      "quelle": "ergaenzt",
+      "nachweis": [
+        {
+          "art": "lexikon",
+          "titel": "Münzenberg, Herren von. In: Neue Deutsche Biographie 18",
+          "autor": "Dieter Rübsamen",
+          "erscheinungsjahr": 1997,
+          "fundstelle": "S. 551–552 (Burg unter Kuno I. gegründet)",
+          "url": "https://www.deutsche-biographie.de/gnd119295091.html"
+        },
+        {
+          "art": "wikipedia",
+          "titel": "Münzenberg. In: Wikipedia (Münzenberg 1255 als Allod in der Erbschaft)",
+          "url": "https://de.wikipedia.org/wiki/Münzenberg"
+        }
+      ],
+      "anmerkung": "Burg und Inhaber sind belegt, die Rechtsform nicht sicher: Wikipedia nennt Münzenberg 1255 Allod; dazu passt, dass die Töchter erbten. Mit Löffler 1994 prüfen."
+    },
+    {
+      "id": "recht-niedergericht-muenzenberg",
+      "art": "niedergericht",
+      "bezeichnung": "Stadtgericht Münzenberg",
+      "ort": "ort-muenzenberg",
+      "inhaber": "haus-muenzenberg",
+      "form": "eigen",
+      "quelle": "ergaenzt",
+      "nachweis": [
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Nr. 57 (April 1250), S. 40: Schöffe Wigand Faber, Zustimmung Ulrichs von Münzenberg",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=50"
+        }
+      ],
+      "anmerkung": "Schöffen in Münzenberg sind 1250 belegt, ebenso Ulrichs Zustimmung zu ihren Geschäften. Dass ihm das Gericht als Eigen gehörte, ist erschlossen."
+    },
+    {
+      "id": "recht-grundherrschaft-gambach",
+      "art": "grundherrschaft",
+      "bezeichnung": "Grundherrschaft zu Gambach",
+      "ort": "ort-gambach",
+      "inhaber": "haus-isenburg",
+      "form": "eigen",
+      "quelle": "ergaenzt",
+      "nachweis": [
+        {
+          "art": "ueberblick",
+          "titel": "Freundeskreis Burg und Stadt Münzenberg e. V.: Stadtteil Gambach (Herren von Kleeberg, 1258 an Limburg)",
+          "url": "https://www.freundeskreis-muenzenberg.de/stadtteil-gambach/"
+        },
+        {
+          "art": "fachliteratur",
+          "titel": "Isenburg (A). In: Höfe und Residenzen im spätmittelalterlichen Reich. Grafen und Herren (Residenzenforschung 15.IV)",
+          "erscheinungsjahr": 2012,
+          "fundstelle": "S. 707 (Irmgard von Cleeberg bringt Mörle-Peilsteiner Erbe an Isenburg)",
+          "url": "https://adw-goe.de/fileadmin/forschungsprojekte/resikom/dokumente/pdfs/HBIV/A_B_C_Isenburg.pdf"
+        }
+      ],
+      "anmerkung": "Der Ortsverein nennt um 1250 die Herren von Kleeberg und 1258 den Übergang an Limburg. Das passt zum Kleeberger Erbe der Isenburger und deren Teilung 1258 (Limburg/Grenzau). Daher hier Isenburg als Inhaber. Rechtsform Eigen ergänzt. Mit LAGIS Gambach prüfen."
+    },
+    {
+      "id": "recht-niedergericht-gambach",
+      "art": "niedergericht",
+      "bezeichnung": "Gericht zu Gambach",
+      "ort": "ort-gambach",
+      "inhaber": "haus-isenburg",
+      "form": "eigen",
+      "quelle": "ergaenzt",
+      "nachweis": [
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Urkunde vom 25.4.1291, S. 162 f.: Schultheiß Arnold in Gambach",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=172"
+        }
+      ],
+      "anmerkung": "Eigener Gerichtsbezirk um 1200 nach Ortsverein; 1291 ein Schultheiß belegt; 1416 ist das Gericht unter mehrere Herren geteilt (Nassau ein Drittel). Für 1250 ungeteilt beim Grundherrn angesetzt."
+    },
+    {
+      "id": "recht-grundherrschaft-arnsburg",
+      "art": "grundherrschaft",
+      "bezeichnung": "Klosterbezirk Arnsburg",
+      "ort": "ort-arnsburg",
+      "inhaber": "haus-arnsburg",
+      "form": "eigen",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Nr. 1 (1174), S. 1: Überlassung des Ortes Aldinburg an die Brüder",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=11"
+        }
+      ],
+      "anmerkung": "Der Stifter behielt nach der Gründungsurkunde nur eine Schutzherrschaft (Wikipedia); eine Vogtei ist daher nicht angelegt."
+    }
+  ]
+}

@@ -9,7 +9,7 @@ Der Lead verteilt die Tickets in dieser Reihenfolge; Tickets ohne gegenseitige A
 | T01 | Spielkalender und Zinstermine im Kern | sim-programmierer | – | fertig |
 | T02 | Determinismus-Harness und CI-Test | sim-programmierer, qa-tester | T01 | fertig |
 | T03 | Datenformat und Loader für Regionen, Häuser, Orte | sim-architekt, sim-programmierer | – | fertig (ADR 0004, Loader, Wetterau-Daten) |
-| T04 | Godot-Projekt bindet den Kern ein, Zeitsteuerung | godot-programmierer | T01 | offen |
+| T04 | Godot-Projekt bindet den Kern ein, Zeitsteuerung | godot-programmierer | T01 | fertig |
 | T05 | Detailkarte: Gelände, 300 Platzhalter-Gebäude, Kamera | godot-programmierer | T04 | offen |
 | T06 | Regionalkarte (Platzhalter) und Kartenwechsel mit Laden | godot-programmierer | T04 | offen |
 | T07 | Asset-Pipeline-Durchstich: ein Bauernhaus bis in die Detailkarte | art-director, asset-produzent | – | offen |

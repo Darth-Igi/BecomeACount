@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/DebugHud.cs" id="1_hud"]
+
+[node name="DebugHud" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Root" type="VBoxContainer" parent="."]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 640.0
+offset_bottom = 560.0
+
+[node name="StatusLabel" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "…"
+
+[node name="Buttons" type="HBoxContainer" parent="Root"]
+layout_mode = 2
+
+[node name="PauseButton" type="Button" parent="Root/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+text = "Pause"
+
+[node name="Speed1Button" type="Button" parent="Root/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1x"
+
+[node name="Speed4Button" type="Button" parent="Root/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "4x"
+
+[node name="Speed16Button" type="Button" parent="Root/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "16x"
+
+[node name="SellButton" type="Button" parent="Root/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Getreide verkaufen (10)"
+
+[node name="MessageList" type="RichTextLabel" parent="Root"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+scroll_following = true

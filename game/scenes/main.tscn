@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/Main.cs" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/debug_hud.tscn" id="2_hud"]
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
@@ -15,11 +16,4 @@ shadow_enabled = true
 [node name="Ground" type="CSGBox3D" parent="."]
 size = Vector3(40, 0.2, 40)
 
-[node name="HUD" type="CanvasLayer" parent="."]
-
-[node name="DateLabel" type="Label" parent="HUD"]
-offset_left = 16.0
-offset_top = 16.0
-offset_right = 600.0
-offset_bottom = 120.0
-text = "…"
+[node name="DebugHud" parent="." instance=ExtResource("2_hud")]

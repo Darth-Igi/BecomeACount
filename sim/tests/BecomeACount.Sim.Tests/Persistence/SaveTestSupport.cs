@@ -107,16 +107,24 @@ internal sealed class StructureRecorder : IStateWriter
     public readonly List<string> Entries = new();
     public readonly HashSet<string> Names = new(StringComparer.Ordinal);
 
+    /// <summary>Vollständige Pfade (<c>personen/ehepartner</c>); namenlose Listenelemente fügen kein Segment hinzu.</summary>
+    public readonly HashSet<string> Paths = new(StringComparer.Ordinal);
+    private readonly List<string> _scope = new();
+
     private void Add(string kind, string name)
     {
         Entries.Add(kind + ":" + name);
-        if (name.Length > 0) Names.Add(name);
+        if (name.Length > 0) { Names.Add(name); Paths.Add(string.Join("/", _scope.Append(name))); }
     }
 
-    public void BeginObject(string name) => Add("O", name);
-    public void EndObject() => Entries.Add("/O");
-    public void BeginList(string name, int count) => Add("L", name);
-    public void EndList() => Entries.Add("/L");
+    private readonly Stack<bool> _pushed = new();
+    private void Push(string name) { _pushed.Push(name.Length > 0); if (name.Length > 0) _scope.Add(name); }
+    private void Pop() { if (_pushed.Pop()) _scope.RemoveAt(_scope.Count - 1); }
+
+    public void BeginObject(string name) { Add("O", name); Push(name); }
+    public void EndObject() { Entries.Add("/O"); Pop(); }
+    public void BeginList(string name, int count) { Add("L", name); Push(name); }
+    public void EndList() { Entries.Add("/L"); Pop(); }
     public void Int(string name, long value) => Add("I", name);
     public void UInt(string name, ulong value) => Add("U", name);
     public void Bool(string name, bool value) => Add("B", name);

@@ -89,20 +89,29 @@ public class StrukturWaechterTests
     [Fact]
     public void Abdeckung_JedeOeffentlicheEigenschaft_StehtInWriteOderInDerAusnahmeliste()
     {
-        var geschrieben = Aufzeichnen(Beispiel()).Names;
-        foreach (var t in new[] { typeof(SimState), typeof(Household), typeof(OrtState), typeof(HausState), typeof(PersonState),
-                     typeof(RechtState), typeof(ChronikEintrag), typeof(QueuedCommand), typeof(VerkaufeGetreide) })
+        var pfade = Aufzeichnen(Beispiel()).Paths;
+        // Je Typ: die Pfadpräfixe, unter denen seine Felder stehen (SimState: Wurzel, partie, datum).
+        var raum = new Dictionary<Type, string[]>
         {
+            [typeof(SimState)] = new[] { "", "partie/", "datum/" }, [typeof(Household)] = new[] { "haushalte/" },
+            [typeof(OrtState)] = new[] { "orte/" }, [typeof(HausState)] = new[] { "haeuser/" }, [typeof(PersonState)] = new[] { "personen/" },
+            [typeof(RechtState)] = new[] { "rechte/" }, [typeof(ChronikEintrag)] = new[] { "chronik/" },
+            [typeof(QueuedCommand)] = new[] { "befehle/" }, [typeof(VerkaufeGetreide)] = new[] { "befehle/" },
+        };
+        foreach (var t in raum.Keys)
+        {
+            // Pfade dieses Typs: Präfix gefolgt von genau einem Segment (Wurzel: ohne "/").
+            bool Geschrieben(string name) => raum[t].Any(pre => pfade.Contains(pre + name));
             foreach (var p in t.GetProperties(BindingFlags.Public | BindingFlags.Instance))
             {
                 string key = t.Name + "." + p.Name;
                 if (StateSchema.Ausgenommen.ContainsKey(key))
                 {
-                    Assert.False(geschrieben.Contains(Alias.GetValueOrDefault(key, Camel(p.Name))), $"{key} steht in der Ausnahmeliste und wird trotzdem geschrieben.");
+                    Assert.False(Geschrieben(Alias.GetValueOrDefault(key, Camel(p.Name))), $"{key} steht in der Ausnahmeliste und wird trotzdem geschrieben.");
                     continue;
                 }
                 string name = Alias.GetValueOrDefault(key, Camel(p.Name));
-                Assert.True(geschrieben.Contains(name), $"{key} fehlt in Write (erwartet \"{name}\"). In Write aufnehmen oder in StateSchema.Ausgenommen begründen.");
+                Assert.True(Geschrieben(name), $"{key} fehlt in Write (erwartet \"{name}\"). In Write aufnehmen oder in StateSchema.Ausgenommen begründen.");
             }
         }
     }

@@ -29,7 +29,7 @@ public static class SaveFormat
     public const string FormatName = "becomeacount-spielstand";
 
     /// <summary>Obergrenze der entpackten Größe (Schutz vor gzip-Bomben), Designwert.</summary>
-    public const long MaxJsonBytes = 256L * 1024 * 1024;
+    public const long MaxJsonBytes = 64L * 1024 * 1024;
 
     private const int KopfPuffer = 64 * 1024;
 
@@ -226,12 +226,30 @@ public static class SaveFormat
         try
         {
             byte[] json = Unpack(input);
-            int version = PeekVersion(json);
-            if (version > currentVersion)
-                throw new SaveException("L003", "$.version", $"Spielstand der Version {version}, dieser Build kennt höchstens {currentVersion}.");
-            if (version < currentVersion) json = Migrate(json, version, currentVersion, migrations);
+            var doc = ParseRoot(json, out int version);
+            try
+            {
+                if (version > currentVersion)
+                    throw new SaveException("L003", "$.version", $"Spielstand der Version {version}, dieser Build kennt höchstens {currentVersion}.");
+                if (version < currentVersion)
+                {
+                    doc.Dispose();   // nur bei Migration wird ein zweites Mal geparst
+                    json = Migrate(json, version, currentVersion, migrations);
+                    doc = ParseRoot(json, out _);
+                }
+                return ReadDocument(doc, catalog, currentVersion, ref header);
+            }
+            finally { doc.Dispose(); }
+        }
+        catch (SaveException e)
+        {
+            return new SaveLoadResult(null, header, new[] { new SaveDiagnostic(e.Code, e.JsonPath, e.Message) });
+        }
+    }
 
-            using var doc = JsonDocument.Parse(json, new JsonDocumentOptions { MaxDepth = 64 });
+    private static SaveLoadResult ReadDocument(JsonDocument doc, ContentCatalog? catalog, int currentVersion, ref SaveHeader? header)
+    {
+        {
             var reader = JsonStateReader.Root(doc.RootElement, "$");
             reader.String("format");
             reader.Int("version");
@@ -265,10 +283,6 @@ public static class SaveFormat
                 throw new SaveException("L050", "$.kopf.zustandHash",
                     $"Prüfsumme des geladenen Zustands {actual:X16} weicht vom Kopf {header.ZustandHash:X16} ab (beschädigt, bearbeitet oder Schreiber und Leser laufen auseinander).");
             return new SaveLoadResult(new Simulation(state, catalog), header, Array.Empty<SaveDiagnostic>());
-        }
-        catch (SaveException e)
-        {
-            return new SaveLoadResult(null, header, new[] { new SaveDiagnostic(e.Code, e.JsonPath, e.Message) });
         }
     }
 
@@ -324,20 +338,23 @@ public static class SaveFormat
         }
     }
 
-    private static int PeekVersion(byte[] json)
+    /// <summary>Parst einmal und liest format und version aus dem Dokument. Der Aufrufer gibt das Dokument frei.</summary>
+    private static JsonDocument ParseRoot(byte[] json, out int version)
     {
+        JsonDocument? doc = null;
         try
         {
-            using var doc = JsonDocument.Parse(json, new JsonDocumentOptions { MaxDepth = 64 });
+            doc = JsonDocument.Parse(json, new JsonDocumentOptions { MaxDepth = 64 });
             var root = doc.RootElement;
             if (root.ValueKind != JsonValueKind.Object) throw new SaveException("L002", "$", "Kein Spielstand: Wurzel ist kein Objekt.");
             if (!root.TryGetProperty("format", out var f) || f.ValueKind != JsonValueKind.String || f.GetString() != FormatName)
                 throw new SaveException("L002", "$.format", $"format fehlt oder ist nicht \"{FormatName}\".");
-            if (!root.TryGetProperty("version", out var v) || v.ValueKind != JsonValueKind.Number || !v.TryGetInt32(out int version) || version < 1)
+            if (!root.TryGetProperty("version", out var v) || v.ValueKind != JsonValueKind.Number || !v.TryGetInt32(out version) || version < 1)
                 throw new SaveException("L010", "$.version", "version fehlt oder ist keine Ganzzahl ab 1.");
-            return version;
+            return doc;
         }
-        catch (JsonException e) { throw new SaveException("L001", "$", "Kein gültiges JSON: " + e.Message); }
+        catch (SaveException) { doc?.Dispose(); throw; }
+        catch (JsonException e) { doc?.Dispose(); throw new SaveException("L001", "$", "Kein gültiges JSON: " + e.Message); }
     }
 
     private static byte[] Migrate(byte[] json, int from, int to, IReadOnlyList<Func<JsonObject, JsonObject>> migrations)

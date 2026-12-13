@@ -167,6 +167,21 @@ public class SpielstandNegativTests
     }
 
     [Fact]
+    public void L040_KopfTickUndKopfDatumWeichenVomZustandAb()
+    {
+        string json = ProtoJson();
+        Lehnt("L040", Load(EditRegex(json, "\"kopf\":\\{(.*?)\"tick\":\\d+", "\"kopf\":{$1\"tick\":1")));
+        Lehnt("L040", Load(EditRegex(json, "\"jahr\":1250,\"tagImJahr\":(\\d+),\"zustandHash\"", "\"jahr\":1251,\"tagImJahr\":$1,\"zustandHash\"")));
+        Lehnt("L040", Load(EditRegex(json, "\"jahr\":1250,\"tagImJahr\":\\d+,\"zustandHash\"", "\"jahr\":1250,\"tagImJahr\":99,\"zustandHash\"")));
+    }
+
+    [Fact]
+    public void L040_ContentHashImZustandWeichtVomKopfAb()
+    {
+        Lehnt("L040", Load(EditRegex(ProtoJson(), "\"partie\":\\{(.*?)\"contentHash\":\"[0-9A-F]+\"", "\"partie\":{$1\"contentHash\":\"0000000000000005\"")));
+    }
+
+    [Fact]
     public void L040_ListeNichtNachIdSortiert()
     {
         var sim = Simulation.CreatePrototype(1);

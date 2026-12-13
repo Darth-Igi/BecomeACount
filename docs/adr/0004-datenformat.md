@@ -1,7 +1,7 @@
 # ADR 0004: Datenformat für Inhalte (Region, Ort, Haus, Person, Recht) und Loader
 
-Datum: 13.12.2026 · Status: angenommen (13.12.2026), präzisiert durch Nachträge vom 13.12.2026 (Umsetzung T03) ·
-Ticket: T03 · Bezug: ADR 0002, ADR 0006, Skills `determinismus`, `historische-quellen`
+Datum: 13.12.2026 · Status: angenommen (13.12.2026), präzisiert durch Nachträge vom 13.12.2026 (Umsetzung T03 und T12) ·
+Ticket: T03, T12 · Bezug: ADR 0002, ADR 0006, Skills `determinismus`, `historische-quellen`
 
 ## Kontext
 
@@ -160,7 +160,10 @@ Prüfungen, die vom Startzeitpunkt abhängen, macht der `StartStateBuilder` (Abs
 | S001 | Fehler | Startjahr ≠ `stichjahr` einer geladenen Region (Format v1: ein Stichjahr je Region) |
 | S002 | Fehler | `oberhaupt` eines Hauses ist zum Startjahr nicht geboren oder schon tot |
 | S003 | Fehler | `inhaber` oder `herr` eines Rechts ist eine zum Startjahr tote Person |
-| S004 | Warnung | Recht mit `seit` nach dem Startjahr |
+| S004 | Warnung | Recht mit `seit` nach dem Startjahr; startet inaktiv (Nachtrag N9) |
+| S005 | Fehler | Heimatort (`StartOptions.Heimatort`) nicht im Katalog oder wüst (Nachtrag N8) |
+
+Stichtag-Regeln für S002–S004 und die Übernahme in den Zustand: Nachtrag N9.
 
 ### 7. Deterministische Übernahme in den Zustand
 
@@ -313,7 +316,7 @@ public sealed class ContentCatalog
 }
 
 // ---- Startzustand ----
-public sealed record StartOptions(ulong Seed, int Startjahr);
+public sealed record StartOptions(ulong Seed, int Startjahr, string? Heimatort = null);   // Heimatort: Nachtrag N8
 
 public sealed class StartBuildResult
 {
@@ -443,3 +446,133 @@ Eine Namenskorrektur (auch eine reine Schreibweise) ändert den `ContentHash` un
 Stufe 2 des Inhaltsabgleichs unladbar (L021). Das ist mit der Antwort auf offene Frage 12 (13.12.2026: bis zum ersten
 externen Spieltest Ablehnung, danach Abgleich über die String-Ids) so akzeptiert. Korrekturen, die keinen Spielstand
 berühren sollen, gehören in `namensformen` oder `anmerkung`.
+
+## Nachträge 13.12.2026 (Umsetzung T12)
+
+Präzisierungen nach Umsetzung des `StartStateBuilder` (`sim/src/BecomeACount.Sim/Data/StartStateBuilder.cs`,
+`World/ContentState.cs`, `World/SimState.cs`). Format bleibt v1. N8 ergänzt einen Code und gibt eine Empfehlung,
+N9 bis N11 halten fest, wie der Code arbeitet, und nennen zwei Lücken mit Vorschlag.
+
+### N8. Heimatort und S005
+
+- `StartOptions` hat das optionale Feld `Heimatort` (String-Id eines Ortes, `null` = keiner). Der Builder löst es in
+  `SimState.Heimatort` (`OrtId`, 0 = keiner) auf. **S005 (Fehler)**: Id nicht im Katalog oder Ort mit
+  `siedlung.zustand: wuest`. Ein teilwüster Ort ist erlaubt.
+- Der Mensch hat Trais als Heimatort für den Start 1250 entschieden (offene Frage 9). In `data/` ist das nicht
+  abgebildet; heute setzt der Aufrufer `Heimatort = "ort-trais"`.
+
+**Bewertung: Partie-Einstellung oder Art `startpunkte`?** Empfehlung: Der Heimatort gehört in einen Startpunkt-Eintrag
+(Daten). Die Partie-Einstellung wählt künftig den Startpunkt (und die Startrolle), nicht den Ort. Gründe:
+
+1. *GDD*: Startpunkte sind ausdrücklich datengetriebene Inhalte („Regionen, Häuser, Ereignisse und Startpunkte als
+   austauschbare Daten“). Ein Startpunkt besteht aus Startjahr, Region, Startrolle (Bauer, Ministerialer) und Startwerten
+   je Rolle (GDD: „Startwerte je Startrolle“); der Heimatort ist ein Teil davon, kein freier Parameter.
+2. *Historische Stimmigkeit*: Der Heimatort ist nicht beliebig austauschbar. Der Spieler startet „mit einer Parzelle in
+   einem bestehenden Lehen“; Parzelle, Lehnsherr bzw. Dienstherr und Startrechte müssen zum Ort passen und brauchen wie
+   jede Angabe `quelle` und Herkunft. Das kann nur ein Dateneintrag leisten, den der `historiker` pflegt.
+3. *Prüfung zur Ladezeit*: In Daten prüft der Loader Verweis und Zustand (D040, D041, künftig ein D-Code für „wüst“)
+   für alle Startpunkte gemeinsam, mit Datei und JSON-Pfad. S005 meldet einen Fehler erst beim Start einer Partie
+   und nur für die gerade gewählte Kombination.
+4. *S001*: Mit einem Startpunkt wird auch das Startjahr eine Dateneigenschaft; die Prüfung Startjahr = `stichjahr`
+   wandert dann vom Builder in den Loader.
+5. *Spielstand und Wiederholung (ADR 0006)*: Ein Startpunkt-Schlüssel ist eine stabile String-Id wie alle anderen;
+   Startpunkte gehen dann in den `ContentHash` ein. Die Partie-Einstellungen im Spielstand werden kleiner
+   (Seed, Startpunkt, Rolle, Kampagnenlänge, Chronik-Modus).
+
+Gegen die Datenlösung spricht nur, dass es heute genau einen Startpunkt gibt. Darum bleibt es **bis zum ADR für
+`startpunkte`** bei `StartOptions.Heimatort` und S005; Tests und Prototyp setzen den Ort direkt. Kein Datenformat
+wird jetzt festgelegt. Vorschlag für das spätere ADR (unverbindlich):
+
+```json
+{ "format": 1, "art": "startpunkte", "eintraege": [ {
+    "id": "start-wetterau-1250", "name": "Wetterau 1250", "region": "region-wetterau", "jahr": 1250,
+    "heimatort": "ort-trais",
+    "rollen": [ { "rolle": "ministerialer", "dienstherr": "haus-muenzenberg", "startrechte": ["recht-…"] },
+                { "rolle": "bauer", "grundherr": "haus-…" } ],
+    "quelle": "ergaenzt", "anmerkung": "…" } ] }
+```
+
+Offen für das ADR: ob ein Startpunkt mehrere wählbare Heimatorte anbietet (dann `heimatorte[]` und die Wahl als
+Partie-Einstellung, geprüft gegen diese Liste), wo die Startwerte je Rolle stehen (`docs/design/werte.md` oder
+Daten), und wie sich `startpunkte` zu offener Frage 8 (mehrere Startjahre je Region) verhält. Mit dem ADR entfällt
+S005 zugunsten einer Loader-Prüfung, `StartOptions.Heimatort` wird durch einen Startpunkt-Schlüssel ersetzt.
+
+Bis dahin gilt für ADR 0006: `Heimatort` ist eine Partie-Einstellung im Sinne von ADR 0006, Abschnitt 2 (gespeichert,
+gehasht). In `Write` wird er als Verweis geschrieben (`Ref("heimatort", RefKind.Ort, …)`), nie als nackte Zahl, damit
+ihn der Inhaltsabgleich (Stufe 2) umschlüsseln kann.
+
+### N9. Stichtag-Regeln
+
+Stichtag ist das Startjahr (ganzes Jahr, ohne Tag). Maßgeblich ist immer der `wert` einer Jahresangabe, nie
+`fruehestens` oder `spaetestens` (siehe N10).
+
+| Fall | Regel | Folge |
+|---|---|---|
+| `gestorben ≤ Startjahr` | tot; Tod im Startjahr zählt als tot (Todestag unbekannt, der Builder nimmt den ungünstigen Fall) | S002 für Oberhaupt, S003 für `inhaber`/`herr` |
+| `geboren > Startjahr` | noch nicht geboren | S002 für Oberhaupt |
+| `seit > Startjahr` | Recht startet inaktiv (`RechtState.Aktiv = false`) | S004 (Warnung) |
+| sonst | lebt bzw. Recht aktiv | – |
+
+- **Alle Katalogpersonen kommen in den Zustand**, auch tote (für Stammbaum, Abstammung und Erbansprüche) und noch nicht
+  geborene. Die `int`-Ids im Zustand sind die Katalog-Ids, Index = Id − 1. Ebenso alle Orte, Häuser und Rechte,
+  inaktive Rechte eingeschlossen. `PersonState.LebtIm(jahr)` wendet dieselbe Regel an wie der Builder.
+
+Zwei Lücken (Vorschlag, eigener Auftrag an den `sim-programmierer`, vor den ersten Daten mit den betroffenen Fällen):
+
+1. **S003 prüft nur „tot“, nicht „noch nicht geboren“.** Ein Recht, dessen Inhaber erst nach dem Startjahr geboren
+   wird, geht ohne Meldung durch. Vorschlag: S003 = „`inhaber` oder `herr` ist zum Startjahr nicht lebend“ (beide
+   Fälle, wie S002). Verschärfung ohne Formatänderung.
+2. **Historische Zukunft im Zustand.** Der Builder übernimmt `Gestorben` auch dann, wenn es nach dem Startjahr liegt.
+   Eine Person, die 1250 lebt und laut Katalog 1255 stirbt (Ulrich II. von Münzenberg, sobald der `historiker` sein
+   Todesjahr einträgt), ist im Zustand ab 1255 ohne Ereignis tot: `LebtIm(1256)` ist falsch, obwohl kein System sie
+   sterben ließ. Gleiches gilt sinngemäß für noch nicht geborene Personen (`LebtIm` wird im Geburtsjahr wahr) und für
+   inaktive Rechte, falls ein System `Aktiv` im Jahr `seit` setzt. Das widerspricht dem GDD („Ab Spielstart entwickelt
+   sich die Region frei“) und nimmt offene Frage 10 (Erbfall 1255 sicher oder frei) vorweg. Heute ohne Wirkung: Die
+   Wetterau-Daten enthalten kein Todesjahr nach 1250 und keine Geburt nach 1250.
+   Vorschlag: Der Zustand übernimmt `Gestorben` nur, wenn es ≤ Startjahr ist (sonst 0 = lebt). Noch nicht geborene
+   Katalogpersonen und inaktive Rechte bleiben im Zustand, werden aber erst durch ein System oder Ereignis „wirksam“,
+   nie allein durch das Kalenderjahr; dafür bekommt `PersonState` einen ausdrücklichen Status (z. B. `Lebensstand`
+   `Ungeboren | Lebt | Tot`), damit `LebtIm` nicht aus Jahreszahlen der Zukunft abgeleitet wird. Ob historische Daten
+   nach dem Start als Vorgabe für Ereignisse dienen (Tod Ulrichs II., Anteilskäufe Falkensteins), entscheidet offene
+   Frage 10 und das ADR für `ereignisse`. Bis dahin: kein System liest Todes-, Geburts- oder `seit`-Jahre nach dem
+   Startjahr als Auslöser (Review-Regel).
+
+### N10. Jahresangaben im Zustand
+
+Der Zustand übernimmt von einer Jahresangabe nur `wert` (`PersonState.Geboren`, `Gestorben`). `unsicher`,
+`fruehestens` und `spaetestens` bleiben im Katalog und dienen Anzeige und Chronik (z. B. „um 1240“). Begründung: Die
+Simulation braucht einen Wert; eine im Spiel geborene Person hat ohnehin ein genaues Jahr, und geladene und geborene
+Personen werden gleich behandelt (Abschnitt 9). Die Grenzen gehen über den Katalog weiter in den `ContentHash` ein.
+Soll die Unsicherheit einmal Spiellogik werden (z. B. Volljährigkeit oder Erbansprüche bei unsicherem Geburtsjahr),
+ist das eine Änderung des Zustands nach ADR 0006 (neues Feld, Versionssprung), nicht des Datenformats.
+
+### N11. Id-Zähler
+
+Der Builder setzt `NextOrtId`, `NextHausId`, `NextPersonId`, `NextRechtId` auf Anzahl der Katalogeinträge + 1; weil die
+Katalog-Ids lückenlos ab 1 vergeben werden (Abschnitt 7), ist das die höchste Katalog-Id + 1. Ohne Inhaltsdaten stehen
+alle Zähler auf 1. Die Zähler sind Teil des Zustands und des Hashes.
+
+Bezug ADR 0006, Abschnitt 5: Ein im Spiel erzeugtes Objekt bekommt bei der Erzeugung den dauerhaften Schlüssel
+`<präfix>-*<n>` mit `n` = Id bei der Erzeugung. Da alle Katalogobjekte im Zustand stehen (N9), sind die Zähler zugleich
+die Grenze zwischen Inhalts- und Spielobjekten; die Schlüsseltabelle ist für Ids < Zähler-Startwert genau die Liste der
+Katalog-Keys. Zwei Folgen für Stufe 2 des Inhaltsabgleichs, im dortigen Auftrag festzuhalten:
+
+- Weil jedes Katalogobjekt im Zustand steht, gilt jedes als „im Spielstand verwendet“. Das Entfernen eines beliebigen
+  Eintrags aus `data/` (auch eines nie berührten Ortes) macht Spielstände über L032 unladbar. Ids sind ohnehin stabil
+  (Abschnitt 2); Löschen heißt künftig: Eintrag behalten und als nicht mehr verwendet kennzeichnen, oder L032 auf
+  Objekte beschränken, auf die ein Verweis zeigt.
+- Nach einem Abgleich ist `n` im Schlüssel nicht mehr gleich der `int`-Id. Der Zähler darf deshalb nach dem Abgleich
+  nie unter (höchstes bisher vergebenes `n`) + 1 fallen, sonst entstehen doppelte Schlüssel. Wächst der Katalog nur,
+  ist das automatisch erfüllt; sicherer ist ein eigener Erzeugungszähler je Typ neben dem `int`-Id-Zähler.
+
+### N12. Startzustand im Hash (Übergang bis ADR 0006)
+
+`SimState.ComputeHash()` nimmt den Zustand aus Inhaltsdaten (Seed, Startjahr, Heimatort, Zähler, dann je Typ Anzahl und
+Objekte nach Id) nur auf, wenn `ContentHash ≠ 0`, damit die T02-Referenzprüfsumme des Prototyps ohne Daten gültig
+bleibt. Das ist eine Übergangsregel. Mit `Write(IStateWriter)` (ADR 0006, Abschnitt 1, T13) entfällt die Bedingung:
+`Seed` und `Startjahr` sind nach ADR 0006 immer gespeichert und gehasht, und eine je nach Inhalt wechselnde
+Feldstruktur verträgt sich nicht mit dem Strukturfingerabdruck (ADR 0006, Abschnitt 6). Die Referenzprüfsumme wird
+dann ohnehin einmalig neu gesetzt.
+
+Die S-Meldungen tragen als Datei `start` und als JSON-Pfad `$` und sind nach (Code, Id, Text) ordinal sortiert; die
+Ordnung aus N3 gilt nur für Loader-Meldungen.

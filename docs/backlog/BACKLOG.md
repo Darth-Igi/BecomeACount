@@ -20,6 +20,7 @@ Der Lead verteilt die Tickets in dieser Reihenfolge; Tickets ohne gegenseitige A
 | T12 | Startzustand aus Inhaltsdaten (StartStateBuilder, S001–S004) | sim-programmierer, qa-tester | T03 | offen |
 | T13 | Spielstände nach ADR 0006 | sim-programmierer, qa-tester | T12 | offen |
 | T14 | Anteilsprüfung über Afterlehen-Ketten (D053 neu, D056) | sim-programmierer | T03 | offen |
+| T15 | Keine historische Zukunft im Startzustand (Lebensstand, S003 „nicht lebend“) | sim-programmierer | T12 | offen |
 
 T11 ist in `docs/pipeline/LOKAL-EINRICHTEN.md` beschrieben. Die Installation von ComfyUI und TRELLIS.2 macht der Mensch;
 erst danach läuft T07 mit lokalen Bildern.
@@ -124,3 +125,14 @@ Vorschlag aus ADR 0004, Nachtrag N1: D053 zählt nur Rechte ohne `oberrecht`; ne
 unter einem Oberrecht übersteigt nicht dessen Anteil. Vor den ersten Daten mit `oberrecht` umsetzen.
 
 Akzeptanz: ADR 0004 ergänzt (sim-architekt); Negativtests für überbuchte oberste Ebene und zu großes Afterlehen.
+
+## T15 – Keine historische Zukunft im Startzustand
+
+ADR 0004, Nachtrag N9: Todesjahre nach dem Startjahr dürfen nicht in den Zustand (sonst stirbt eine Person
+ohne Ereignis im historischen Jahr; widerspricht GDD „ab Spielstart entwickelt sich die Region frei“).
+`PersonState` bekommt einen ausdrücklichen Lebensstand (`Ungeboren | Lebt | Tot`), `Gestorben` nur bei
+Tod ≤ Startjahr; S003 prüft „nicht lebend“ (tot oder ungeboren) wie S002. Regel: Kein System löst etwas
+aus Jahreszahlen nach dem Startjahr aus (in Skill `determinismus` bzw. Review-Checkliste aufnehmen).
+
+Akzeptanz: Tests für Tod nach Startjahr (lebt, kein Todesjahr im Zustand), ungeborener Rechtsinhaber (S003);
+Hash-Reflexionstest weiter grün; `dotnet test sim` grün.

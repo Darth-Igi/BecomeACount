@@ -90,7 +90,7 @@ Nicht zu verwechseln mit Trais-Horloff (Stadt Hungen).
 **Nachbarorte:** Griedel, Holzheim, Dorf-Güll (später Amt Gambach), Muschenheim, Oppershofen, Rockenberg, Bauernheim, Wohnbach, Birklar, Trais, Ober-Hörgern, Münzenberg. [B?: Q5]
 
 **Wüstungen:**
-- **Dudilinsheim** (Arnsburger Besitz 1359; Lage unklar). [B?: Q5]
+- ~~Dudilinsheim~~: Der Arnsburger Besitz von 1359 liegt wahrscheinlich in **Düdelsheim** (heute Büdingen), einem bestehenden Ort. Das ist dann **keine Wüstung**. [E] Identifizierung über die Namensform; über LAGIS bzw. das Ortsregister bei Baur prüfen.
 - **„Altstadt“** bei Gambach, angeblich bis etwa 1685 bewohnt. [B?: nur Wanderportal Q9; zu prüfen]
 - **Nieder-Hörgern** (siehe Trais). [B?: Q4]
 
@@ -136,7 +136,7 @@ Nicht zu verwechseln mit Heuchelheim bei Gießen (Lahn).
 | Quellenlage | gut (Monographie, Urkunden, Kirchenorganisation) | mittel bis gut (Arnsburger Urkunden, 14. Jh.) | schwach |
 | Ortsadel als Vorbild für den Aufstieg | Herren von Trais (Burgmannen) | – | Ritter von Heuchelheim (1239) |
 | Mehrfache Herrschaftsansprüche | Fulda, Ganerben, Arnsburg, Ortsadel | Kleeberg/Limburg, Nassau, Arnsburg | Ganerben |
-| Wüstungen im Umfeld | Nieder-Hörgern, Altenburg, Hammelshausen | Nieder-Hörgern, Altstadt (?), Dudilinsheim | nicht ermittelt |
+| Wüstungen im Umfeld | Nieder-Hörgern, Altenburg, Hammelshausen | Nieder-Hörgern, Altstadt (?) | nicht ermittelt |
 
 **Empfehlung: Trais.**
 
@@ -218,17 +218,126 @@ Rangstufen nach Skill `historische-quellen`: 1 = Edition/Regest, 2 = Fachliterat
 | Q16 | Wikipedia: Heuchelheim (Reichelsheim). https://de.wikipedia.org/wiki/Heuchelheim_(Reichelsheim) | 4 (Einstieg) |
 | Q17 | Stadt Reichelsheim: Geschichte von Heuchelheim (PDF, Suchauszug). https://www.stadt-reichelsheim.de/freizeit-tourismus/tourismus/heuchelheimer-runde/geschichte-von-heuchelheim-1.pdf | 3 |
 
-**Für die Prüfung vor der Veröffentlichung zu beschaffen (nicht online eingesehen):**
-- Waldemar Küther: Trais-Münzenberg (1959). Schlüsselquelle für Kandidat 1.
-- Anette Löffler: *Die Herren und Grafen von Falkenstein (Taunus)*, Darmstadt 1994 (Erbteilung 1255–1286, Falkensteiner Besitz).
-- Ludwig Baur: *Urkundenbuch des Klosters Arnsburg in der Wetterau* (Heft 1: 12. und 13. Jh.).
-- Andreas Kuczera: *Grangie und Grundherrschaft. Zur Wirtschaftsverfassung des Klosters Arnsburg* (2003).
-- LAGIS, Historisches Ortslexikon: Trais (440015040), Gambach (440015010), Heuchelheim (Reichelsheim) – im Browser abrufen.
-- Residenzen-Kommission der AdW Göttingen, *Grafen und Herren* (Handbuch IV): Artikel Falkenstein und Hanau (PDF vorhanden, Text technisch nicht auslesbar).
+## Beschaffung und Ablage der Quellen (Stand 13.12.2026)
+
+| Werk | Stand | Zweck |
+|---|---|---|
+| Waldemar Küther: *Trais-Münzenberg. Geschichte eines Dorfes und seiner Kirche im Mittelalter*, Wetterauer Geschichtsblätter 7/8 (1959), S. 6–66 | bestellt, kommt in etwa einer Woche | Schlüsselquelle für Kandidat 1: Allod oder Lehen, Gericht, Vogtei, Herren von Trais, Hufen |
+| Ludwig Baur: *Urkundenbuch des Klosters Arnsburg in der Wetterau*, Darmstadt 1849–1851 (abgekürzt AUB) | liegt dem Menschen als PDF vor | Primärquelle für Trais, Gambach und Hörgern |
+| LAGIS, Historisches Ortslexikon Hessen | vom Menschen abzurufen (Anleitung unten) | Ersterwähnung, Herrschaft, Gericht, Kirche, Einwohner, Wüstungen |
+| Anette Löffler: *Die Herren und Grafen von Falkenstein (Taunus). Studien zur Territorial- und Besitzgeschichte, zur reichspolitischen Stellung und zur Genealogie eines führenden Ministerialengeschlechts 1255–1418* (Quellen und Forschungen zur hessischen Geschichte 99), Darmstadt 1994, ISBN 3-88443-188-9 | nicht gefunden; Fernleihe, Ersatz unten | Erbteilung 1255–1286, Falkensteiner Besitz, Prüfung der Angabe „Richard von Cornwall 1257“ |
+| Andreas Kuczera: *Grangie und Grundherrschaft* (2003) | nicht beschafft, optional | Wirtschaft von Arnsburg, Pacht, Grangien |
+
+### 1. Baur-PDF: Ablage und Zitierweise
+
+**Rechtslage, kurz:**
+- **Der Text** ist gemeinfrei: Er erschien 1849–1851, und der Herausgeber ist seit weit mehr als 70 Jahren tot.
+- **Der Scan** ist nicht sicher frei. Unklar ist, ob für reine Reproduktionsfotos ein eigenes Lichtbildrecht entsteht (§ 72 UrhG). Die Ausnahme in § 68 UrhG (seit 2021) betrifft ausdrücklich nur Reproduktionen gemeinfreier *visueller* Werke, nicht Bücher.
+- **Die Nutzungsbedingungen** des Anbieters können die Weitergabe zusätzlich einschränken (Google Books, MDZ München, ULB Darmstadt u. a.).
+- Ein Repository unter CC BY-NC-SA wäre ohnehin der falsche Ort für ein fremdes Digitalisat.
+
+**Empfehlung:** Das PDF und andere Quellendateien **nicht ins Repository einchecken**, sondern in einen lokalen Ordner, den git ignoriert:
+
+```
+C:\Users\juerg\RiderProjects\BecomeACount\quellen-lokal\baur-arnsburger-ub.pdf
+```
+
+- Der Lead ergänzt in `.gitignore` die Zeile `quellen-lokal/`. Ich lege den Ordner nicht selbst an und ändere `.gitignore` nicht.
+- Im selben Ordner gehören auch Küther (als Scan oder Notizen) und LAGIS-Textkopien. LAGIS-Texte sind ebenfalls geschützt; ins Repository kommen nur Link, ID und kurze Zitate.
+- Im Repository steht nur der bibliographische Nachweis. Woher das PDF stammt (Bibliothek, URL des Digitalisats), notiert der Mensch in `quellen-lokal\HERKUNFT.txt`, damit wir die Digitalisat-URL zitieren können.
+
+**Technische Voraussetzung:** Das Lesewerkzeug der Agenten kann PDFs nur seitenweise als Bild öffnen und braucht dafür das Programm **Poppler** (`pdftoppm`). Es fehlt auf diesem Rechner, deshalb sind in T09 schon zwei PDFs gescheitert. Lösung: Poppler für Windows installieren und den Ordner `bin` in den PATH aufnehmen. Danach kann ich bis zu 20 PDF-Seiten je Abruf lesen. Ohne Poppler muss der Mensch die Seiten als Text oder Bild (PNG/JPG) liefern.
+
+**Zitierweise in `data/` und in den Notizen:**
+- Kurzform: `Baur, AUB Nr. 261, S. 135`. Nach Urkundennummer zitieren, die Druckseite ergänzen.
+- Im `nachweis` der JSON-Daten:
+  `{ "titel": "Baur, Urkundenbuch des Klosters Arnsburg, Nr. 261 (1295), S. 135", "url": "<Digitalisat-URL aus HERKUNFT.txt>" }`
+- Die Seitenzahl des PDF ist nur Arbeitshilfe und wird nicht zitiert.
+
+### 2. Welche Baur-Urkunden ich brauche
+
+Bitte im **Orts- bzw. Namensregister** (meist am Ende jedes Heftes) die folgenden Stichwörter nachschlagen und je Treffer die **Urkundennummer** mit der **Seitenzahl im PDF** notieren. Wichtig sind vor allem die Jahre 1174–1300.
+
+| Priorität | Stichwort im Register (Schreibweisen) | Warum |
+|---|---|---|
+| 1 | **Trais**: Treise, Dreise, Treyse, Dreyse, Trise, Treisa | Herrschaft, Zehnt, Kirche, Herren von Trais |
+| 1 | **Münzenberg** (Minzenberg, Mincenberg), vor allem Urkunden Ulrichs II. bis 1255 und der Erben 1255–1260 | Erbfall, Ganerben |
+| 1 | **Muschenheim** (Muschinheim) | Zehntinhaber in Trais |
+| 2 | **Gambach** (Ganbach): bekannt sind AUB Nr. 541, 869, 877 | Pacht und Roggenzins 1317–1360 |
+| 2 | **Hörgern** (Hergeren, Hergern): AUB Nr. 19 (1232), Nr. 261 (1295) | Ortsadel, Wüstung Nieder-Hörgern |
+| 2 | **Eberstadt**: AUB Nr. 59 (1253) | Filiale von Trais, Arnsburger Hof |
+| 3 | **Heuchelheim** (Huchelheim) | Kandidat 3 |
+| 3 | Hammelshausen, Altstadt, Dudilinsheim/Düdelsheim | Wüstungen klären |
+
+**Rückmeldung an mich, die einfachste Form:** eine Liste in dieser Art, als Text an den Lead oder als `quellen-lokal\baur-treffer.txt`:
+
+```
+Trais (Treise): Nr. 45 = PDF-Seite 38; Nr. 112 = PDF-Seite 90; …
+Münzenberg: …
+```
+
+Die Nummern im Beispiel sind nur Platzhalter. Mit Poppler und dem PDF im vereinbarten Pfad werte ich die Urkunden dann selbst aus.
+
+Hinweis: Das Patronat von 1323 und der Zehntverkauf von 1378 liegen nach 1300. Die Urkunde von 1323 könnte in Heft 2 (1300–1355) stehen; 1378 ist bei Baur nicht enthalten, dafür haben wir das Marburger Regest (Q6).
+
+### 3. LAGIS-Anleitung für den Menschen
+
+1. Im Browser öffnen: **https://lagis.hessen.de/de/orte/historisches-ortslexikon**. Die Seite braucht JavaScript, also einen normalen Browser verwenden. Ältere Links unter `lagis-hessen.de` leiten dorthin um.
+2. Im Suchfeld den Ortsnamen eingeben. Bei mehreren Treffern den Eintrag mit dem richtigen **Kreis** wählen. Die Zeilen in der Tabelle unten sind Anhaltspunkte; die vollständige Nummer muss der Mensch in LAGIS ablesen.
+3. Jeder Eintrag hat eine feste Adresse der Form `https://lagis.hessen.de/de/orte/historisches-ortslexikon/alle-eintraege/<ID>`. Bitte die **Adresse aus der Browserzeile** mitliefern.
+4. Diese Abschnitte bitte **vollständig kopieren**, soweit vorhanden. Die Bezeichnungen können leicht abweichen.
+   - Lage, Gemarkung, Gemeinde, Kreis
+   - Historische Namensformen und Erwähnungen (mit Jahreszahlen und Quellen)
+   - Herrschaft bzw. Territorialzugehörigkeit
+   - Verwaltung, Amt, Gericht
+   - Kirchliche Zugehörigkeit (Pfarrei, Filiale, Patronat, Dekanat)
+   - Einwohnerzahlen, Haushaltungen, Hofstellen
+   - Wüstungen in der Gemarkung (oft eigene Einträge mit Verweis)
+   - Literatur und Zitierweise am Ende des Eintrags
+5. **Rückgabe:** je Eintrag eine Textdatei `quellen-lokal\lagis-<ort>.txt`: Adresse in die erste Zeile, darunter den kopierten Text. Ein Screenshot reicht nicht, weil er nicht durchsuchbar ist.
+
+**Benötigte Einträge:**
+
+| Eintrag | Suche nach | Kreis | Hinweis |
+|---|---|---|---|
+| Trais | „Trais“ | Wetteraukreis, Gemeinde Münzenberg | **nicht** Trais-Horloff (Hungen); laut Wikipedia ID 440015040 |
+| Gambach | „Gambach“ | Wetteraukreis, Gemeinde Münzenberg | ID 440015010 |
+| Ober-Hörgern | „Hörgern“ | Wetteraukreis, Gemeinde Münzenberg | Nachbarort |
+| Nieder-Hörgern | „Nieder-Hörgern“ oder „Hörgern“ | Wetteraukreis | Wüstung |
+| Münzenberg | „Münzenberg“ | Wetteraukreis | Stadt und Burg |
+| Eberstadt | „Eberstadt“ | Landkreis Gießen, Stadt Lich | nicht Eberstadt bei Darmstadt |
+| Heuchelheim | „Heuchelheim“ | Wetteraukreis, Stadt Reichelsheim | **nicht** Heuchelheim bei Gießen |
+| Hammelshausen | „Hammelshausen“ | Wetteraukreis | Wüstung südlich von Münzenberg |
+| Altstadt bei Gambach | „Altstadt“ | Wetteraukreis, Gemarkung Gambach | Wüstung? |
+| Dudilinsheim / Düdelsheim | „Düdelsheim“ und „Dudilinsheim“ | Wetteraukreis, Büdingen | prüfen, ob es sich um denselben Ort handelt |
+| Altenburg bei Arnsburg | „Altenburg“ | Landkreis Gießen, Lich | ehemaliges Kloster 1151 |
+
+Die Liste ist nach Priorität geordnet: Trais, Gambach und Heuchelheim zuerst, die übrigen nach Zeit.
+
+### 4. Ersatz für Löffler 1994
+
+**Was dort steht (nach Titel und Literaturverweisen):** die Besitz- und Territorialgeschichte der Falkensteiner von 1255 bis 1418, also die Erbteilung, der Kauf der Anteile 1256, 1272 und 1286 und die Lage der falkensteinischen Dörfer und Gerichte. Dazu die Stellung im Reich (Reichskämmerer, Landvogtei, Grafenerhebung 1397) und die Genealogie. Für uns ist das die maßgebliche Prüfquelle für alle Falkenstein-Daten und für die im GDD genannte Bestätigung durch Richard von Cornwall 1257.
+
+**Beschaffung:**
+- **Fernleihe:** über die nächste Stadt- oder Universitätsbibliothek. In der Regel gegen eine kleine Gebühr, Wartezeit ein bis drei Wochen.
+- **Ausleihe vor Ort:** Bestand in den hessischen Universitäts- und Landesbibliotheken (Gießen, Frankfurt, Marburg, Darmstadt) ist zu erwarten, aber nicht geprüft.
+- Die Reihe gibt die Hessische Historische Kommission heraus; ob es dort Restexemplare gibt, wäre zu erfragen.
+
+**Ersatz, wenn Löffler nicht kommt:**
+1. Residenzen-Kommission der AdW Göttingen, Handbuch *Grafen und Herren*, Artikel **Falkenstein** und **Hanau**, frei als PDF:
+   - https://adw-goe.de/fileadmin/forschungsprojekte/resikom/dokumente/pdfs/HBIV/A_B_C_Falkenstein.pdf
+   - https://adw-goe.de/fileadmin/forschungsprojekte/resikom/dokumente/pdfs/HBIV/A_B_C_Hanau.pdf
+
+   Diese Artikel fassen Löffler zusammen. Mit Poppler kann ich sie selbst lesen.
+2. Uta Löwenstein: *Grafschaft Hanau*, in: Handbuch der hessischen Geschichte 3 (2014), S. 196–230. Erbteilung aus Hanauer Sicht; prüft auch Korrekturvorschlag K1.
+3. **Regesta Imperii online** (https://www.regesta-imperii.de), Band V (Richard von Cornwall): prüft die Bestätigung von 1257 direkt an der Primärquelle.
+4. Karl Ernst Demandt: *Geschichte des Landes Hessen*, 2. Aufl. 1972, S. 446 f. Überblick.
+
+**Kann man darauf verzichten?** Für die Wahl des Startorts und den Prototyp ja: Die Kerndaten der Erbteilung sind übereinstimmend belegt. Vor der Veröffentlichung nein, denn das GDD verlangt den Abgleich mit Löffler und den Regesta Imperii. Bis dahin genügen das Residenzen-Handbuch und die Regesta Imperii als Zwischenlösung. Die Falkenstein-Angaben bleiben bis zum Abgleich als [B?] markiert.
 
 ## Offene historische Punkte
 
 1. Trais 1255: Allod oder Fuldaer Lehen? (Widerspruch in Q3 und Q11)
 2. Gericht und Vogtei in Trais um 1250: Wer war Schultheiß bzw. Vogt? Ab wann treten die Herren von Trais auf?
 3. Ein Archivportal-Regest (Fulda-Lehen an Hanau, Dorf „Treysa“) identifiziert den Ort als „Stadtteil Echzell“. Ob Trais bei Münzenberg, Trais-Horloff oder ein anderer Ort gemeint ist, ist ungeklärt. Bis zur Klärung nicht für Trais bei Münzenberg verwenden.
-4. Lage der Wüstungen Hammelshausen, Dudilinsheim und „Altstadt“ (Gambach). Prüfen über LAGIS (Wüstungen) oder das Hessische Ortsnamenbuch.
+4. Lage der Wüstungen Hammelshausen und „Altstadt“ (Gambach). Außerdem prüfen, ob „Dudilinsheim“ dasselbe ist wie Düdelsheim. Prüfen über LAGIS (Wüstungen) oder das Hessische Ortsnamenbuch.

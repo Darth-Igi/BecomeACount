@@ -8,6 +8,9 @@ bin/
 obj/
 *.user
 
+# Lokale Quellen (Scans, Kopien aus LAGIS usw.): urheberrechtlich nicht sicher, nie ins öffentliche Repo
+quellen-lokal/
+
 # IDE
 .idea/
 .vs/

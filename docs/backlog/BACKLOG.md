@@ -17,7 +17,7 @@ Der Lead verteilt die Tickets in dieser Reihenfolge; Tickets ohne gegenseitige A
 | T09 | Heimatort-Kandidaten in der Wetterau um 1250 | historiker | – | fertig (Trais; Daten folgen mit T03) |
 | T10 | Prototyp-Bericht und Engine-Bestätigung | qa-tester, Lead | T02, T05, T06, T07, T11 | offen |
 | T11 | Lokale Modelle einrichten, TRELLIS.2 gegen Meshy vergleichen | asset-produzent, art-director, Mensch | – | offen |
-| T12 | Startzustand aus Inhaltsdaten (StartStateBuilder, S001–S004) | sim-programmierer, qa-tester | T03 | offen |
+| T12 | Startzustand aus Inhaltsdaten (StartStateBuilder, S001–S004) | sim-programmierer, qa-tester | T03 | fertig |
 | T13 | Spielstände nach ADR 0006 | sim-programmierer, qa-tester | T12 | fertig (Nachbesserungen siehe docs/qa/T13.md) |
 | T14 | Anteilsprüfung über Afterlehen-Ketten (D053 neu, D056) | sim-programmierer | T03 | offen |
 | T15 | Keine historische Zukunft im Startzustand (Lebensstand, S003 „nicht lebend“) | sim-programmierer | T12 | fertig |

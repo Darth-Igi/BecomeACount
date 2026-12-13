@@ -27,3 +27,6 @@ __pycache__/
 # Betriebssystem
 .DS_Store
 Thumbs.db
+
+# Exporte
+build/

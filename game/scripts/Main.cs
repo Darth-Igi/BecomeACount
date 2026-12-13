@@ -25,6 +25,7 @@ public partial class Main : Node3D
     {
         _simulation = Simulation.CreatePrototype(seed: 1250);
         _label = GetNode<Label>("HUD/DateLabel");
+        GD.Print($"BecomeACount: Kern geladen, Seed 1250, Datum {_simulation.State.Date}, Prüfsumme {_simulation.State.ComputeHash():X16}");
         UpdateLabel();
     }
 

@@ -7,14 +7,14 @@ Der Lead verteilt die Tickets in dieser Reihenfolge; Tickets ohne gegenseitige A
 | Ticket | Titel | Agent | hängt ab von | Status |
 |---|---|---|---|---|
 | T01 | Spielkalender und Zinstermine im Kern | sim-programmierer | – | offen |
-| T02 | Determinismus-Harness und CI-Test | sim-programmierer, qa-tester | T01 | offen |
+| T02 | Determinismus-Harness und CI-Test | sim-programmierer, qa-tester | T01 | teilweise (Spielstand-Test wartet auf Spielstand-ADR) |
 | T03 | Datenformat und Loader für Regionen, Häuser, Orte | sim-architekt, sim-programmierer | – | offen |
 | T04 | Godot-Projekt bindet den Kern ein, Zeitsteuerung | godot-programmierer | T01 | offen |
 | T05 | Detailkarte: Gelände, 300 Platzhalter-Gebäude, Kamera | godot-programmierer | T04 | offen |
 | T06 | Regionalkarte (Platzhalter) und Kartenwechsel mit Laden | godot-programmierer | T04 | offen |
 | T07 | Asset-Pipeline-Durchstich: ein Bauernhaus bis in die Detailkarte | art-director, asset-produzent | – | offen |
 | T08 | Stilprobe Buchmalerei: drei Porträts und ein UI-Rahmen | art-director, asset-produzent, ui-programmierer | – | offen |
-| T09 | Heimatort-Kandidaten in der Wetterau um 1250 | historiker | – | offen |
+| T09 | Heimatort-Kandidaten in der Wetterau um 1250 | historiker | – | fertig (Trais; Daten folgen mit T03) |
 | T10 | Prototyp-Bericht und Engine-Bestätigung | qa-tester, Lead | T02, T05, T06, T07, T11 | offen |
 | T11 | Lokale Modelle einrichten, TRELLIS.2 gegen Meshy vergleichen | asset-produzent, art-director, Mensch | – | offen |
 

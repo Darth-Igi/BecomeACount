@@ -101,9 +101,10 @@
           "jahr": 798,
           "nachweis": [
             {
-              "art": "wikipedia",
-              "titel": "Gambach (Münzenberg). In: Wikipedia, nach Glöckner, Codex Laureshamensis III Nr. 2917",
-              "url": "https://de.wikipedia.org/wiki/Gambach_(Münzenberg)"
+              "art": "lexikon",
+              "titel": "Gambach, Wetteraukreis. In: Historisches Ortslexikon Hessen (LAGIS), Historische Namensformen",
+              "fundstelle": "Codex Laureshamensis III Nr. 2917 = 3762d",
+              "url": "https://lagis.hessen.de/de/orte/historisches-ortslexikon/alle-eintraege/12080_gambach"
             }
           ]
         },
@@ -124,32 +125,32 @@
       "region": "region-wetterau",
       "typ": "dorf",
       "lage": {
-        "koordinaten": { "breite": 50.461, "laenge": 8.723, "genauigkeit": "ort" },
-        "beschreibung": "Westlich von Münzenberg im Wettertal; die Westgrenze der Gemarkung bildet der Limes. Etwa 14,5 km nordwestlich von Friedberg.",
+        "koordinaten": { "breite": 50.461081, "laenge": 8.72788, "genauigkeit": "ort" },
+        "beschreibung": "Westlich von Münzenberg im Wettertal, 164 m ü. NN, 14 km nördlich von Friedberg; die Westgrenze der Gemarkung bildet der Limes. In der Gemarkung ein römischer Gutshof, später mehrere Mühlen und die Wüstungen Altstadt und Bockenheim.",
         "gewaesser": "Wetter"
       },
       "ersterwaehnung": {
         "wert": 798,
-        "quelle": "ergaenzt",
+        "quelle": "belegt",
         "nachweis": [
           {
-            "art": "wikipedia",
-            "titel": "Gambach (Münzenberg). In: Wikipedia",
-            "url": "https://de.wikipedia.org/wiki/Gambach_(Münzenberg)"
+            "art": "lexikon",
+            "titel": "Gambach, Wetteraukreis. In: Historisches Ortslexikon Hessen (LAGIS), Ersterwähnung",
+            "fundstelle": "Codex Laureshamensis III Nr. 2917 = 3762d (Abschrift 2. Hälfte 12. Jh.)",
+            "url": "https://lagis.hessen.de/de/orte/historisches-ortslexikon/alle-eintraege/12080_gambach"
           }
         ],
-        "anmerkung": "Lorscher Codex nach Wikipedia mit Verweis auf Glöckner, CL III Nr. 2917; Edition selbst noch nicht eingesehen."
+        "anmerkung": "Schenkung an Lorsch in pago Wettereiba; überliefert im Lorscher Codex."
       },
       "siedlung": { "zustand": "bewohnt" },
       "einwohner": {
         "min": 120,
         "max": 250,
         "quelle": "ergaenzt",
-        "anmerkung": "Schätzung. Eigene Pfarrei (um 1200) und eigener Gerichtsbezirk sprechen für ein größeres Dorf als Trais."
+        "anmerkung": "Schätzung. Eigener Gerichtsbezirk und die große Gemarkung (1854: 5423 Morgen, davon 3741 Acker; etwa dreimal Trais, LAGIS) sprechen für ein größeres Dorf als Trais."
       },
-      "pfarrei": "ort-gambach",
-      "nachbarorte": ["ort-muenzenberg"],
-      "beschreibung": "Größeres Dorf westlich von Münzenberg, um 1250 nicht münzenbergisch; Grundherren nach der Ortsüberlieferung die Herren von Kleeberg, deren Erbe über Irmgard von Cleeberg an die Isenburger gefallen war (1258 Teilung, Limburger Linie). Um 1200 von der Mutterkirche Trais gelöst. Gerichtsstätte ist der umwehrte Kirchhof; 1291 urkundet dort ein Schultheiß. Arnsburg erwirbt im 14. Jahrhundert Hof, Äcker und Weingärten.",
+      "nachbarorte": ["ort-muenzenberg", "ort-ober-hoergern"],
+      "beschreibung": "Größeres Dorf westlich von Münzenberg, um 1250 nicht münzenbergisch. Grundherren nach der Ortsüberlieferung die Herren von Kleeberg, deren Erbe über Irmgard von Cleeberg an die Isenburger fiel; 1266 verfügt G. von Limburg über Güter in Gambach, 1289–1304 hält Limburg das Patronat. Kirche erst 1289, ein Vizepleban 1291, eine Pfarrei ausdrücklich 1364 genannt. Gerichtsstätte ist nach der Ortsüberlieferung der umwehrte Kirchhof; 1291 urkundet dort ein Schultheiß.",
       "quelle": "belegt",
       "nachweis": [
         {
@@ -162,8 +163,8 @@
         {
           "art": "lexikon",
           "titel": "Gambach, Wetteraukreis. In: Historisches Ortslexikon Hessen (LAGIS), Ortskennziffer 440015010",
-          "fundstelle": "Eintrag noch nicht ausgewertet (Textkopie fehlt)",
-          "url": "https://lagis.hessen.de/de/orte/historisches-ortslexikon/alle-eintraege/12080"
+          "fundstelle": "Koordinaten, Besitz (1266 Limburg, HStAD A 3 Nr. 114/1), Kirche, Patronat 1289–1304 Limburg",
+          "url": "https://lagis.hessen.de/de/orte/historisches-ortslexikon/alle-eintraege/12080_gambach"
         },
         {
           "art": "ueberblick",
@@ -176,7 +177,7 @@
           "url": "https://de.wikipedia.org/wiki/Gambach_(Münzenberg)"
         }
       ],
-      "anmerkung": "Lage und Ort sicher. Pfarrei um 1200 und Gericht auf dem Kirchhof nur nach Ortsverein und Wikipedia (Stufe 3–4). Koordinate auf etwa 100 m gerundet (Wikipedia); mit LAGIS ersetzen."
+      "anmerkung": "Kein pfarrei-Eintrag für 1250: Ortsverein und Wikipedia nennen eine Lösung von Trais um 1200, LAGIS dagegen Kirche 1289 und Pfarrei 1364; LAGIS Trais nennt 1323 nur Eberstadt und Münzenberg als Filialen. Die kirchliche Zugehörigkeit um 1250 ist damit offen (Kleinfeldt, Kirchenorganisation, S. 21 prüfen). Gericht auf dem Kirchhof nur nach Ortsverein."
     },
     {
       "id": "ort-muenzenberg",
@@ -310,6 +311,82 @@
         }
       ],
       "anmerkung": "Kein Dorf, sondern Klosteranlage mit Wirtschaftshof; für die Regionalkarte als Ort geführt. Koordinate nach Wikipedia."
+    },
+    {
+      "id": "ort-ober-hoergern",
+      "name": "Ober-Hörgern",
+      "namensformen": [
+        {
+          "form": "Hergeren",
+          "jahr": 1222,
+          "nachweis": [
+            {
+              "art": "lexikon",
+              "titel": "Ober-Hörgern, Wetteraukreis. In: Historisches Ortslexikon Hessen (LAGIS), Historische Namensformen",
+              "fundstelle": "HStAD B 25 A Nr. 23; Druck: Glaser, Geschichte der Stadt Grünberg, S. 175 f., Nr. 1",
+              "url": "https://lagis.hessen.de/de/orte/historisches-ortslexikon/alle-eintraege/12178_ober-hoergern"
+            }
+          ]
+        },
+        {
+          "form": "Hergeren superioris",
+          "jahr": 1285,
+          "nachweis": [
+            {
+              "art": "edition",
+              "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+              "autor": "Ludwig Baur",
+              "fundstelle": "Nr. 201 (1285), S. 135 f.",
+              "url": "https://mdz-nbn-resolving.de/details:bsb11697662"
+            }
+          ]
+        }
+      ],
+      "region": "region-wetterau",
+      "typ": "dorf",
+      "lage": {
+        "koordinaten": { "breite": 50.463566, "laenge": 8.749709, "genauigkeit": "ort" },
+        "beschreibung": "Straßendorf an einem nach Südosten in die Wetterniederung auslaufenden Hang, 163 m ü. NN, zwischen Gambach und Trais; Kirche am Ostrand, Mühlen an der Wetter.",
+        "gewaesser": "Wetter"
+      },
+      "ersterwaehnung": {
+        "wert": 1222,
+        "quelle": "belegt",
+        "nachweis": [
+          {
+            "art": "lexikon",
+            "titel": "Ober-Hörgern, Wetteraukreis. In: Historisches Ortslexikon Hessen (LAGIS), Ersterwähnung",
+            "url": "https://lagis.hessen.de/de/orte/historisches-ortslexikon/alle-eintraege/12178_ober-hoergern"
+          }
+        ],
+        "anmerkung": "LAGIS: Bei Belegen ohne den Zusatz Ober- ist unklar, ob Ober- oder Nieder-Hörgern gemeint ist; das gilt auch für 1222."
+      },
+      "siedlung": { "zustand": "bewohnt" },
+      "einwohner": {
+        "min": 50,
+        "max": 130,
+        "quelle": "ergaenzt",
+        "anmerkung": "Schätzung. Kleinere Gemarkung als Trais (1854: 1323 Morgen, davon 1149 Acker); 1834 lebten 315 Menschen im Ort (LAGIS). Mittelalterliche Zahlen fehlen."
+      },
+      "nachbarorte": ["ort-trais", "ort-muenzenberg"],
+      "beschreibung": "Dorf zwischen Gambach und Trais. Arnsburg erwirbt hier seit 1222 Güter, 1272 auch die Güter Elisabeths, der Tochter des Vogts von Trais. Um 1250/60 ist der halbe Zehnt zu Hörgern ein Eppsteiner Lehen Eberwin Cranichs von Kransberg, aus altem Nüringer Besitz. Das Gericht fällt 1271 bei der Falkensteiner Teilung an Philipp (Linie Butzbach), stammt also aus dem Münzenberger Erbe.",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "lexikon",
+          "titel": "Ober-Hörgern, Wetteraukreis. In: Historisches Ortslexikon Hessen (LAGIS), Ortskennziffer 440015030",
+          "fundstelle": "Lage, Koordinaten, Herrschaft (1271), Grundbesitz, Zehntverhältnisse",
+          "url": "https://lagis.hessen.de/de/orte/historisches-ortslexikon/alle-eintraege/12178_ober-hoergern"
+        },
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "S. 212 (Regest 13.12.1272): Güter Elisabeths von Trais in Ober-Hörgern",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=222"
+        }
+      ],
+      "anmerkung": "Kein pfarrei-Eintrag für 1250: Eine Kirche wird erst 1271 genannt (nur Gemeindeangabe), Filiale von Gambach ist erst bis 1612 belegt. Die Wüstung Nieder-Hörgern (1295 genannt, um 1400 wüst) ist noch nicht als eigener Ort angelegt."
     }
   ]
 }

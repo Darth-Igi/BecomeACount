@@ -21,9 +21,9 @@
         "wert": 1240,
         "unsicher": true,
         "fruehestens": 1239,
-        "spaetestens": 1240,
+        "spaetestens": 1249,
         "quelle": "ergaenzt",
-        "anmerkung": "NDB: erwähnt 1211–1239. Tod 1239/40 erschlossen."
+        "anmerkung": "NDB: erwähnt 1211–1239. Baur Nr. 53 (März 1248, S. 37) und eine Urkunde vom 1.12.1247 (S. 36) nennen den Aussteller „Vlricus junior de Minzenberg“. Der Zusatz kann einen noch lebenden Vater anzeigen, kann aber auch als Unterscheidung nach dessen Tod weitergeführt sein; 1250 heißt der Aussteller nur „Vlricus de Minzenberg“ (Nr. 57). Entscheidung: wert 1240 nach der NDB, spaetestens auf 1249 erweitert. Für den Start 1250 ist er in jedem Fall tot."
       },
       "quelle": "belegt",
       "nachweis": [
@@ -347,9 +347,74 @@
           "autor": "Ludwig Baur",
           "fundstelle": "Nr. 80 (25.1.1259), S. 53 f., Zeuge (OCR „Dreise“, am Scan prüfen)",
           "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=63"
+        },
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Nr. 53 (März 1248), S. 37: Zeuge in der Gruppe der milites",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=47"
         }
       ],
-      "anmerkung": "Ein „Cunradus advocatus de Treise“ ist noch 1287 Zeuge (Baur S. 143); ob derselbe oder ein gleichnamiger Sohn, ist offen. Ehefrau nicht ermittelt."
+      "anmerkung": "1248 als Ritter (miles) unter Münzenberger Zeugen. Ein „Cunradus advocatus de Treise“ ist noch 1287 Zeuge (Baur S. 143); ob derselbe oder ein gleichnamiger Sohn, ist offen. Der Zeuge „Cunradus de Trese“ von 1220 (Nr. 9, S. 6) ist bei dieser Geburtsschätzung eher der Vater oder ein älterer Verwandter. Ehefrau nicht ermittelt."
+    },
+    {
+      "id": "person-konrad-pfarrer-trais",
+      "vorname": "Konrad",
+      "beiname": "Pfarrer in Trais",
+      "geschlecht": "m",
+      "geboren": {
+        "wert": 1205,
+        "unsicher": true,
+        "fruehestens": 1190,
+        "spaetestens": 1217,
+        "quelle": "ergaenzt",
+        "anmerkung": "Geschätzt: 1242 im Amt; Priesterweihe nicht vor etwa 25 Jahren."
+      },
+      "stellung": "geistlicher",
+      "residenz": "ort-trais",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Nr. 32 (6.6.1242), S. 21: Zeuge Cunradus plebanus in Dreise",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=31"
+        }
+      ],
+      "anmerkung": "Erster namentlich bekannter Pfarrer von Trais. Nur 1242 belegt; dass er 1250 noch im Amt ist, ist ergänzt. Keinem Haus zugeordnet; eine Verwandtschaft mit dem gleichnamigen Vogt ist nicht belegt."
+    },
+    {
+      "id": "person-eberwin-cranich",
+      "vorname": "Eberwin",
+      "beiname": "Cranich von Kransberg",
+      "geschlecht": "m",
+      "geboren": {
+        "wert": 1215,
+        "unsicher": true,
+        "fruehestens": 1195,
+        "spaetestens": 1230,
+        "quelle": "ergaenzt",
+        "anmerkung": "Geschätzt: um 1250/60 Lehnsträger, vor 1258 Verkäufer von Gütern in Eberstadt."
+      },
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "lexikon",
+          "titel": "Ober-Hörgern, Wetteraukreis. In: Historisches Ortslexikon Hessen (LAGIS), Zehntverhältnisse",
+          "fundstelle": "1250/60 halber Zehnt zu Hörgern eppsteinsches Lehen Eberwins Cranich v. Cransberg",
+          "url": "https://lagis.hessen.de/de/orte/historisches-ortslexikon/alle-eintraege/12178_ober-hoergern"
+        },
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Urkunde von 1258, S. 52 f.: Arnsburg hat Güter in Eberstadt von Eberwin Cranech von Cranegesberg gekauft",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=62"
+        }
+      ],
+      "anmerkung": "Niederadliger Lehnsmann aus Kransberg (Taunus); als Person ohne Haus geführt, weil nur der Zehnt zu Hörgern für die Region gebraucht wird. Stellung nicht belegt, daher nicht gesetzt."
     },
     {
       "id": "person-elisabeth-trais",

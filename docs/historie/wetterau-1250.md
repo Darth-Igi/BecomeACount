@@ -94,6 +94,26 @@ Gambach als Kleeberger Gut ist aber nur beim Ortsverein (Stufe 3) belegt.
 | Todesjahre nach 1250 | nur in `anmerkung` | Daten beschreiben das Stichjahr; Erbfall frei (offene Fragen 10, 15) |
 | Reichstruchsess Philipp I. | nur in `anmerkung` | Hofamt ohne Orts- oder Regionsbezug in Format v1 nicht abbildbar (offene Frage 17) |
 
+## Nachtrag 13.12.2026: LAGIS Gambach und Ober-Hörgern, Baur-OCR
+
+Quellen: `quellen-lokal/lagis-gambach.txt`, `lagis-ober-hörgern.txt` (Textkopien des Menschen) und `baur-ocr.txt`.
+Die OCR-Datei deckt Heft 1 (bis 1299) samt Regestenteil ab; spätere Teile (14. Jh., z. B. AUB 3 Nr. 286, 357) fehlen.
+
+| Befund | Fundstelle | Umsetzung |
+|---|---|---|
+| Konrad von Trais Zeuge 1220 | AUB Nr. 9, S. 6 | Nachweis haus-trais |
+| **Konrad, Pfarrer (plebanus) in Trais**, 6.6.1242 | AUB Nr. 32, S. 21 | neue Person `person-konrad-pfarrer-trais` |
+| Ulrich „junior“ von Münzenberg urkundet 1.12.1247 und März 1248; Konrad Vogt von Trais in der Zeugengruppe der **milites**; Werner Schultheiß in Münzenberg | AUB S. 36 f.; Nr. 53, S. 37 | Stand `ritter` gestützt; Sterbejahr Ulrichs I. auf 1239–1249 erweitert |
+| Gambach: Ersterwähnung 798 (CL III Nr. 2917 = 3762d), genaue Koordinate, 1266 Güter des G. von Limburg, Patronat 1289–1304 Limburg, Kirche 1289, Pfarrei 1364, Wüstungen Altstadt und Bockenheim | LAGIS Gambach | Ersterwähnung belegt; Limburg-Nachweise an den Rechten; **`pfarrei` für 1250 entfernt** |
+| Ober-Hörgern: Ersterwähnung 1222; Gericht 1271 bei der Falkensteiner Teilung; **1250/60 halber Zehnt zu Hörgern Eppsteiner Lehen Eberwin Cranichs von Kransberg** | LAGIS Ober-Hörgern, nach Wagner, Eppsteinsche Lehensverzeichnisse S. 61 Nr. 72 | neuer Ort, Haus Eppstein, Person Eberwin Cranich, zwei Rechte |
+
+**Ulrich I. von Münzenberg, Sterbejahr:** Die NDB nennt Erwähnungen bis 1239. Baur nennt 1247/48 den Aussteller „Vlricus junior“.
+Das kann einen lebenden Vater anzeigen, ist aber als weitergeführte Unterscheidung ebenso möglich; 1250 heißt er nur „Vlricus“.
+Entscheidung: Wert 1240 nach NDB, Spanne bis 1249. Für den Start 1250 ändert sich nichts. Klärung über Löffler oder die NDB-Vorlage.
+
+**Gambach, Pfarrei:** Widerspruch zwischen Ortsverein/Wikipedia (Lösung von Trais um 1200) und LAGIS (Kirche 1289, Pfarrei 1364).
+LAGIS Trais nennt 1323 nur Eberstadt und Münzenberg als Filialen. Für 1250 bleibt die Zugehörigkeit offen; prüfen über Kleinfeldt, Kirchenorganisation, S. 21.
+
 ## Nicht angelegt, aber für den Erbfall 1255 nötig
 
 Die übrigen Münzenberger Erbinnen und ihre Ehemänner: Mechtild (Engelhard von Weinsberg), Irmengard (Konrad von Weinsberg),

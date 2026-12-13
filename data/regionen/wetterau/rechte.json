@@ -181,6 +181,12 @@
           "url": "https://www.freundeskreis-muenzenberg.de/stadtteil-gambach/"
         },
         {
+          "art": "lexikon",
+          "titel": "Gambach, Wetteraukreis. In: Historisches Ortslexikon Hessen (LAGIS), Besitz und Patronat",
+          "fundstelle": "1266 G. v. Limburg an Johanniter Nieder-Weisel (HStAD A 3 Nr. 114/1); Patronat 1289–1304 Limburg",
+          "url": "https://lagis.hessen.de/de/orte/historisches-ortslexikon/alle-eintraege/12080_gambach"
+        },
+        {
           "art": "fachliteratur",
           "titel": "Isenburg (A). In: Höfe und Residenzen im spätmittelalterlichen Reich. Grafen und Herren (Residenzenforschung 15.IV)",
           "erscheinungsjahr": 2012,
@@ -188,7 +194,7 @@
           "url": "https://adw-goe.de/fileadmin/forschungsprojekte/resikom/dokumente/pdfs/HBIV/A_B_C_Isenburg.pdf"
         }
       ],
-      "anmerkung": "Der Ortsverein nennt um 1250 die Herren von Kleeberg und 1258 den Übergang an Limburg. Das passt zum Kleeberger Erbe der Isenburger und deren Teilung 1258 (Limburg/Grenzau). Daher hier Isenburg als Inhaber. Rechtsform Eigen ergänzt. Mit LAGIS Gambach prüfen."
+      "anmerkung": "Der Ortsverein nennt um 1250 die Herren von Kleeberg und 1258 den Übergang an Limburg. Das passt zum Kleeberger Erbe der Isenburger und deren Teilung 1258 (Limburg/Grenzau). LAGIS stützt das: 1266 verfügt G. von Limburg über Güter in Gambach, 1289–1304 hält Limburg das Patronat. Für 1250 (vor der Teilung) daher das Gesamthaus Isenburg als Inhaber. Rechtsform Eigen ergänzt."
     },
     {
       "id": "recht-niedergericht-gambach",
@@ -208,6 +214,49 @@
         }
       ],
       "anmerkung": "Eigener Gerichtsbezirk um 1200 nach Ortsverein; 1291 ein Schultheiß belegt; 1416 ist das Gericht unter mehrere Herren geteilt (Nassau ein Drittel). Für 1250 ungeteilt beim Grundherrn angesetzt."
+    },
+    {
+      "id": "recht-zehnt-ober-hoergern-cranich",
+      "art": "zehnt",
+      "bezeichnung": "Zehnt zu Hörgern, halber Teil",
+      "ort": "ort-ober-hoergern",
+      "inhaber": "person-eberwin-cranich",
+      "form": "lehen",
+      "herr": "haus-eppstein",
+      "anteil": 500,
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "lexikon",
+          "titel": "Ober-Hörgern, Wetteraukreis. In: Historisches Ortslexikon Hessen (LAGIS), Zehntverhältnisse",
+          "fundstelle": "1250/60 halber Zehnt zu Hörgern eppsteinsches Lehen Eberwins Cranich v. Cransberg",
+          "url": "https://lagis.hessen.de/de/orte/historisches-ortslexikon/alle-eintraege/12178_ober-hoergern"
+        },
+        {
+          "art": "edition",
+          "titel": "Paul Wagner (Hg.): Die eppsteinschen Lehensverzeichnisse und Zinsregister des XIII. Jahrhunderts",
+          "fundstelle": "S. 61 Nr. 72; S. 85 Nr. 165 (zitiert nach LAGIS, nicht eingesehen)"
+        }
+      ],
+      "anmerkung": "Lehnsverzeichnis von 1250/60, passt zum Stichjahr. Die Quelle sagt nur „Hörgern“; ob Ober- oder Nieder-Hörgern gemeint ist, ist unsicher (LAGIS führt es bei Ober-Hörgern). Herkunft aus dem Nüringer Erbe über Wortwin von Homburg (Lehnsverzeichnis 1282/83). Inhaber der anderen Zehnthälfte unbekannt, daher nicht angelegt."
+    },
+    {
+      "id": "recht-niedergericht-ober-hoergern",
+      "art": "niedergericht",
+      "bezeichnung": "Gericht zu Hörgern",
+      "ort": "ort-ober-hoergern",
+      "inhaber": "haus-muenzenberg",
+      "form": "eigen",
+      "quelle": "ergaenzt",
+      "nachweis": [
+        {
+          "art": "lexikon",
+          "titel": "Ober-Hörgern, Wetteraukreis. In: Historisches Ortslexikon Hessen (LAGIS), Herrschaft",
+          "fundstelle": "Falkensteiner Teilung 1271: Philipp erhält u. a. die Gerichtsbarkeit zu Ober-Hörgern",
+          "url": "https://lagis.hessen.de/de/orte/historisches-ortslexikon/alle-eintraege/12178_ober-hoergern"
+        }
+      ],
+      "anmerkung": "Rückschluss: 1271 teilen die Falkensteiner das Gericht als Teil ihres Münzenberger Erbes, also lag es 1250 bei Münzenberg. Rechtsform Eigen wie bei Trais ergänzt."
     },
     {
       "id": "recht-grundherrschaft-arnsburg",

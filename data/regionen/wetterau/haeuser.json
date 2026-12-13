@@ -107,8 +107,15 @@
           "art": "edition",
           "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
           "autor": "Ludwig Baur",
-          "fundstelle": "Nr. 2 (1198) S. 2; Nr. 56 (6.4.1250) S. 39 f.; Nr. 80 (1259) S. 53 f.; S. 143 (1287)",
+          "fundstelle": "Nr. 2 (1198) S. 2; Nr. 9 (1220) S. 6; Nr. 56 (6.4.1250) S. 39 f.; Nr. 80 (1259) S. 53 f.; S. 143 (1287)",
           "url": "https://mdz-nbn-resolving.de/details:bsb11697662"
+        },
+        {
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Nr. 53 (März 1248), S. 37: Cunradus advocatus de Dreise in der Zeugengruppe der milites",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=47"
         },
         {
           "art": "edition",
@@ -123,7 +130,7 @@
           "url": "https://de.wikipedia.org/wiki/Trais-Münzenberg"
         }
       ],
-      "anmerkung": "Existenz, Vogtamt 1250 und Ritterwürde der nächsten Generation sind belegt. Ergänzt sind Stand „ritter“ für 1250 (offene Frage 5) und dienstherr Münzenberg (Burgmannen der Münzenberger nur nach Wikipedia/Küther). Küther 1959 abgleichen."
+      "anmerkung": "Existenz (seit 1198, 1220 Konrad von Trais als Zeuge), Vogtamt 1250 und Ritterstand sind belegt: 1248 steht der Vogt Konrad in einer Urkunde Ulrichs von Münzenberg in der Gruppe der milites, 1272 sein Sohn Wernher als Ritter. Damit ist Stand „ritter“ für 1250 gestützt (Einstufung auf der Standesleiter bleibt Teil von offener Frage 5). Ergänzt ist dienstherr Münzenberg (Burgmannen der Münzenberger nur nach Wikipedia/Küther; die Zeugenschaft 1248 unter Münzenberger Leuten passt dazu). Küther 1959 abgleichen."
     },
     {
       "id": "haus-arnsburg",
@@ -142,6 +149,27 @@
           "url": "https://mdz-nbn-resolving.de/details:bsb11697662"
         }
       ]
+    },
+    {
+      "id": "haus-eppstein",
+      "name": "Herren von Eppstein",
+      "typ": "geschlecht",
+      "stand": "herr",
+      "beschreibung": "Edelfreie Herren im Taunus mit weitem Lehnshof. Um 1250/60 verzeichnen ihre Lehnsbücher den halben Zehnt zu Hörgern als Lehen Eberwin Cranichs von Kransberg; die Rechte stammen aus dem Besitz der um 1170 ausgestorbenen Grafen von Nürings.",
+      "quelle": "belegt",
+      "nachweis": [
+        {
+          "art": "lexikon",
+          "titel": "Ober-Hörgern, Wetteraukreis. In: Historisches Ortslexikon Hessen (LAGIS), Zehntverhältnisse",
+          "url": "https://lagis.hessen.de/de/orte/historisches-ortslexikon/alle-eintraege/12178_ober-hoergern"
+        },
+        {
+          "art": "edition",
+          "titel": "Paul Wagner (Hg.): Die eppsteinschen Lehensverzeichnisse und Zinsregister des XIII. Jahrhunderts",
+          "fundstelle": "S. 61 Nr. 72; S. 85 Nr. 165 (zitiert nach LAGIS, nicht eingesehen)"
+        }
+      ],
+      "anmerkung": "Ohne region und ohne Personen (Warnung W003 bewusst hingenommen): Das Haus sitzt im Taunus und tritt hier nur als Lehnsherr des Zehnten zu Ober-Hörgern auf. Herausgeber und Titel der Lehnsverzeichnisse nach Gedächtnis ergänzt; LAGIS zitiert nur „Wagner, Die eppsteinschen Lehensverzeichnisse“."
     },
     {
       "id": "haus-isenburg",

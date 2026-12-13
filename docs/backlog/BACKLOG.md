@@ -22,7 +22,7 @@ Der Lead verteilt die Tickets in dieser Reihenfolge; Tickets ohne gegenseitige A
 | T14 | Anteilsprüfung über Afterlehen-Ketten (D053 neu, D056) | sim-programmierer | T03 | offen |
 | T15 | Keine historische Zukunft im Startzustand (Lebensstand, S003 „nicht lebend“) | sim-programmierer | T12 | fertig |
 | T16 | Speichern und Laden im Frontend (Slots, Autosave, Chronik-Modus) | godot-programmierer, ui-programmierer | T13, T04 | offen |
-| T17 | Strukturfingerabdruck erfasst Aufzählungswerte | sim-programmierer | T13 | offen |
+| T17 | Strukturfingerabdruck erfasst Aufzählungswerte | sim-programmierer | T13 | fertig |
 | T18 | ADR „Im Spiel entstehende Objekte“ (Häuser, Orte, Rechte, Nebenlinien) | sim-architekt | Frage 19 | offen |
 | T19 | Leistung Spielstand (Budget ADR 0006, Maßnahmen N6) | sim-programmierer, qa-tester | T16 | offen |
 

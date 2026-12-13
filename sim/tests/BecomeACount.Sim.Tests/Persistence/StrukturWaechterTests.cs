@@ -57,7 +57,32 @@ public class StrukturWaechterTests
         _out.WriteLine($"Strukturfingerabdruck: 0x{fp:X16} (SaveFormat.Version {SaveFormat.Version})");
         Assert.True(SaveFormat.StructureFingerprint == fp,
             $"Die Feldstruktur von SimState.Write hat sich geändert (Fingerabdruck 0x{fp:X16}, hinterlegt 0x{SaveFormat.StructureFingerprint:X16}). " +
-            "Nach ADR 0006 Abschnitt 6: SaveFormat.Version erhöhen, Migration schreiben und SaveFormat.StructureFingerprint auf den neuen Wert setzen.");
+            "Nach ADR 0006 Abschnitt 6 und N7 (gilt auch für neue oder geänderte Werte gespeicherter Aufzählungen, siehe StateSchema.Aufzaehlungen): " +
+            "1. SaveFormat.Version erhöhen. 2. Migration schreiben (bei bloß neuem Aufzählungswert: Identität). 3. SaveFormat.StructureFingerprint auf den neuen Wert setzen. " +
+            "Zahlenwerte bestehender Aufzählungseinträge nie neu vergeben oder entfernen.");
+    }
+
+    [Fact]
+    public void Aufzaehlungen_ListeIstVollstaendig()
+    {
+        var rec = Aufzeichnen(Beispiel());
+        var erwartet = new HashSet<Type>(rec.EnumTypes) { typeof(RefKind) };   // RefKind steckt in den Verweisen
+        var liste = StateSchema.Aufzaehlungen.ToHashSet();
+        Assert.True(erwartet.SetEquals(liste),
+            "StateSchema.Aufzaehlungen weicht von den in Write geschriebenen Aufzählungen ab. Fehlend: " +
+            string.Join(", ", erwartet.Except(liste).Select(t => t.Name)) + "; überzählig: " + string.Join(", ", liste.Except(erwartet).Select(t => t.Name)));
+        Assert.Equal(liste.Count, StateSchema.Aufzaehlungen.Count);   // keine Doppelten
+        Assert.All(liste, t => Assert.True(t.IsEnum));
+    }
+
+    [Fact]
+    public void Fingerabdruck_ErfasstAufzaehlungswerte()
+    {
+        var eintraege = StateSchema.AufzaehlungsEintraege().ToList();
+        Assert.Contains("Lebensstand".Insert(0, "E:"), eintraege);
+        Assert.Contains("Tot=" + (int)Lebensstand.Tot, eintraege);
+        Assert.Contains("Haushalt=6", eintraege);
+        Assert.Contains("Graf=9", eintraege);
     }
 
     [Fact]

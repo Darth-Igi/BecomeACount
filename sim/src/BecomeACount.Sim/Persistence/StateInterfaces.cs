@@ -74,12 +74,18 @@ public static class StateIoExtensions
         System.Runtime.CompilerServices.Unsafe.SizeOf<T>() == 4 ? System.Runtime.CompilerServices.Unsafe.As<T, int>(ref value) : Convert.ToInt64(value);
 
     /// <summary>Schreibt eine Aufzählung als Zahl mit festem Wert.</summary>
-    public static void Enum<T>(this IStateWriter w, string name, T value) where T : struct, Enum =>
+    public static void Enum<T>(this IStateWriter w, string name, T value) where T : struct, Enum
+    {
+        (w as IAufzaehlungsSenke)?.Aufzaehlung(typeof(T));
         w.Int(name, EnumValue(value));
+    }
 
     /// <summary>Schreibt eine optionale Aufzählung (null = 0).</summary>
-    public static void Enum<T>(this IStateWriter w, string name, T? value) where T : struct, Enum =>
+    public static void Enum<T>(this IStateWriter w, string name, T? value) where T : struct, Enum
+    {
+        (w as IAufzaehlungsSenke)?.Aufzaehlung(typeof(T));
         w.Int(name, value is { } v ? EnumValue(v) : 0);
+    }
 
     /// <summary>Liest eine Ganzzahl im Bereich von int; sonst L010.</summary>
     public static int Int32(this IStateReader r, string name)
@@ -121,4 +127,35 @@ public static class StateSchema
         ["SimState.Events"] = "Ausgabe des letzten Tages, schon an das Frontend gegangen; nach dem Laden leer",
         ["SimState.Log"] = "begrenzte Debug-Ausgabe, kein Spielinhalt; dauerhafte Inhalte gehören in die Chronik",
     };
+
+    /// <summary>
+    /// Alle Aufzählungen, die über <c>Write</c> als Zahl gespeichert werden (ADR 0006, N7), dazu <see cref="RefKind"/> (steckt in der
+    /// Zahl der Verweise). Namen und Zahlenwerte gehen in den Strukturfingerabdruck ein; der Test <c>StrukturWaechterTests</c>
+    /// prüft die Liste auf Vollständigkeit. Wer in <c>Write</c> eine neue Aufzählung schreibt, trägt sie hier ein.
+    /// </summary>
+    public static readonly IReadOnlyList<Type> Aufzaehlungen = new[]
+    {
+        typeof(Data.Besitzform), typeof(Data.Geschlecht), typeof(Data.RechtstraegerArt), typeof(Data.SiedlungsZustand),
+        typeof(Data.Stand), typeof(Data.Stellung), typeof(World.Mahnstufe), typeof(RefKind), typeof(World.Lebensstand),
+    };
+
+    /// <summary>Kanonische Beschreibung aller Aufzählungswerte: je Typ (nach Name sortiert) die Paare Name=Zahl (nach Zahl, dann Name sortiert).</summary>
+    public static IEnumerable<string> AufzaehlungsEintraege()
+    {
+        foreach (var t in Aufzaehlungen.OrderBy(x => x.Name, StringComparer.Ordinal))
+        {
+            yield return "E:" + t.Name;
+            var namen = System.Enum.GetNames(t)
+                .Select(n => (Name: n, Wert: Convert.ToInt64(System.Enum.Parse(t, n))))
+                .OrderBy(x => x.Wert).ThenBy(x => x.Name, StringComparer.Ordinal);
+            foreach (var (name, wert) in namen) yield return $"{name}={wert}";
+        }
+    }
+}
+
+/// <summary>Optionale Zusatzschnittstelle eines Schreibers: meldet die Typen der geschriebenen Aufzählungen (für den Strukturwächter).</summary>
+public interface IAufzaehlungsSenke
+{
+    /// <summary>Eine Aufzählung vom Typ <paramref name="type"/> wurde geschrieben.</summary>
+    void Aufzaehlung(Type type);
 }

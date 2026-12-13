@@ -20,10 +20,10 @@ public static class SaveFormat
     public const int Version = 1;
 
     /// <summary>
-    /// Strukturfingerabdruck zu <see cref="Version"/>: Hash über Feldnamen, Typen und Verschachtelung eines Beispielzustands
+    /// Strukturfingerabdruck zu <see cref="Version"/>: Hash über Feldnamen, Typen und Verschachtelung eines Beispielzustands sowie Namen und Zahlenwerte aller gespeicherten Aufzählungen (<c>StateSchema.Aufzaehlungen</c>)
     /// ohne Werte (Test <c>StrukturWaechterTests</c>). Ändert sich die Struktur ohne Versionssprung, schlägt der Test fehl.
     /// </summary>
-    public const ulong StructureFingerprint = 0xD46D951386D696DAUL;
+    public const ulong StructureFingerprint = 0x30838264AB39080DUL;
 
     /// <summary>Wert des Feldes <c>format</c> in der Hülle.</summary>
     public const string FormatName = "becomeacount-spielstand";

@@ -102,8 +102,12 @@ internal static class SaveTestSupport
 }
 
 /// <summary>Zeichnet Namen, Typen und Verschachtelung der Schreibaufrufe auf (ohne Werte und Listenlängen).</summary>
-internal sealed class StructureRecorder : IStateWriter
+internal sealed class StructureRecorder : IStateWriter, IAufzaehlungsSenke
 {
+    /// <summary>Typen der über <c>Enum</c> geschriebenen Aufzählungen.</summary>
+    public readonly HashSet<Type> EnumTypes = new();
+    public void Aufzaehlung(Type type) => EnumTypes.Add(type);
+
     public readonly List<string> Entries = new();
     public readonly HashSet<string> Names = new(StringComparer.Ordinal);
 
@@ -137,6 +141,7 @@ internal sealed class StructureRecorder : IStateWriter
         var h = new StateHasher();
         h.Add(Entries.Count);
         foreach (var e in Entries) h.Add(e);
+        foreach (var e in StateSchema.AufzaehlungsEintraege()) h.Add(e);   // T17: Aufzählungswerte
         return h.Value;
     }
 }

@@ -63,4 +63,7 @@ license = "manuell erfasst; Quelle im Manifest-Feld 'modell'"
 # ---------------------------------------------------------------- Blender
 
 [blender]
-programm = "blender"        # Windows z. B.: "C:/Program Files/Blender Foundation/Blender 4.5/blender.exe"
+# Pfad mit "/" schreiben: In TOML-Strings mit "..." ist "\" ein Escape-Zeichen ("\P" wäre ein Syntaxfehler).
+# Alternativ einfache Anführungszeichen: 'C:\Program Files\...' (Literal-String, keine Escapes).
+# Steht Blender im PATH, genügt "blender".
+programm = "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"

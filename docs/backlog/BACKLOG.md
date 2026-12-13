@@ -22,6 +22,9 @@ Der Lead verteilt die Tickets in dieser Reihenfolge; Tickets ohne gegenseitige A
 | T14 | Anteilsprüfung über Afterlehen-Ketten (D053 neu, D056) | sim-programmierer | T03 | offen |
 | T15 | Keine historische Zukunft im Startzustand (Lebensstand, S003 „nicht lebend“) | sim-programmierer | T12 | fertig |
 | T16 | Speichern und Laden im Frontend (Slots, Autosave, Chronik-Modus) | godot-programmierer, ui-programmierer | T13, T04 | offen |
+| T17 | Strukturfingerabdruck erfasst Aufzählungswerte | sim-programmierer | T13 | offen |
+| T18 | ADR „Im Spiel entstehende Objekte“ (Häuser, Orte, Rechte, Nebenlinien) | sim-architekt | Frage 19 | offen |
+| T19 | Leistung Spielstand (Budget ADR 0006, Maßnahmen N6) | sim-programmierer, qa-tester | T16 | offen |
 
 T11 ist in `docs/pipeline/LOKAL-EINRICHTEN.md` beschrieben. Die Installation von ComfyUI und TRELLIS.2 macht der Mensch;
 erst danach läuft T07 mit lokalen Bildern.
@@ -146,3 +149,25 @@ gehören ins Frontend; der Kern arbeitet nur mit Streams. Schreiben auf die Plat
 
 Akzeptanz: Speichern und Laden aus dem Spiel; Prüfsumme in der Anzeige nach Laden gleich; Ablehnungsgründe
 (L-Codes) verständlich angezeigt (Deutsch/Englisch).
+
+## T17 – Strukturfingerabdruck über Aufzählungswerte
+
+ADR 0006, Nachtrag N7: Jeder neue Wert einer gespeicherten Aufzählung erhöht die Formatversion. Der Wächter
+erkennt das heute nicht. `StateSchema.Aufzaehlungen` in den Fingerabdruck aufnehmen.
+
+Akzeptanz: Neuer Enum-Wert ohne Versionssprung macht `StrukturWaechterTests` rot.
+
+## T18 – ADR „Im Spiel entstehende Objekte“
+
+Zu offener Frage 19 (Nebenlinie = eigenes Haus) und ADR 0006, N2: Stammdaten im Spiel entstandener Häuser,
+Orte und Rechte im Zustand, Schlüssel `haus-*n`, Hauptlinie des Spielers als Zustandsfeld.
+
+Akzeptanz: ADR vorgeschlagen und vom Menschen freigegeben; Umsetzungsliste.
+
+## T19 – Leistung Spielstand
+
+ADR 0006, N6: Schreiben ~60 ms, Laden ~160–190 ms (Budget 50/150 ms) auf dem Messrechner. Maßnahmen in Reihenfolge:
+Hintergrund-Komprimierung im Frontend, Lesen ohne `ToArray`, Schreibpuffer vorab bemessen, erst dann Binärformat.
+Messung mit echtem Spielstand nach T16.
+
+Akzeptanz: Budget eingehalten oder vom Menschen angepasst; Messung dokumentiert.

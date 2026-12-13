@@ -1,6 +1,7 @@
 # ADR 0006: Spielstandformat des Simulationskerns
 
-Datum: 13.12.2026 · Status: angenommen (13.12.2026) · Ticket: T02 · Bezug: ADR 0002 (Simulationskern), ADR 0004 (Datenformat),
+Datum: 13.12.2026 · Status: angenommen (13.12.2026), präzisiert durch Nachträge vom 13.12.2026 (Umsetzung T13) ·
+Ticket: T02, T13 · Bezug: ADR 0002 (Simulationskern), ADR 0004 (Datenformat),
 ADR 0005 (.NET 10), Skill `determinismus`
 
 ## Kontext
@@ -60,7 +61,7 @@ der Katalogreferenz keinen veränderlichen Zustand mehr (Regel, wird im Review g
 |---|---|---|---|
 | `Tick`, `Date` | ja | ja | `Date` ist aus Startjahr und `Tick` ableitbar; beide werden gespeichert, Gleichlauf wird beim Laden geprüft (L040) |
 | `Random.State` | ja | ja | ein `ulong`, als 16-stelliger Hex-Text |
-| Id-Zähler (`NextEventId`, künftig `NextPersonId` …, `NextCommandSerial`) | ja | ja | ohne sie vergibt ein geladener Stand andere Ids |
+| Id-Zähler (`NextEventId`, `NextOrtId` … `NextRechtId`, `NextCommandSerial`) und Erzeugungszähler (`NextPersonErzeugung`, `NextRechtErzeugung`; Nachtrag N2) | ja | ja | ohne sie vergibt ein geladener Stand andere Ids bzw. Schlüssel |
 | **Befehlswarteschlange** | ja | ja | wird Teil von `SimState` (Abschnitt 4) |
 | Partie-Einstellungen (`Seed`, `Startjahr`, Kampagnenlänge, Chronik-Modus, Sterblichkeitsstufe) | ja | ja | sind Spielregeln der Partie; heute nur `Seed` und `Startjahr` |
 | Inhaltsbezug (`ContentFormatVersion`, `ContentHash`, geladene Regionen) | ja | `ContentHash` ja | Abschnitt 5 |
@@ -89,6 +90,8 @@ Beides gehört zum .NET-Framework; keine NuGet-Pakete, kein reflexionsbasierter 
 
 Dateiendung `.bacsave`. Der Leser erkennt gzip an den ersten Bytes (`1F 8B`) und liest sonst unkomprimiertes JSON
 (für Fehlersuche und Testdateien).
+
+Beispiel aus der Planung; den Stand der Umsetzung (Version 1) zeigt Nachtrag N4.
 
 ```json
 {
@@ -154,7 +157,8 @@ Damit ein Spielstand nicht von der `int`-Nummerierung abhängt (Befund 6), gilt:
 - Zustandsobjekte speichern Verweise als `int`-Id (kompakt, schnell). Zusätzlich steht je Typ eine **Schlüsseltabelle**
   im Spielstand: `schluessel.<typ>[i]` ist die String-Id des Objekts mit `int`-Id `i + 1`.
 - Inhaltsobjekte haben ihre String-Id aus `data/`. **Im Spiel entstandene Objekte** bekommen bei der Erzeugung einen
-  dauerhaften Schlüssel `<präfix>-*<n>` (z. B. `person-*812`, `n` = Id bei der Erzeugung). Der `*` ist nach ADR 0004
+  dauerhaften Schlüssel `<präfix>-*<n>` (z. B. `person-*812`, `n` = Erzeugungsnummer aus einem eigenen Zähler, nicht
+  die Id; Nachtrag N2). Der `*` ist nach ADR 0004
   in Daten-Ids verboten; Kollisionen sind ausgeschlossen. Der Schlüssel bleibt auch dann gleich, wenn sich die `int`-Id
   später durch einen Inhaltsabgleich ändert.
 - Verweise schreibt der Zustand über `IStateWriter.Ref(name, RefKind, id)`, nie als nackte Zahl. So kennt der Leser
@@ -169,7 +173,7 @@ Ablauf beim Laden:
 3. **`ContentHash` verschieden** (Stufe 2, vor dem ersten externen Spieltest, abhängig von offener Frage 12):
    Inhaltsabgleich über die Schlüssel. Inhaltsobjekte bekommen die `int`-Ids des neuen Katalogs, im Spiel entstandene
    Objekte die Ids dahinter in der Reihenfolge ihrer Erzeugungsnummer; alle Verweise werden umgeschlüsselt. Fehlt ein
-   im Spielstand verwendetes Inhaltsobjekt im neuen Katalog, wird abgelehnt (L032). Neue Inhaltsobjekte bekommen den
+   im Spielstand verwendetes Inhaltsobjekt im neuen Katalog, wird abgelehnt (L032; offener Punkt, Nachtrag N8). Neue Inhaltsobjekte bekommen den
    Startzustand nach den Regeln des `StartStateBuilder`. Der Spielstand vermerkt den Abgleich im Kopf
    (`inhaltsabgleiche`); bitgleiches Weiterlaufen gegenüber der alten Version gibt es dann per Definition nicht.
 
@@ -257,8 +261,9 @@ public sealed class SaveLoadResult
 public static class SaveFormat
 {
     public const int Version = 1;
-    public static void Write(Simulation sim, SaveMetadata meta, Stream output, bool compress = true);
-    public static SaveHeader ReadHeader(Stream input);            // nur Kopf, für das Lademenü
+    public static void Write(Simulation sim, SaveMetadata meta, Stream output, bool compress = true,
+        bool indented = false);                                   // Nachtrag N1; Katalog aus sim.Catalog
+    public static SaveHeader ReadHeader(Stream input);            // nur Kopf, für das Lademenü; wirft SaveException (N1)
     public static SaveLoadResult Read(Stream input, ContentCatalog? catalog);  // catalog null nur für den Prototyp ohne Inhalte
 }
 ```
@@ -318,6 +323,7 @@ Tests in `sim/tests/BecomeACount.Sim.Tests/` (`qa-tester`, Ausnahme Punkt 1: mit
 8. **Leistung**: Spielstand nach 150 Jahren schreiben und lesen, Zeit und Größe in `docs/qa/` dokumentieren.
    Vorläufiges Budget für den späten Zustand (Mengengerüst oben): Schreiben in den Speicher unter 50 ms, Laden unter
    150 ms, Datei unter 2 MB. Bei Überschreitung zuerst messen, dann über einen binären `IStateWriter` entscheiden.
+   Messung und Bewertung nach T13: Nachtrag N6.
 
 ### 10. Frontend (zur Einordnung, Umsetzung später)
 
@@ -399,3 +405,227 @@ Reihenfolge: nach dem laufenden Loader-Auftrag (ADR 0004), damit nicht zwei Auft
 | 10 | Wiederholungsformat (Seed, Startoptionen, `ContentHash`, `kernVersion`, Befehlsprotokoll) | eigenes ADR, `sim-architekt`, vor dem Multiplayer |
 
 Abnahme: `dotnet test sim` grün einschließlich T02-Roundtrip und Mehrpunkt-Roundtrip; Leistungswerte dokumentiert.
+
+## Nachträge 13.12.2026 (Umsetzung T13)
+
+Präzisierungen nach Umsetzung und QA-Abnahme der Spielstände (`docs/qa/T13.md`, Abschnitte 4, 6 und 8; Code in
+`sim/src/BecomeACount.Sim/Persistence/`, `Simulation.cs`, `World/SimState.cs`, `World/ContentState.cs`). Sie halten
+fest, wie der Kern arbeitet. N1 bis N6 ändern keinen Grundsatz dieses ADR; N7 erweitert die Versionsregel aus
+Abschnitt 6; N8 ist ein offener Punkt für Stufe 2. `SaveFormat.Version` bleibt 1.
+
+### N1. Schnittstelle von `SaveFormat` und `Simulation`
+
+- **`SaveFormat.Write(Simulation sim, SaveMetadata meta, Stream output, bool compress = true, bool indented = false)`.**
+  `indented` ist die in Abschnitt 3 genannte Fehlersuch-Option. Eingerückte Ausgabe ist kein kanonischer Spielstand:
+  Tests, Prüfsummen und Byte-Vergleiche verwenden sie nie. Der Leser akzeptiert sie (Leerraum ist für JSON bedeutungslos).
+- **Der Katalog kommt aus der Simulation.** `Simulation` hat die Eigenschaft `Catalog` (unveränderlich, nicht im Spielstand)
+  und den Konstruktor `new Simulation(SimState state, ContentCatalog? catalog = null)`. `Write` braucht den Katalog für die
+  Schlüsseltabellen (String-Id je Inhaltsobjekt); `Read` übergibt den geladenen Katalog an die neue `Simulation`. Das ist
+  die „Katalogreferenz“ aus Abschnitt 2, kein veränderlicher Zustand.
+  Vorschlag (nicht umgesetzt, kleiner Auftrag an den `sim-programmierer`): Der Konstruktor prüft
+  `state.ContentHash == (catalog?.ContentHash ?? 0)` und wirft sonst. Heute fiele ein falsch gepaarter Katalog erst beim
+  Speichern (Schlüssel nicht bestimmbar) oder gar nicht auf (gleich lange Listen, falsche Schlüssel).
+- **`Write` wirft, statt Teildaten zu schreiben:** `InvalidOperationException` während `Step()` (siehe unten) und wenn
+  ein Objekt ohne Erzeugungsnummer keinen Katalogeintrag hat (Zustand nicht speicherbar). Schlüssel und Prüfsumme werden
+  vor dem ersten Byte berechnet; bei einem Fehler bleibt `output` unberührt.
+- **`ReadHeader(Stream)` wirft `SaveException`** mit `Code` und `JsonPath` (L001 nicht lesbar oder abgeschnitten, L002
+  fremdes `format`, L003 neuere Version, L010 Kopf fehlt oder Feld ungültig). `Read` dagegen wirft nie, sondern liefert
+  `SaveLoadResult` mit genau einer Diagnose. Grund für den Unterschied: Das Lademenü listet viele Dateien und zeigt je
+  Datei entweder den Kopf oder einen Fehler; eine Ausnahme mit Code genügt dort. `ReadHeader` entpackt höchstens 64 KiB.
+  `ReadHeader` prüft **nicht** gegen den Katalog (L020 bis L022). Das Lademenü kann `SaveHeader.ContentHash` selbst mit
+  dem geladenen Katalog vergleichen und „passt nicht zu diesen Inhaltsdaten“ anzeigen, ohne den Stand zu laden.
+- **`Simulation.IsStepping`** ist während `Step()` wahr (gesetzt in `try`/`finally`). `Write` wirft dann
+  `InvalidOperationException`. Damit ist die Regel „gespeichert wird nur zwischen zwei `Step()`“ (Abschnitt 2) erzwungen,
+  auch für Befehle und Systeme, die innerhalb von `Step()` laufen. `IsStepping` ist kein Zustand: Es ist zwischen zwei
+  Schritten immer falsch und wird nicht gespeichert.
+
+### N2. Erzeugungsnummern und Schlüssel `*n`
+
+- Abschnitt 5 nannte `n` = Id bei der Erzeugung. Umgesetzt ist ein **eigener Erzeugungszähler je Typ**:
+  `SimState.NextPersonErzeugung`, `SimState.NextRechtErzeugung` (beginnen bei 1, im Spielstand `naechstePersonErzeugung`,
+  `naechsteRechtErzeugung`, im Hash). `PersonState.Erzeugung` und `RechtState.Erzeugung` sind 0 bei Inhaltsobjekten und
+  sonst die Erzeugungsnummer; der Schlüssel lautet `person-*{Erzeugung}` bzw. `recht-*{Erzeugung}`.
+- Grund: Nach einem Inhaltsabgleich (Stufe 2) verschieben sich die `int`-Ids. Würde `n` aus der Id genommen, bekäme ein
+  danach geborenes Kind dieselbe Id wie ein früher geborenes vor dem Abgleich und damit denselben Schlüssel. Der
+  Erzeugungszähler hängt nur von der Zahl der im Spiel erzeugten Objekte ab und wird vom Abgleich nie verändert.
+- Erzeugt wird nur über **`SimState.ReservePerson()`** und **`SimState.ReserveRecht()`**: Sie liefern Id und
+  Erzeugungsnummer zusammen und erhöhen beide Zähler. Ein System, das `NextPersonId` direkt hochzählt, erzeugt ein Objekt
+  ohne Schlüssel; das Speichern scheitert dann (N1). Review-Regel: Neue Objekte nur über `Reserve*`.
+- Prüfung beim Laden (L040): Erzeugungsnummern ungleich 0 steigen in Id-Reihenfolge streng an und liegen unter dem Zähler.
+- **Lücke für künftige Typen:** `HausState` und `OrtState` haben noch keine Erzeugungsnummer (`ComputeKeys` übergibt 0).
+  Ein im Spiel entstehendes Haus (Nebenlinie, offene Frage 19) oder ein neuer Ort (Rodung) ist damit heute nicht
+  speicherbar. Wer das erste solche System baut, ergänzt `Erzeugung`, `NextHausErzeugung` bzw. `NextOrtErzeugung` und
+  `ReserveHaus`/`ReserveOrt` nach demselben Muster (Formatänderung, Version + 1). Die Stammdaten solcher Objekte (Name,
+  Typ, Region, Stammhaus), die bei Inhaltsobjekten nur im Katalog stehen, brauchen dann einen Platz im Zustand; das
+  regelt ein eigenes ADR (siehe Empfehlung zu offener Frage 19).
+
+### N3. Rechtsträger im Spielstand
+
+Inhaber und Herr eines Rechts sind ein Haus oder eine Person (`Rechtstraeger`, ADR 0004). Geschrieben wird je Träger
+zuerst die Art als Zahl, dann der Verweis passend zur Art:
+
+| Feld | Inhalt |
+|---|---|
+| `inhaberArt` | `RechtstraegerArt` (1 Haus, 2 Person) |
+| `inhaber` | `Ref` mit `RefKind.Haus` bzw. `RefKind.Person` je nach `inhaberArt` |
+| `herrArt` | 0 = kein Herr (Eigen), sonst wie `inhaberArt` |
+| `herr` | `Ref` passend zu `herrArt`; bei `herrArt` 0 muss er 0 sein (sonst L040) |
+
+Die Art steht vor dem Verweis, weil der Leser die `RefKind` erst aus ihr kennt; die Feldreihenfolge ist damit bindend.
+Es gibt bewusst **keine** `RefKind` „Rechtsträger“: Jeder Verweis bleibt eindeutig Haus oder Person und kann im
+Inhaltsabgleich (Stufe 2) über die Schlüsseltabelle des richtigen Typs umgeschlüsselt werden.
+
+### N4. Beispiel-JSON (Stand Version 1)
+
+Gekürzt, eingerückt nur zur Lesbarkeit. Feldnamen und Reihenfolge wie in `SimState.Write`; die Schlüsseltabellen stehen
+am Ende von `zustand`.
+
+```json
+{
+  "format": "becomeacount-spielstand",
+  "version": 1,
+  "kopf": {
+    "kernVersion": "0.1.0+cc10b31",
+    "tick": 18250, "jahr": 1300, "tagImJahr": 1,
+    "zustandHash": "AAEA04BA05274737",
+    "inhalt": { "formatVersion": 1, "contentHash": "…", "regionen": ["region-wetterau"] },
+    "frontend": { "slot": "Spielstand 3", "gespeichertUtc": "2026-12-13T18:04:00Z", "spielzeitSekunden": 41200 }
+  },
+  "zustand": {
+    "partie": { "seed": "000000000000002A", "startjahr": 1250, "contentHash": "…", "heimatort": 31 },
+    "tick": 18250, "datum": { "jahr": 1300, "tagImJahr": 1 },
+    "zufall": "…",
+    "naechsteEreignisId": 812, "naechsteBefehlsnummer": 67,
+    "naechsteOrtId": 48, "naechsteHausId": 19, "naechstePersonId": 214, "naechsteRechtId": 96,
+    "naechstePersonErzeugung": 42, "naechsteRechtErzeugung": 3,
+    "befehle": [ { "nummer": 41, "typ": "verkaufe-getreide", "tick": 18615, "sequenz": 1,
+                   "haushalt": 1, "scheffel": 20, "pfennigJeScheffel": 6 } ],
+    "haushalte": [ { "id": 1, "name": "Familia des Spielers", "pfennig": 240, "…": "…" } ],
+    "orte": [ { "id": 1, "einwohner": 112, "hufen": 24, "zustand": 1 } ],
+    "haeuser": [ { "id": 1, "oberhaupt": 7, "stand": 7 } ],
+    "personen": [
+      { "id": 7, "erzeugung": 0, "geschlecht": 1, "geboren": 1228, "lebensstand": 2, "gestorben": 0,
+        "haus": 1, "vater": 0, "mutter": 0, "residenz": 3, "stellung": 1, "ehepartner": [8] },
+      { "id": 213, "erzeugung": 41, "geschlecht": 2, "geboren": 1299, "lebensstand": 2, "gestorben": 0,
+        "haus": 4, "vater": 180, "mutter": 181, "residenz": 31, "stellung": 0, "ehepartner": [] } ],
+    "rechte": [ { "id": 12, "erzeugung": 0, "inhaberArt": 1, "inhaber": 4, "herrArt": 1, "herr": 2,
+                  "form": 2, "anteilPromille": 1000, "pfandsummePfennig": 0, "aktiv": true } ],
+    "chronik": [ { "id": 1, "tick": 0, "typ": 1, "wert": 0 } ],
+    "schluessel": {
+      "orte": ["ort-…", "…"], "haeuser": ["haus-…", "…"],
+      "personen": ["person-…", "…", "person-*41"], "rechte": ["recht-…", "…", "recht-*2"] }
+  }
+}
+```
+
+Abweichungen vom Planungsbeispiel in Abschnitt 3:
+
+- `partie.chronikModus` gibt es **noch nicht** im Zustand. Kampagnenlänge, Chronik-Modus und Sterblichkeitsstufe kommen
+  mit den Systemen, die sie lesen (jeweils Formatänderung, Version + 1). Heute enthält `partie` Seed, Startjahr,
+  `contentHash` und `heimatort`.
+- Neu: `naechsteOrtId` … `naechsteRechtId`, die Erzeugungszähler (N2), `orte`, `haeuser`, `personen`, `rechte`.
+- `chronik` ist der Platzhalter `ChronikEintrag(Id, Tick, Typ, Wert)` aus Umsetzungsliste Nr. 5. Das Eintragsformat aus
+  `docs/design/chronik.md` (Art, Kreis, Wichtigkeit, Bezüge, Werte) ersetzt ihn nach Entscheidung von offener Frage 13;
+  das ist eine Formatänderung, vor dem ersten externen Spieltest ohne Migration erlaubt.
+- `schluessel` enthält vier Tabellen (`orte`, `haeuser`, `personen`, `rechte`). Haushalte (Prototyp) haben keine
+  Schlüsseltabelle; ihre Ids stammen nicht aus dem Katalog.
+
+### N5. Zusätzliche Prüfungen und Grenzen beim Laden
+
+- **Kopf gegen Zustand** (L040): `kopf.inhalt.contentHash` muss gleich `zustand.partie.contentHash` sein, Tick und
+  Datum im Kopf gleich denen im Zustand. Sonst könnte ein bearbeiteter Kopf im Lademenü etwas anderes zeigen, als geladen wird.
+- **`SaveFormat.MaxJsonBytes`** begrenzt die entpackte Größe (Schutz vor gzip-Bomben, L001). Festgelegt: **64 MiB**
+  (umgesetzt von 256 MiB, Änderung läuft beim `sim-programmierer`; Designwert in `docs/design/werte.md`). Begründung:
+  Ein Stand mit 20.000 Personen hat 4 MB JSON (N6), 64 MiB lassen das Sechzehnfache Luft. Weil der `MemoryStream`
+  beim Wachsen verdoppelt, liegt die Spitze des Arbeitsspeichers bei einer Bombe etwa beim Zweieinhalbfachen der Grenze
+  (QA maß bei 256 MiB eine Spitze von 628 MiB); bei 64 MiB sind es etwa 160 MiB. Wächst der echte Spielstand über ein
+  Viertel der Grenze, wird sie angehoben (Messung in `docs/qa/`).
+- **`Log`** ist auf `SimState.LogMaxZeilen` (1000) begrenzt (Umsetzungsliste Nr. 5) und steht in `StateSchema.Ausgenommen`.
+
+### N6. Gemessene Leistung und Bewertung
+
+Messung `docs/qa/T13.md`, Abschnitt 6: 20.004 Personen, 3.005 Rechte, 2.000 Chronik-Einträge (Mengengerüst dieses ADR).
+Rechner: Ryzen 7 5800X3D, also **oberhalb** der Mittelklasse, auf die das Projekt zielt.
+
+| Messung | Release | Budget | Bewertung |
+|---|---|---|---|
+| JSON roh / gzip | 4.079 KiB / 481 KiB | Datei unter 2 MB | eingehalten (Schätzung 5 MB / 1 MB lag zu hoch) |
+| Schreiben (roh bzw. mit gzip) | etwa 60 ms bzw. 62–66 ms | unter 50 ms | um etwa 20 % überschritten |
+| Laden (gzip) | etwa 160 ms | unter 150 ms | um etwa 7 % überschritten |
+| `ComputeHash()` | 5–9 ms | – | unkritisch |
+
+Bewertung:
+
+- Die Überschreitung ist gering, aber auf Mittelklasse-Rechnern ist mit dem 1,5- bis 2-fachen zu rechnen (Schreiben
+  etwa 100 ms, Laden etwa 250–300 ms). Release ist nicht schneller als Debug; die Zeit liegt in Framework-Code
+  (JSON, gzip, Allokation), nicht in unserer Logik.
+- **Laden** ist unkritisch für das Spielgefühl (Ladebildschirm), **Schreiben** nicht: Das Schreiben des Zustands läuft
+  synchron zwischen zwei `Step()` und hält das Spiel an. Bei Autosave zu Neujahr wären 100 ms ein sichtbarer Ruck.
+- Das Budget bleibt **unverändert** (50 ms / 150 ms, Release, Mengengerüst); der Leistungstest behält den Faktor 3 gegen
+  Flackern. Die Überschreitung wird angenommen, bis folgende Maßnahmen umgesetzt sind (eigenes Ticket, in dieser
+  Reihenfolge, je mit Messung):
+  1. Frontend: `Write(..., compress: false)` in einen `MemoryStream` auf dem Hauptthread, gzip und Schreiben auf die
+     Platte im Hintergrund (wie Abschnitt 10). Das nimmt gzip aus der Pause.
+  2. `Read`: das JSON nur einmal parsen. Heute parst `PeekVersion` das ganze Dokument, danach `JsonDocument.Parse` ein
+     zweites Mal (bei Migration ein drittes). Die Version wie in `ReadHeader` mit `Utf8JsonReader` aus dem Anfang lesen;
+     `MemoryStream.ToArray` durch `TryGetBuffer` ersetzen.
+  3. `Write`: Puffer des `Utf8JsonWriter` vorab bemessen (Größe des letzten Standes), Schlüsseltabellen ohne
+     Zwischenlisten schreiben.
+  4. Erst wenn das nicht reicht: binärer `IStateWriter` (Alternative aus Abschnitt „Format“), JSON bleibt für Fehlersuche.
+
+### N7. Neue Aufzählungswerte sind Formatänderungen (Chronik, Regel 10)
+
+`docs/design/chronik.md`, Regel 10, schlägt vor, dass jede neue `ChronikArt` oder `ChronikRolle` die Formatversion
+erhöht. **Bestätigt und verallgemeinert:**
+
+- **Jeder neue Wert einer Aufzählung, die im Spielstand steht** (alle über `IStateWriter.Enum` geschriebenen, z. B.
+  `Stand`, `Lebensstand`, `Besitzform`, `RechtstraegerArt`, künftig `ChronikArt`, `ChronikRolle`, und `RefKind`), ist
+  eine Änderung des Spielstandformats: `SaveFormat.Version` + 1.
+- Die Migration dazu ist die **Identität** (`node => node`). Sie ist trotzdem Pflicht (ab dem ersten externen
+  Spieltest), weil die Kette lückenlos sein muss.
+- Zahlenwerte werden **nie** neu vergeben oder entfernt. Ein nicht mehr erzeugter Wert bleibt definiert (als veraltet
+  kommentiert), damit alte Spielstände lesbar bleiben.
+- Aufzählungen werden mit `IStateReader.Enum`/`EnumOrNull` gelesen, nie als nackte Zahl. Der Leser lehnt nicht
+  definierte Werte mit L010 ab. Der Chronik-Platzhalter schreibt `typ` heute als `int`; das endgültige Format schreibt
+  `art` und `rolle` als Aufzählung.
+
+Begründung:
+
+- Ohne Versionssprung lädt ein älterer Build einen neueren Stand bis zum ersten unbekannten Wert und meldet dann L010
+  „Wert nicht definiert“ – eine irreführende Meldung („beschädigt“), wo L003 („aus neuerem Build“) richtig wäre. Mit
+  Versionssprung lehnt er sauber und vor dem Lesen ab.
+- Überspringen unbekannter Chronik-Einträge (vorwärtskompatibel) ist ausgeschlossen: Die Chronik ist im Hash, ein
+  gekürzter Zustand ergäbe L050, und Teilladen verbietet Abschnitt 7.
+- Kosten: eine Zeile in `Migrations` je neuer Art. Versionen sind ganze Zahlen; viele Sprünge schaden nicht.
+
+Alternative betrachtet: eigene Unterversion nur für Aufzählungen (`chronikVersion`). Abgelehnt: zwei Versionsnummern
+für eine Datei, ohne Gewinn, weil jede Unterversion wieder Ablehnung oder Migration bräuchte.
+
+**Wächter:** Der Strukturfingerabdruck (Abschnitt 6) sieht neue Aufzählungswerte heute nicht, weil sie den Feldtyp
+nicht ändern. Auftrag an `sim-programmierer`/`qa-tester`: Der Fingerabdruck umfasst zusätzlich Name und alle definierten
+Zahlenwerte jeder Aufzählung, die im Zustand geschrieben wird (Liste `StateSchema.Aufzaehlungen` im Kern, der Test prüft
+per Reflexion, dass jede über `Enum` geschriebene Aufzählung darin steht). Dann erzwingt der `StrukturWaechterTests`
+den Versionssprung wie bei neuen Feldern. Ergänzung des Skills `determinismus` (Muster „Neue Zustandsfelder“): neue
+Aufzählungswerte gleichstellen (Lead).
+
+### N8. Offener Punkt für Stufe 2: L032 bei entfernten Inhaltseinträgen
+
+Abschnitt 5 lehnt in Stufe 2 ab, wenn ein „im Spielstand verwendetes“ Inhaltsobjekt im neuen Katalog fehlt (L032).
+Nach der Umsetzung ist **jedes** Inhaltsobjekt der Typen Ort, Haus, Person und Recht verwendet, weil der Zustand für
+jedes ein Zustandsobjekt führt (Index = Id − 1). Folge: Entfernt der `historiker` nach dem ersten externen Spieltest
+einen einzigen Eintrag aus `data/` (Doppelung zusammengelegt, Person als unhistorisch erkannt, Recht falsch zugeordnet),
+wird **jeder** Spielstand mit L032 abgelehnt. Das widerspricht dem Zweck von Stufe 2 (offene Frage 12, Antwort b).
+
+Optionen, vor Umsetzung von Stufe 2 zu entscheiden (Umsetzungsliste Nr. 9):
+
+| Option | Wirkung |
+|---|---|
+| a. L032 streng wie beschlossen | einfach; jede Entfernung bricht alle Stände |
+| b. Ersatzliste in `data/`: entfernte Id → Ersatz-Id (`ersetztDurch`), gepflegt vom `historiker` | Doppelungen und Umbenennungen werden umgeschlüsselt; echte Entfernungen bleiben ein Problem |
+| c. „Unbenutzt“ eng fassen: Ein entferntes Objekt ist nur dann ein Fehler, wenn ein anderes Zustandsobjekt, ein Befehl oder die Chronik darauf verweist oder sein Zustand vom Startzustand abweicht; sonst fällt es still weg | die meisten Korrekturen (ungenutzte Orte, Personen entfernter Häuser) gehen durch |
+| d. Ids werden nach dem ersten externen Spieltest nie gelöscht, nur stillgelegt (`entfernt: true` in `data/`, Loader nimmt den Eintrag nicht ins Spiel, aber in die Schlüsselauflösung) | robust, aber Altlasten in `data/` und eine Ausnahme in ADR 0004 |
+
+Vorläufige Empfehlung: b und c zusammen; d nur, falls sich zeigt, dass entfernte, aber verwiesene Objekte häufig sind.
+Zusammenhang: Offene Frage 20 (Personen nie entfernen) und `chronik.md` Regel 8 vergrößern die Menge der verwiesenen
+Objekte, weil auch Verstorbene und Chronik-Bezüge auf Inhaltsobjekte zeigen. Die Entscheidung wird als Nachtrag zu
+diesem ADR festgehalten, wenn Stufe 2 geschnitten wird.

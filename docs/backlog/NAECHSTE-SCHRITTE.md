@@ -25,8 +25,8 @@ Lokale Quellen liegen in `quellen-lokal/` (per `.gitignore` ausgeschlossen): Bau
 dotnet --list-sdks          # 10.0.x muss erscheinen
 godot --version             # 4.8 … mono
 pdftoppm -v                 # Poppler für den historiker
-git lfs install             # einmalig im Repo, vor dem ersten Push
-git push origin main        # bisher ist nichts gepusht (selbst ausführen: ! git push origin main)
+git lfs install             # einmalig im Repo, bevor die ersten Bilder/Modelle committet werden
+                            # (Stand 8097f47 ist gepusht; bisher keine Binärdateien im Repo)
 ```
 
 ## Offene Entscheidungen des Menschen

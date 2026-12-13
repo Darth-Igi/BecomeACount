@@ -1,5 +1,6 @@
 using BecomeACount.Sim.Commands;
 using BecomeACount.Sim.Core;
+using BecomeACount.Sim.Events;
 using BecomeACount.Sim.World;
 
 namespace BecomeACount.Sim;
@@ -45,9 +46,16 @@ public sealed class Simulation
         _pending.Add(command);
     }
 
+    /// <summary>
+    /// Ereignisse des zuletzt simulierten Tages in stabiler Reihenfolge (nach Id).
+    /// Das Frontend ruft dies nach jedem <see cref="Step"/> ab; jedes Ereignis erscheint genau einmal.
+    /// </summary>
+    public IReadOnlyList<SimEvent> LastEvents => State.Events;
+
     /// <summary>Einen Spieltag simulieren.</summary>
     public void Step()
     {
+        State.Events.Clear();
         foreach (var command in _pending
                      .Where(c => c.ExecuteAtTick == State.Tick)
                      .OrderBy(c => c.Sequence)
@@ -57,11 +65,14 @@ public sealed class Simulation
             _pending.Remove(command);
         }
 
+        KalenderEreignisse();
+
         foreach (var household in State.Households.OrderBy(h => h.Id))
         {
             Verbrauch(household);
             if (State.Date.DayOfYear == GameDate.Michaelis) Ernte(household);
             if (State.Date.DayOfYear == GameDate.Martini) Zinstermin(household);
+            Mahnwesen(household);
         }
 
         State.Date = State.Date.NextDay();
@@ -71,6 +82,18 @@ public sealed class Simulation
     public void StepDays(int days)
     {
         for (int i = 0; i < days; i++) Step();
+    }
+
+    private void KalenderEreignisse()
+    {
+        int day = State.Date.DayOfYear;
+        if (day == 1) State.Emit(SimEventType.Neujahr);
+        var (month, dom) = State.Date.ToMonthDay();
+        if (dom == 1 && month is 3 or 6 or 9 or 12)
+            State.Emit(SimEventType.JahreszeitBeginn, 0, (long)State.Date.Season);
+        if (day == GameDate.Walpurgis) State.Emit(SimEventType.TerminWalpurgis);
+        if (day == GameDate.Michaelis) State.Emit(SimEventType.TerminMichaelis);
+        if (day == GameDate.Martini) State.Emit(SimEventType.TerminMartini);
     }
 
     // Designwerte, keine Quellenwerte. Ausgearbeitet werden sie in docs/design/.
@@ -90,20 +113,69 @@ public sealed class Simulation
         int jeMorgen = missernte ? State.Random.NextInt(0, 2) : State.Random.NextInt(2, 5);
         long ertrag = (long)household.Morgen * jeMorgen;
         household.GetreideScheffel += ertrag;
+        State.Emit(SimEventType.ErnteEingefahren, household.Id, ertrag);
         State.Log.Add($"{State.Date}: Ernte {ertrag} Scheffel{(missernte ? " (Missernte)" : "")}.");
     }
 
     private void Zinstermin(Household household)
     {
-        if (household.Pfennig >= household.ZinsPfennig)
+        State.Emit(SimEventType.ZinsterminFaellig, household.Id, household.ZinsPfennig);
+        if (household.Mahnstufe != Mahnstufe.Keine)
+        {
+            // Offene Schuld läuft bereits: neuer Zins kommt dazu, Stufe und Frist bleiben.
+            household.SchuldPfennig += household.ZinsPfennig;
+            household.UnbezahlteZinsen++;
+            State.Log.Add($"{State.Date}: Zins zu Martini zur offenen Schuld addiert.");
+        }
+        else if (household.Pfennig >= household.ZinsPfennig)
         {
             household.Pfennig -= household.ZinsPfennig;
+            State.Emit(SimEventType.ZinsBezahlt, household.Id, household.ZinsPfennig);
             State.Log.Add($"{State.Date}: Zins zu Martini bezahlt.");
         }
         else
         {
             household.UnbezahlteZinsen++;
+            household.SchuldPfennig = household.ZinsPfennig;
+            household.Mahnstufe = Mahnstufe.Mahnung;
+            household.FristEndeTick = State.Tick + MahnWerte.MahnfristTage;
+            State.Emit(SimEventType.Mahnung, household.Id, household.SchuldPfennig);
             State.Log.Add($"{State.Date}: Zins nicht bezahlt (Mahnstufe {household.UnbezahlteZinsen}).");
+        }
+    }
+
+    /// <summary>Nachzahlung und Eskalation Mahnung → Buße → Klage (Platzhalter-Logik).</summary>
+    private void Mahnwesen(Household household)
+    {
+        if (household.Mahnstufe == Mahnstufe.Keine) return;
+
+        if (household.Pfennig >= household.SchuldPfennig)
+        {
+            household.Pfennig -= household.SchuldPfennig;
+            State.Emit(SimEventType.ZinsNachgezahlt, household.Id, household.SchuldPfennig);
+            State.Log.Add($"{State.Date}: Schuld nachgezahlt.");
+            household.SchuldPfennig = 0;
+            household.Mahnstufe = Mahnstufe.Keine;
+            household.FristEndeTick = 0;
+            return;
+        }
+
+        if (household.FristEndeTick == 0 || State.Tick < household.FristEndeTick) return;
+
+        if (household.Mahnstufe == Mahnstufe.Mahnung)
+        {
+            household.SchuldPfennig += household.ZinsPfennig * MahnWerte.BussePromille / 1000;
+            household.Mahnstufe = Mahnstufe.Busse;
+            household.FristEndeTick = State.Tick + MahnWerte.BussefristTage;
+            State.Emit(SimEventType.Busse, household.Id, household.SchuldPfennig);
+            State.Log.Add($"{State.Date}: Buße verhängt.");
+        }
+        else if (household.Mahnstufe == Mahnstufe.Busse)
+        {
+            household.Mahnstufe = Mahnstufe.Klage;
+            household.FristEndeTick = 0; // weitere Stufen (Lehnsentzug, Fehde) offen
+            State.Emit(SimEventType.Klage, household.Id, household.SchuldPfennig);
+            State.Log.Add($"{State.Date}: Klage erhoben.");
         }
     }
 }

@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{C1A76B84-E744-4BC8-AAEE-D38FC79AA8EB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Familia.Sim", "src\Familia.Sim\Familia.Sim.csproj", "{A431B2E5-88AB-4E52-9028-C96601E2D3D5}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{2E318488-E08D-46B8-BEE2-2AAE42A63E86}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Familia.Sim.Tests", "tests\Familia.Sim.Tests\Familia.Sim.Tests.csproj", "{7F27E92E-47D0-470B-80F4-CC6DC89F869F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A431B2E5-88AB-4E52-9028-C96601E2D3D5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A431B2E5-88AB-4E52-9028-C96601E2D3D5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A431B2E5-88AB-4E52-9028-C96601E2D3D5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A431B2E5-88AB-4E52-9028-C96601E2D3D5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7F27E92E-47D0-470B-80F4-CC6DC89F869F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7F27E92E-47D0-470B-80F4-CC6DC89F869F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7F27E92E-47D0-470B-80F4-CC6DC89F869F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7F27E92E-47D0-470B-80F4-CC6DC89F869F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{A431B2E5-88AB-4E52-9028-C96601E2D3D5} = {C1A76B84-E744-4BC8-AAEE-D38FC79AA8EB}
+		{7F27E92E-47D0-470B-80F4-CC6DC89F869F} = {2E318488-E08D-46B8-BEE2-2AAE42A63E86}
+	EndGlobalSection
+EndGlobal

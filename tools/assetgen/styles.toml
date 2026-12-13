@@ -1,0 +1,43 @@
+# Prompt-Stile der Asset-Pipeline. Verbindlich ist docs/art/STYLEGUIDE.md; hier steht die
+# technische Umsetzung als Prompt-Bausteine. Änderungen nur durch den art-director.
+# Prompts sind englisch, weil alle Bildmodelle damit am zuverlässigsten arbeiten.
+
+[stil.konzept3d]
+# Vorlage für Bild-zu-3D: ein Objekt, neutraler Hintergrund, keine Schatten, klare Silhouette.
+praefix = "Single isolated object for 3D reconstruction, three-quarter view from slightly above, centered, full object visible, plain light grey background, soft even studio lighting, no cast shadows, no people, no text."
+suffix = "Historically plausible Holy Roman Empire, Wetterau region, around 1250-1300. Realistic materials (timber, wattle and daub, thatch, fieldstone, weathered wood), muted natural colours, game asset, clean readable silhouette."
+negativ = "multiple objects, cropped, people, animals, text, watermark, logo, modern elements, glass windows, chimneys with bricks, fantasy, baroque, cartoon"
+groesse = [1024, 1024]
+
+[stil.textur]
+praefix = "Seamless tileable texture, top-down orthographic, flat even lighting, no perspective, no shadows."
+suffix = "Medieval Central Europe 13th century, realistic, photographic detail, muted natural palette."
+negativ = "seams, perspective, objects, text, watermark, strong highlights"
+groesse = [1024, 1024]
+
+[stil.buchmalerei]
+# Für Porträts, Ortsszenen, Chronik, Ereignisbilder.
+praefix = "Illuminated manuscript miniature in the style of German Gothic book painting of the 13th and early 14th century, flat perspective, bold dark outlines, gold leaf background with tooled pattern, mineral pigments (vermilion, azurite blue, malachite green, lead white), parchment texture."
+suffix = "Figures with stylised gestures, simple architectural frame, no modern elements."
+negativ = "photorealism, 3D render, modern clothing, text, letters, watermark, signature, renaissance perspective, anime"
+groesse = [1024, 1024]
+
+[stil.portraet]
+praefix = "Bust portrait as an illuminated manuscript miniature, German Gothic style around 1300, flat perspective, dark outlines, gold background, mineral pigments, parchment texture, single person facing three-quarter left."
+suffix = "Clothing and headwear appropriate to the person's estate in the Holy Roman Empire around 1250-1400."
+negativ = "photorealism, modern clothing, text, watermark, signature, multiple people, crown unless royal"
+groesse = [768, 1024]
+
+[stil.karte]
+# Regionalkarte und Reichsübersicht: gezeichnet wie eine illuminierte Landkarte.
+praefix = "Hand-drawn medieval map illumination on parchment, top-down, rivers in blue, forests as stylised trees, towns as small walled buildings, roads as fine lines, decorative border."
+suffix = "Readable as a game map, no labels, muted parchment palette with gold and vermilion accents."
+negativ = "text, letters, modern cartography, grid lines, compass rose with modern design, satellite view"
+groesse = [1536, 1024]
+
+[stil.ui]
+praefix = "Game UI element, ornamental frame or panel in Gothic manuscript style, parchment, gold leaf, red and blue initials ornament, front view, flat."
+suffix = "Clean edges, centre left empty for content, high contrast for readability."
+negativ = "text, letters, 3D perspective, photorealism, watermark"
+groesse = [1024, 1024]
+transparent = true

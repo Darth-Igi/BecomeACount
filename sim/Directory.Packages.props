@@ -1,0 +1,17 @@
+<Project>
+  <!-- Zentrale Paketversionen für alle Projekte unter sim/.
+       Transitives Pinning hebt auch indirekte Abhängigkeiten auf die hier genannte Version an. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageVersion Include="xunit" Version="2.9.2" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <PackageVersion Include="coverlet.collector" Version="6.0.2" />
+    <!-- Sicherheitsfix: CVE-2024-21907 betrifft Newtonsoft.Json vor 13.0.1 (indirekt über Testwerkzeuge) -->
+    <PackageVersion Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+</Project>

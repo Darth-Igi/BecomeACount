@@ -1,0 +1,66 @@
+# Konfiguration der Asset-Pipeline. Enthält KEINE Schlüssel: die stehen in .env (Vorlage .env.example).
+# Modellnamen ändern sich bei allen Anbietern häufig. Vor dem ersten Lauf die aktuellen Namen
+# in der Doku des Anbieters prüfen und hier eintragen. Lizenzhinweise: docs/adr/0003-ki-assets.md
+
+[standard]
+bildanbieter = "comfyui"    # openai | gemini | bfl | comfyui  (lokal: FLUX.2 klein 9B auf RTX 4080 Super)
+modellanbieter = "meshy"    # meshy | command | manuell    (nach Ticket T11 ggf. "command" für TRELLIS.2 lokal)
+
+# ---------------------------------------------------------------- Bilder
+
+[image.openai]
+api_key_env = "OPENAI_API_KEY"
+base_url = "https://api.openai.com/v1"
+model = "gpt-image-2"       # prüfen: neuere Varianten verfügbar?
+quality = "high"
+license = "Cloud-API; Rechte an Ausgaben laut OpenAI-Nutzungsbedingungen (vor Release prüfen)"
+
+[image.gemini]
+api_key_env = "GEMINI_API_KEY"
+base_url = "https://generativelanguage.googleapis.com/v1beta"
+model = ""                  # aktuelles Gemini-Bildmodell eintragen
+license = "Cloud-API; Rechte an Ausgaben laut Google-Nutzungsbedingungen (vor Release prüfen)"
+
+[image.bfl]
+api_key_env = "BFL_API_KEY"
+base_url = "https://api.bfl.ai/v1"
+endpoint = ""               # aktuelles FLUX-Modell der BFL-API eintragen
+output_format = "jpeg"
+license = "BFL-API; kommerzielle Nutzung der Ausgaben laut BFL enthalten"
+
+[image.comfyui]
+base_url = "http://127.0.0.1:8188"
+workflow = "tools/assetgen/workflows/txt2img_api.json"
+model_label = "FLUX.2 klein 9B FP8 (lokal, ComfyUI)"   # bei anderem Workflow anpassen
+license = "FLUX Non-Commercial License (für dieses nicht-kommerzielle Projekt erlaubt); bei FLUX.2 klein 4B: Apache 2.0"
+
+# ---------------------------------------------------------------- 3D
+
+[model3d.meshy]
+api_key_env = "MESHY_API_KEY"
+base_url = "https://api.meshy.ai/openapi/v1"   # v1 läuft laut Meshy bis 15.03.2027, dann auf v2 umstellen
+ai_model = "latest"
+plan = "pro"                # "free" => CC BY 4.0, Namensnennung wird automatisch im Manifest vermerkt
+topology = "triangle"
+target_polycount = 15000
+enable_pbr = true
+should_remesh = true
+license_paid = "Meshy Bezahlplan: private Nutzungsrechte, keine Namensnennung"
+license_free = "Meshy Free-Plan: CC BY 4.0, Namensnennung Pflicht"
+
+[model3d.command]
+# Lokales Bild-zu-3D-Modell. {input} und {output} werden ersetzt.
+# TRELLIS.2 (Einrichtung: docs/pipeline/LOKAL-EINRICHTEN.md), z. B.:
+# command = "conda run -n trellis2 --cwd /pfad/zu/TRELLIS.2 python /pfad/zu/becomeacount/tools/assetgen/local/trellis2_to_glb.py --image {input} --output {output}"
+command = ""
+model_label = "TRELLIS.2-4B (lokal)"
+license = "MIT (Modell); Abhängigkeiten nvdiffrast/nvdiffrec unter NVIDIA Source Code License (nur nicht-kommerziell; passt zu diesem Projekt)"
+timeout = 3600
+
+[model3d.manuell]
+license = "manuell erfasst; Quelle im Manifest-Feld 'modell'"
+
+# ---------------------------------------------------------------- Blender
+
+[blender]
+programm = "blender"        # Windows z. B.: "C:/Program Files/Blender Foundation/Blender 4.5/blender.exe"

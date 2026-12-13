@@ -1,0 +1,43 @@
+using BecomeACount.Sim.Core;
+
+namespace BecomeACount.Sim.World;
+
+/// <summary>
+/// Platzhalter-Haushalt für den Prototyp. Alle Mengen sind Ganzzahlen:
+/// Geld in Pfennig, Getreide in Scheffel, Land in Morgen.
+/// </summary>
+public sealed class Household
+{
+    public required int Id { get; init; }
+    public required string Name { get; init; }
+    public long Pfennig { get; set; }
+    public long GetreideScheffel { get; set; }
+    public int Morgen { get; set; }
+    public int Koepfe { get; set; }
+    /// <summary>Zins an den Herrn zu Martini, in Pfennig.</summary>
+    public long ZinsPfennig { get; set; }
+    public int UnbezahlteZinsen { get; set; }
+
+    public void AddToHash(StateHasher h) =>
+        h.Add(Id).Add(Name).Add(Pfennig).Add(GetreideScheffel).Add(Morgen).Add(Koepfe).Add(ZinsPfennig).Add(UnbezahlteZinsen);
+}
+
+/// <summary>Gesamter Simulationszustand. Muss vollständig serialisierbar und hashbar sein.</summary>
+public sealed class SimState
+{
+    public required GameDate Date { get; set; }
+    public required DeterministicRandom Random { get; init; }
+    public long Tick { get; set; }
+    /// <summary>Haushalte, immer nach Id sortiert halten.</summary>
+    public List<Household> Households { get; } = new();
+    public List<string> Log { get; } = new();
+
+    public ulong ComputeHash()
+    {
+        var h = new StateHasher();
+        h.Add(Tick).Add(Date.Year).Add(Date.DayOfYear).Add(Random.State);
+        foreach (var household in Households.OrderBy(x => x.Id))
+            household.AddToHash(h);
+        return h.Value;
+    }
+}

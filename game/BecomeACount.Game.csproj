@@ -1,0 +1,14 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <!-- Version muss zur installierten Godot-.NET-Version passen. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Nullable>enable</Nullable>
+    <RootNamespace>BecomeACount.Game</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Die Spiellogik lebt ausschließlich im engine-unabhängigen Simulationskern. -->
+    <ProjectReference Include="../sim/src/BecomeACount.Sim/BecomeACount.Sim.csproj" />
+  </ItemGroup>
+</Project>

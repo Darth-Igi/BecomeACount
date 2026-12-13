@@ -1,0 +1,26 @@
+# Geheimnisse
+.env
+.env.local
+.claude/settings.local.json
+
+# .NET
+bin/
+obj/
+*.user
+
+# IDE
+.idea/
+.vs/
+
+# Godot
+game/.godot/
+game/.mono/
+*.import.tmp
+
+# Python
+__pycache__/
+*.pyc
+
+# Betriebssystem
+.DS_Store
+Thumbs.db

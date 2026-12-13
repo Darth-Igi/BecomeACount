@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Familia Datenformat v1 – Häuser",
+  "description": "Datei data/regionen/<name>/haeuser.json oder data/allgemein/haeuser.json (Reich, Erzbistümer). Ein Haus ist ein Geschlecht, eine geistliche Institution, das Reich oder eine Stadt.",
+  "type": "object",
+  "required": ["format", "art", "eintraege"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": { "$ref": "common.schema.json#/$defs/formatVersion" },
+    "art": { "const": "haeuser" },
+    "eintraege": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/haus" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "haus": {
+      "type": "object",
+      "required": ["id", "name", "typ"],
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/herkunft" },
+        {
+          "if": { "properties": { "typ": { "const": "geschlecht" } }, "required": ["typ"] },
+          "then": { "required": ["stand"] }
+        }
+      ],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/hausId" },
+        "name": { "$ref": "common.schema.json#/$defs/kurztext" },
+        "typ": {
+          "description": "geschlecht: Familie mit Personen und Erbfolge. geistlich: Kloster, Stift, Bistum. reich: König/Reich als Lehnsherr (Kulisse). stadt: Stadtgemeinde.",
+          "enum": ["geschlecht", "geistlich", "reich", "stadt"]
+        },
+        "stand": {
+          "description": "Stufe der Standesleiter (GDD) zum Startzeitpunkt; nur für typ geschlecht. fuerst für Häuser oberhalb der Leiter (Kulisse).",
+          "enum": ["bauer", "meier", "dienstmann", "ritter", "burgmann", "amtmann", "herr", "erbhofamt", "graf", "fuerst"]
+        },
+        "region": { "description": "Heimatregion; fehlt bei Häusern der Reichsebene", "$ref": "common.schema.json#/$defs/regionId" },
+        "stammsitz": { "$ref": "common.schema.json#/$defs/ortId" },
+        "oberhaupt": { "description": "Oberhaupt zum Startzeitpunkt; Person muss diesem Haus angehören", "$ref": "common.schema.json#/$defs/personId" },
+        "dienstherr": {
+          "description": "Haus, dem das Haus als Ministerialen dienstpflichtig ist (z. B. haus-reich für Reichsministerialen)",
+          "$ref": "common.schema.json#/$defs/hausId"
+        },
+        "beschreibung": { "$ref": "common.schema.json#/$defs/text" }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

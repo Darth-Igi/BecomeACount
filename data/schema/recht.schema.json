@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Familia Datenformat v1 – Rechte",
+  "description": "Datei data/regionen/<name>/rechte.json. Ein Eintrag ist ein Besitztitel an einem Recht: wer (inhaber) hält was (art) woran (ort oder region), in welcher Form (form) und von wem (herr). Herrschaftsverhältnisse eines Ortes ergeben sich ausschließlich aus diesen Einträgen.",
+  "type": "object",
+  "required": ["format", "art", "eintraege"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": { "$ref": "common.schema.json#/$defs/formatVersion" },
+    "art": { "const": "rechte" },
+    "eintraege": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/recht" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "recht": {
+      "type": "object",
+      "required": ["id", "art", "form", "inhaber"],
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/herkunft" },
+        {
+          "description": "Genau ein Bezug: ort oder region",
+          "oneOf": [
+            { "required": ["ort"], "not": { "required": ["region"] } },
+            { "required": ["region"], "not": { "required": ["ort"] } }
+          ]
+        },
+        {
+          "description": "eigen (Allod) hat keinen Herrn, alle anderen Formen brauchen einen",
+          "if": { "properties": { "form": { "const": "eigen" } }, "required": ["form"] },
+          "then": { "not": { "anyOf": [{ "required": ["herr"] }, { "required": ["oberrecht"] }] } },
+          "else": { "required": ["herr"] }
+        },
+        {
+          "if": { "properties": { "form": { "const": "pfand" } }, "required": ["form"] },
+          "then": { "required": ["pfandsumme"] },
+          "else": { "not": { "required": ["pfandsumme"] } }
+        }
+      ],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/rechtId" },
+        "art": {
+          "description": "Rechtsart. Neue Arten brauchen Spiellogik und damit eine Formatänderung.",
+          "enum": [
+            "grundherrschaft",
+            "niedergericht",
+            "hochgericht",
+            "vogtei",
+            "zehnt",
+            "muehlenbann",
+            "marktrecht",
+            "zoll",
+            "geleit",
+            "wildbann",
+            "forst",
+            "fischerei",
+            "patronat",
+            "burglehen",
+            "burg",
+            "landvogtei",
+            "hofamt"
+          ]
+        },
+        "bezeichnung": { "description": "Anzeigename, wenn die Art allein nicht reicht (z. B. „Zehnt zu Gambach, halber Teil“)", "$ref": "common.schema.json#/$defs/kurztext" },
+        "ort": { "$ref": "common.schema.json#/$defs/ortId" },
+        "region": { "$ref": "common.schema.json#/$defs/regionId" },
+        "inhaber": { "$ref": "common.schema.json#/$defs/hausOderPersonId" },
+        "form": {
+          "description": "eigen = Allod; lehen; pfand; pacht; amt = auf Widerruf verliehenes Amt (z. B. Schultheiß, Amtmann)",
+          "enum": ["eigen", "lehen", "pfand", "pacht", "amt"]
+        },
+        "herr": { "description": "Lehns-, Pfand-, Pacht- oder Amtsherr", "$ref": "common.schema.json#/$defs/hausOderPersonId" },
+        "oberrecht": {
+          "description": "Recht, das der herr selbst an derselben Sache hält (Afterlehen-Kette). Muss gleiche art und gleichen Bezug haben.",
+          "$ref": "common.schema.json#/$defs/rechtId"
+        },
+        "anteil": {
+          "description": "Anteil in Promille (1000 = ganz), z. B. bei Ganerben oder geteiltem Zehnt. Standard 1000.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "seit": { "$ref": "common.schema.json#/$defs/jahresangabe" },
+        "pfandsumme": { "$ref": "common.schema.json#/$defs/betrag" },
+        "beschreibung": { "$ref": "common.schema.json#/$defs/text" }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

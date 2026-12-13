@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Familia Datenformat v1 – Orte",
+  "description": "Datei data/regionen/<name>/orte.json. Herrschaftsverhältnisse stehen NICHT hier, sondern als Recht-Einträge mit ort-Bezug (rechte.json).",
+  "type": "object",
+  "required": ["format", "art", "eintraege"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": { "$ref": "common.schema.json#/$defs/formatVersion" },
+    "art": { "const": "orte" },
+    "eintraege": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/ort" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "ort": {
+      "type": "object",
+      "required": ["id", "name", "region", "typ", "lage", "siedlung"],
+      "allOf": [{ "$ref": "common.schema.json#/$defs/herkunft" }],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/ortId" },
+        "name": { "description": "Heutiger bzw. im Spiel angezeigter Name", "$ref": "common.schema.json#/$defs/kurztext" },
+        "namensformen": {
+          "description": "Historische Schreibweisen, z. B. aus der Ersterwähnung",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["form"],
+            "properties": {
+              "form": { "$ref": "common.schema.json#/$defs/kurztext" },
+              "jahr": { "$ref": "common.schema.json#/$defs/jahresangabe" },
+              "nachweis": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/nachweis" } }
+            },
+            "additionalProperties": false
+          }
+        },
+        "region": { "$ref": "common.schema.json#/$defs/regionId" },
+        "typ": {
+          "description": "Siedlungs- bzw. Anlagentyp zum Startzeitpunkt",
+          "enum": ["dorf", "weiler", "hof", "muehle", "burg", "stadt", "markt", "kloster", "stift"]
+        },
+        "lage": {
+          "type": "object",
+          "required": ["koordinaten"],
+          "properties": {
+            "koordinaten": { "$ref": "common.schema.json#/$defs/koordinaten" },
+            "beschreibung": { "description": "z. B. Gewässer, Höhenlage, Straßen", "$ref": "common.schema.json#/$defs/text" },
+            "gewaesser": { "$ref": "common.schema.json#/$defs/kurztext" }
+          },
+          "additionalProperties": false
+        },
+        "ersterwaehnung": { "$ref": "common.schema.json#/$defs/jahresangabe" },
+        "siedlung": {
+          "description": "Wüstungsstatus. zustand gilt zum Startzeitpunkt; historischWuestAb ist nur Information (ab Spielstart entwickelt sich die Region frei).",
+          "type": "object",
+          "required": ["zustand"],
+          "properties": {
+            "zustand": { "enum": ["bewohnt", "teilwuest", "wuest"] },
+            "wuestSeit": { "$ref": "common.schema.json#/$defs/jahresangabe" },
+            "historischWuestAb": { "$ref": "common.schema.json#/$defs/jahresangabe" },
+            "anmerkung": { "$ref": "common.schema.json#/$defs/text" }
+          },
+          "additionalProperties": false
+        },
+        "einwohner": { "description": "Köpfe zum Startzeitpunkt", "$ref": "common.schema.json#/$defs/spanne" },
+        "hufen": { "description": "Zahl der Hufen der Gemarkung", "$ref": "common.schema.json#/$defs/spanne" },
+        "pfarrei": {
+          "description": "Ort der zuständigen Pfarrkirche (sich selbst, wenn eigene Pfarrei)",
+          "$ref": "common.schema.json#/$defs/ortId"
+        },
+        "nachbarorte": {
+          "description": "Benachbarte Orte. Eine Richtung genügt; der Loader ergänzt die Gegenrichtung.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/ortId" }
+        },
+        "beschreibung": { "$ref": "common.schema.json#/$defs/text" }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Familia Datenformat v1 – gemeinsame Bausteine",
+  "description": "Gemeinsame Definitionen für alle Inhaltsdateien in data/. Siehe docs/adr/0004-datenformat.md.",
+  "$defs": {
+    "formatVersion": {
+      "description": "Version des Datenformats. Der Loader akzeptiert nur die Version, die er kennt.",
+      "const": 1
+    },
+    "idTeil": {
+      "description": "kebab-case, nur a-z, 0-9 und Bindestrich, Umlaute umschreiben (ae, oe, ue, ss).",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "regionId": { "type": "string", "pattern": "^region-[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "ortId": { "type": "string", "pattern": "^ort-[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "hausId": { "type": "string", "pattern": "^haus-[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "personId": { "type": "string", "pattern": "^person-[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "rechtId": { "type": "string", "pattern": "^recht-[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "hausOderPersonId": {
+      "type": "string",
+      "pattern": "^(haus|person)-[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+
+    "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "kurztext": { "type": "string", "minLength": 1, "maxLength": 120 },
+
+    "quelle": {
+      "description": "belegt: mindestens ein nachweis. ergaenzt: anmerkung, warum plausibel.",
+      "enum": ["belegt", "ergaenzt"]
+    },
+
+    "nachweis": {
+      "type": "object",
+      "required": ["art", "titel"],
+      "properties": {
+        "art": {
+          "description": "Rangfolge nach Skill historische-quellen. wikipedia nie als alleiniger Nachweis.",
+          "enum": ["edition", "regest", "fachliteratur", "lexikon", "ueberblick", "wikipedia"]
+        },
+        "titel": { "$ref": "#/$defs/text" },
+        "autor": { "$ref": "#/$defs/kurztext" },
+        "erscheinungsjahr": { "type": "integer", "minimum": 1500, "maximum": 2100 },
+        "fundstelle": { "description": "Seite, Regest- oder Urkundennummer", "$ref": "#/$defs/kurztext" },
+        "url": { "type": "string", "pattern": "^https?://", "maxLength": 500 }
+      },
+      "additionalProperties": false
+    },
+
+    "herkunft": {
+      "description": "Pflichtblock jedes Eintrags. Wird per allOf eingebunden; der Eintrag setzt unevaluatedProperties: false.",
+      "type": "object",
+      "required": ["quelle"],
+      "properties": {
+        "quelle": { "$ref": "#/$defs/quelle" },
+        "nachweis": { "type": "array", "items": { "$ref": "#/$defs/nachweis" } },
+        "anmerkung": { "$ref": "#/$defs/text" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "quelle": { "const": "belegt" } }, "required": ["quelle"] },
+          "then": {
+            "required": ["nachweis"],
+            "properties": { "nachweis": { "minItems": 1 } }
+          }
+        },
+        {
+          "if": { "properties": { "quelle": { "const": "ergaenzt" } }, "required": ["quelle"] },
+          "then": { "required": ["anmerkung"] }
+        }
+      ]
+    },
+
+    "jahresangabe": {
+      "description": "Jahr als Zahl (sicher) oder als Objekt mit Unsicherheit bzw. Spanne. Kein Monat/Tag im Format v1.",
+      "oneOf": [
+        { "type": "integer", "minimum": 500, "maximum": 1600 },
+        {
+          "type": "object",
+          "required": ["wert"],
+          "properties": {
+            "wert": { "type": "integer", "minimum": 500, "maximum": 1600 },
+            "unsicher": { "type": "boolean" },
+            "fruehestens": { "type": "integer", "minimum": 500, "maximum": 1600 },
+            "spaetestens": { "type": "integer", "minimum": 500, "maximum": 1600 },
+            "quelle": { "$ref": "#/$defs/quelle" },
+            "nachweis": { "type": "array", "items": { "$ref": "#/$defs/nachweis" } },
+            "anmerkung": { "$ref": "#/$defs/text" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+
+    "spanne": {
+      "description": "Schätzwert als ganzzahlige Spanne mit eigener Herkunft. Einheit steht im Feldnamen.",
+      "type": "object",
+      "required": ["min", "max", "quelle"],
+      "properties": {
+        "min": { "type": "integer", "minimum": 0 },
+        "max": { "type": "integer", "minimum": 0 },
+        "quelle": { "$ref": "#/$defs/quelle" },
+        "nachweis": { "type": "array", "items": { "$ref": "#/$defs/nachweis" } },
+        "anmerkung": { "$ref": "#/$defs/text" }
+      },
+      "additionalProperties": false,
+      "if": { "properties": { "quelle": { "const": "belegt" } } },
+      "then": { "required": ["nachweis"], "properties": { "nachweis": { "minItems": 1 } } }
+    },
+
+    "koordinaten": {
+      "description": "WGS84 in Grad, höchstens 6 Nachkommastellen. Der Loader liest die Zahl als Text und wandelt sie ohne Gleitkomma in Mikrograd (int) um.",
+      "type": "object",
+      "required": ["breite", "laenge"],
+      "properties": {
+        "breite": { "type": "number", "minimum": 35, "maximum": 60 },
+        "laenge": { "type": "number", "minimum": -5, "maximum": 25 },
+        "genauigkeit": {
+          "description": "ort: Lage bekannt; ungefaehr: Wüstung oder Lage nur aus Flurnamen erschlossen",
+          "enum": ["ort", "ungefaehr"]
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "betrag": {
+      "description": "Historischer Geldbetrag in der Einheit der Quelle. Umrechnung in Pfennig ist ein Designwert (docs/design/werte.md).",
+      "type": "object",
+      "required": ["wert", "einheit"],
+      "properties": {
+        "wert": { "type": "integer", "minimum": 0 },
+        "einheit": { "enum": ["pfennig", "heller", "schilling", "pfund", "mark-silber"] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

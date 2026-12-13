@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Familia Datenformat v1 – Regionen",
+  "description": "Datei data/regionen/<name>/region.json. Eine Region ist der Rahmen einer Regionalkarte.",
+  "type": "object",
+  "required": ["format", "art", "eintraege"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": { "$ref": "common.schema.json#/$defs/formatVersion" },
+    "art": { "const": "regionen" },
+    "eintraege": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/region" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "region": {
+      "type": "object",
+      "required": ["id", "name", "stichjahr"],
+      "allOf": [{ "$ref": "common.schema.json#/$defs/herkunft" }],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/regionId" },
+        "name": { "$ref": "common.schema.json#/$defs/kurztext" },
+        "stichjahr": {
+          "description": "Jahr, dessen Zustand die Daten dieser Region beschreiben (Startzustand). Format v1: ein Stichjahr je Region.",
+          "type": "integer",
+          "minimum": 1200,
+          "maximum": 1450
+        },
+        "beschreibung": { "$ref": "common.schema.json#/$defs/text" },
+        "ausdehnung": {
+          "description": "Begrenzungsrechteck der Regionalkarte (Südwest- und Nordost-Ecke).",
+          "type": "object",
+          "required": ["suedwest", "nordost"],
+          "properties": {
+            "suedwest": { "$ref": "common.schema.json#/$defs/koordinaten" },
+            "nordost": { "$ref": "common.schema.json#/$defs/koordinaten" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

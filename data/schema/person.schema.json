@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Familia Datenformat v1 – Personen (Grunddaten)",
+  "description": "Datei data/regionen/<name>/personen.json. Nur Grunddaten; Fähigkeiten, Charakterzüge und Gesundheit erzeugt der Kern beim Start (Designwerte). Verstorbene Personen sind erlaubt, wenn sie für Verwandtschaft oder Erbansprüche gebraucht werden.",
+  "type": "object",
+  "required": ["format", "art", "eintraege"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": { "$ref": "common.schema.json#/$defs/formatVersion" },
+    "art": { "const": "personen" },
+    "eintraege": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/person" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "person": {
+      "type": "object",
+      "required": ["id", "vorname", "geschlecht", "geboren"],
+      "allOf": [{ "$ref": "common.schema.json#/$defs/herkunft" }],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/personId" },
+        "vorname": { "$ref": "common.schema.json#/$defs/kurztext" },
+        "beiname": { "description": "z. B. „der Ältere“, Ordnungszahl, Herkunftsname", "$ref": "common.schema.json#/$defs/kurztext" },
+        "haus": { "description": "Zugehöriges Haus; fehlt bei Personen ohne Haus (z. B. Bauern, Schöffen)", "$ref": "common.schema.json#/$defs/hausId" },
+        "geschlecht": { "enum": ["m", "w"] },
+        "geboren": { "$ref": "common.schema.json#/$defs/jahresangabe" },
+        "gestorben": { "$ref": "common.schema.json#/$defs/jahresangabe" },
+        "vater": { "$ref": "common.schema.json#/$defs/personId" },
+        "mutter": { "$ref": "common.schema.json#/$defs/personId" },
+        "ehen": {
+          "description": "Eine Richtung genügt; der Loader ergänzt den Eintrag beim Ehepartner.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["partner"],
+            "properties": {
+              "partner": { "$ref": "common.schema.json#/$defs/personId" },
+              "seit": { "$ref": "common.schema.json#/$defs/jahresangabe" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "stellung": {
+          "description": "Stellung zum Startzeitpunkt (GDD Figurenmodell)",
+          "enum": ["oberhaupt", "familie", "geistlicher", "dienstmann", "ritter", "burgmann", "amtmann", "vogt", "schultheiss", "meier", "schoeffe", "bauer", "handwerker"]
+        },
+        "residenz": { "description": "Ort, an dem sich die Person zum Start aufhält", "$ref": "common.schema.json#/$defs/ortId" }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

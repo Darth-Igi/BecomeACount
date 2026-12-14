@@ -33,6 +33,16 @@ Agenten tragen hier Fragen ein, die sie nicht selbst entscheiden dürfen. Der Le
 | 27 | Zukunftswissen in Spieltexten: Mehrere `beschreibung`-Texte (Häuser Falkenstein, Hanau, Trais; Orte Trais, Münzenberg, Gambach, Ober-Hörgern) enthalten Angaben nach 1250. Ins Kompendium verschieben, sobald dessen Format steht? Empfehlung historiker: ja | historiker | Frage 15 | |
 | 28 | Fehlende Erbinnen: Damit der Münzenberger Erbfall aus der Erbfolge entsteht, braucht es auch die übrigen vier Schwestern Ulrichs II. und ihre Häuser (Weinsberg, Schöneberg, Pappenheim), sonst erben nur Hanau und Falkenstein. Hängt an Frage 18 und dem Format für Häuser außerhalb der Region | historiker | Frage 10 | |
 | 29 | Vollständigkeit der Hofämter: Reicht Truchsess, Marschall, Kämmerer, Schenk für Königs- und Fürstenhöfe um 1250? | sim-architekt | ADR 0007 | |
+| 30 | Haftung bei Delegation: Vorschlag game-designer „der Delegierende haftet gegenüber seinem Herrn allein und voll, der Afterlehnsmann schuldet nur ihm“ bestätigen? Dazu historiker: Stand der Afterlehnsmann um 1250 in keinem Verhältnis zum Oberherrn? | game-designer | Frage 3 | |
+| 31 | Afterlehen nach Entzug des Oberlehens: bleiben sie bestehen (Afterlehnsmann rückt zum neuen Herrn auf) oder fallen sie mit? | game-designer → historiker | Frage 3 | |
+| 32 | Anweisungen aus der Ferne: Darf der Spieler Leisten oder Verweigern einer einzelnen Forderung von überall anweisen (Vorschlag: mit Botenlaufzeit) oder nur über Leitlinien? | game-designer | Frage 3 | |
+| 33 | Gesandter: Das GDD erlaubt Gesandte mit schlechteren Aussichten, die Antwort zu Frage 3 nennt nur den Verwalter. Darf ein Gesandter aushandeln? | game-designer | Frage 3 | |
+| 34 | Pflichten ohne Recht (Rentenkauf, Kredit): nur Fehde oder Erlass, oder auch Pfändung bzw. Einlager? | game-designer → historiker | Frage 3 | |
+| 35 | Gemeinherrschaft als Gläubiger: Wer mahnt bei sechs Mitherren? Vorschlag: der Mitherr mit dem größten Anteil vertritt die anderen | game-designer | Frage 3 | |
+| 36 | Anteile exakt darstellen: Sechstel gehen in `AnteilPromille` nicht auf. Vorschlag: Anteile als Bruch speichern. Betrifft ADR 0004/0006, D053, T14. **Vor der Erbfolge klären** | game-designer → sim-architekt | Frage 10 | |
+| 37 | Reichslehen beim Heimfall: Vorschlag: Solange kein anerkannter König regiert, kein Heimfall an das Reich; ab der Revindikation 1273 kann es zurückfordern | game-designer | Frage 10 | |
+| 38 | Rechtsträger beim Erbe: Bekommt die Erbin selbst den Anteil oder das Haus ihres Ehemanns? | game-designer → historiker | Frage 10 | |
+| 39 | Vorkaufsrecht der Ganerben: Hatten Mitherren beim Verkauf eines Anteils Vorrang? | game-designer → historiker | Frage 10 | |
 
 ## Frage 7 ausführlich (sim-architekt, 15.12.2026)
 

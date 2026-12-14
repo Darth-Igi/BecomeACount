@@ -629,3 +629,23 @@ Vorläufige Empfehlung: b und c zusammen; d nur, falls sich zeigt, dass entfernt
 Zusammenhang: Offene Frage 20 (Personen nie entfernen) und `chronik.md` Regel 8 vergrößern die Menge der verwiesenen
 Objekte, weil auch Verstorbene und Chronik-Bezüge auf Inhaltsobjekte zeigen. Die Entscheidung wird als Nachtrag zu
 diesem ADR festgehalten, wenn Stufe 2 geschnitten wird.
+
+## Nachtrag 15.12.2026
+
+### N9. Personen werden nie aus dem Zustand entfernt (offene Frage 20)
+
+Entschieden (Antwort des Menschen auf Frage 20): Verstorbene Personen bleiben im Zustand, auch die entfernter Häuser.
+Kein System löscht ein `PersonState`. Gründe:
+
+1. Das Mengengerüst (Kontext) rechnet die Toten schon ein; gemessen ergeben 20.000 Personen 481 KiB Datei, im Budget
+   von 2 MB (N6). Die Zeitüberschreitung beim Schreiben liegt im JSON-Framework und wird über die Maßnahmen in N6
+   behoben, nicht über weniger Personen.
+2. Erbrecht, Stammbaum, Ebenbürtigkeit und Ehehindernisse folgen den Ketten `vater`/`mutter`/`ehepartner` über Tote
+   hinweg (Erbtochter, Ganerbschaft, Kinder erster Ehe, Rückfall von Mannlehen). Eine gelöschte Person unterbricht sie.
+3. Personen-Ids sind lückenlos (Index = Id − 1, L040). Löschen bräuchte Lücken oder Nachschlagetabellen.
+4. Chronik (`docs/design/chronik.md`, Regel 8) und Inhaltsabgleich (N8) werden einfacher, wenn nichts verschwindet.
+
+Die Menge wird an der Quelle begrenzt: Entfernte, vereinfacht simulierte Häuser (GDD) erzeugen nur erbrelevante
+Personen (Oberhaupt, Ehepartner, erbfähige Kinder) als `PersonState`. Nach dem ersten 150-Jahre-Lauf mit echten
+Systemen wird gemessen (T19); erst bei mehr als dem Doppelten des Mengengerüsts folgt ein neues ADR (etwa eine
+verdichtete Archivform unter gleicher Id). Keine Änderung an Format oder `SaveFormat.Version`.

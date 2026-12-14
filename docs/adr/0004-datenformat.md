@@ -1,6 +1,7 @@
 # ADR 0004: Datenformat für Inhalte (Region, Ort, Haus, Person, Recht) und Loader
 
-Datum: 13.12.2026 · Status: angenommen (13.12.2026), präzisiert durch Nachträge vom 13.12.2026 (Umsetzung T03 und T12) ·
+Datum: 13.12.2026 · Status: angenommen (13.12.2026), präzisiert durch Nachträge vom 13.12.2026 (Umsetzung T03 und T12),
+fortgeschrieben durch ADR 0007 (Format v2, vorgeschlagen 15.12.2026; Nachtrag N13) ·
 Ticket: T03, T12 · Bezug: ADR 0002, ADR 0006, Skills `determinismus`, `historische-quellen`
 
 ## Kontext
@@ -191,7 +192,8 @@ Regeln für Determinismus:
 - **Spannen → Startwert**: gleichverteilt in `[min, max]` über einen abgeleiteten Zufallsstrom
   `DeterministicRandom.Derive(seed, Fnv64(stringId), Fnv64(feldname))`. Der Strom hängt nur von Seed, Objekt-Id und
   Feld ab: Ein neu hinzugefügter Ort verschiebt nicht die Startwerte aller anderen. Der Haupt-Zufallsstrom
-  `state.Random` wird beim Aufbau nicht verbraucht. (Ob gezogen oder der Mittelwert genommen wird: offene Frage 4 in `docs/design/offene-fragen.md`.)
+  `state.Random` wird beim Aufbau nicht verbraucht. Endgültig entschieden (offene Frage 4, Antwort 13.12.2026):
+  Der Startwert wird je Partie gezogen, nicht der Mittelwert genommen.
 - **`ContentHash`**: FNV-1a 64 (`StateHasher`) über die kanonische Form aller simulationsrelevanten Felder des
   Katalogs, Typen in fester Reihenfolge (Region, Ort, Haus, Person, Recht), je Typ nach Id, Felder in Deklarations-
   reihenfolge. Nicht enthalten sind beschreibende Texte und Herkunft (`beschreibung`, `anmerkung`, `nachweis`,
@@ -360,7 +362,8 @@ behandelt werden. Der Platzhalter `Household` bleibt bis zur Ablösung durch ein
 - Pflichten an Rechten (Lehnsdienst, Zins, Burghut), Startpunkte, Ereignisse und Übersetzungen von Anzeigetexten
   sind nicht Teil von Format v1 und folgen als additive Erweiterung bzw. eigenes ADR.
 - Rechtsarten sind eine feste Aufzählung, weil jede Art Spiellogik braucht; eine neue Art ist eine Code- und Datenänderung.
-- Mehrere Startjahre je Region sind in v1 nicht vorgesehen (S001); siehe offene Frage 8.
+- Mehrere Startjahre je Region sind in v1 nicht vorgesehen (S001); Format v2 führt einen Datensatz je Stichjahr ein
+  (offene Frage 8, ADR 0007).
 
 ## Nachträge 13.12.2026 (Umsetzung T03)
 
@@ -576,3 +579,15 @@ dann ohnehin einmalig neu gesetzt.
 
 Die S-Meldungen tragen als Datei `start` und als JSON-Pfad `$` und sind nach (Code, Id, Text) ordinal sortiert; die
 Ordnung aus N3 gilt nur für Loader-Meldungen.
+
+## Nachtrag 15.12.2026 (Antworten auf offene Fragen 4, 5, 8, 15, 16, 17)
+
+### N13. Verweis auf ADR 0007
+
+- **Frage 4** ist endgültig entschieden: Startwerte aus Spannen werden je Partie gezogen (Abschnitt 7 angepasst).
+  Keine Code- oder Formatänderung; nur der Kommentar „vorläufig“ an `Spanne.Sample` entfällt.
+- **Fragen 5, 8, 15, 16, 17** ändern das Format. Sie sind gebündelt in **ADR 0007 (Datenformat v2)**: Datensatz je
+  Stichjahr mit `stichjahr` in der Hülle, Arten `glossar` und `uebersetzungen`, Bezug `haus` und Unterart `amt` für
+  `hofamt`, Feld `historischGestorben` und `historisch*` außerhalb des `ContentHash`, `rechtsstand` (frei/unfrei)
+  neben der Standesstufe. Mit Annahme von ADR 0007 gelten dessen Regeln vor den entsprechenden Stellen dieses ADR
+  (Abschnitte 1, 2, 6 und 7: Ablage, Bezugsregel für Rechte, S001/S004, Id-Eindeutigkeit je Datensatz).

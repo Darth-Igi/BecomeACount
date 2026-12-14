@@ -12,7 +12,7 @@
 - **Referenzprüfsummen:**
   - T02 (150 Jahre, Seed 42, mit Befehlen): `AAEA04BA05274737`. Alte Feldliste vor ADR 0006: `34883C0788EEC69D`.
   - Godot-Prüflauf `godot --headless --path game -- --tage=400 --verkauf=100`: `FAB50FE1240EA6B2`.
-- **Frontend:** Prototyp-HUD (T04) mit Pause, 1x/4x/16x, „Getreide verkaufen“ und Meldungsliste. Mit Fenster noch nicht ausprobiert.
+- **Frontend:** Prototyp-HUD (T04) mit Pause, 1x/4x/16x, „Getreide verkaufen“ und Meldungsliste. Mit Fenster ausprobiert (14.12.2026), Knöpfe funktionieren.
 - **Daten:** Wetterau 1250 mit Trais als Heimatort, dazu Gambach, Münzenberg (Stadt und Burg), Arnsburg und Ober-Hörgern. 9 Häuser, 13 Personen, 13 Rechte. Recherche in `docs/historie/wetterau-1250.md`.
 - **Lokale Quellen** (`quellen-lokal/`, nicht im Repo):
   - Baur als Text: `baur-ocr.txt`, Heft 1 bis 1299.
@@ -36,8 +36,8 @@
 
 ## Für den Menschen
 
-1. **Spiel einmal mit Fenster starten** (Godot-Editor, F5): Knöpfe und Meldungsliste aus T04 ausprobieren.
-2. **CI prüfen:** Ist der Workflow „sim-tests“ auf GitHub unter Ubuntu und Windows grün? Das ist die erste Prüfung, ob die Prüfsummen auf Linux gleich sind.
+1. ~~Spiel einmal mit Fenster starten~~ erledigt 14.12.2026: Spiel startet, Knöpfe funktionieren.
+2. **CI prüfen** (kein eigenes Ubuntu nötig, läuft auf GitHub; im Browser unter Actions nachsehen): Ist der Workflow „sim-tests“ auf GitHub unter Ubuntu und Windows grün? Das ist die erste Prüfung, ob die Prüfsummen auf Linux gleich sind.
 3. **Entscheiden:**
    - **E1–E5 Chronik** (`docs/design/chronik.md`, Abschnitt 12). Empfehlung:
      - E1: kein vollständiges Meldungsprotokoll
@@ -64,11 +64,11 @@
 | 6 Geld | eine Rechnungsmark für das ganze Spiel | game-designer: Werte in `werte.md` (Heller ½, Schilling 12, Pfund 240, Mark 160 Pfennig, vorläufig aus T12) |
 | 7 Pflichten an Rechten | Frage ausführlicher stellen, mit Folgen je Entscheidung | sim-architekt: Frage neu formulieren |
 | 8 Startjahre | eigener Datensatz je Stichjahr | sim-architekt: ADR-0004-Nachtrag |
-| 10 Erbfall 1255 | darf ausbleiben | historiker/game-designer: Ereignis nicht erzwingen |
+| 10 Erbfall 1255 | darf ausbleiben; kein festes Ereignis, Erbfall ergibt sich aus der Erbfolge, Falkensteins Käufe sind KI-Handlungen | historiker/game-designer: keine Ereignisdaten für 1255 und die Käufe |
 | 15 Todesjahre | nicht bindend (T15), im Kompendium richtigstellen | historiker: historische Daten fürs Kompendium vorsehen (Format klären) |
 | 16 Glossar | eigene `art` | sim-architekt (Format) + sim-programmierer (Loader) + historiker (Inhalt) |
 | 17 Reichshofämter | Empfehlung angenommen, Widersprüche gemeinsam klären | sim-architekt: Format |
-| 18 Region | erst nördliche Wetterau | historiker: `ausdehnung` setzen |
+| 18 Region | erst nördliche Wetterau (Mensch prüft noch einmal) | historiker: `ausdehnung` setzen, **wartet** |
 | 19 Nebenlinien | eigenes Haus | T18: ADR „Im Spiel entstehende Objekte“ |
 | 20 Verstorbene | bleiben im Zustand | in ADR 0006 vermerken |
 

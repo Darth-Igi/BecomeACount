@@ -37,7 +37,7 @@
 ## Für den Menschen
 
 1. ~~Spiel einmal mit Fenster starten~~ erledigt 14.12.2026: Spiel startet, Knöpfe funktionieren.
-2. **CI prüfen** (kein eigenes Ubuntu nötig, läuft auf GitHub; im Browser unter Actions nachsehen): Ist der Workflow „sim-tests“ auf GitHub unter Ubuntu und Windows grün? Das ist die erste Prüfung, ob die Prüfsummen auf Linux gleich sind.
+2. ~~CI prüfen~~ erledigt 15.12.2026: „sim-tests“ unter Ubuntu und Windows grün, Prüfsummen auf Linux gleich.
 3. **Entscheiden:**
    - **E1–E5 Chronik** (`docs/design/chronik.md`, Abschnitt 12). Empfehlung:
      - E1: kein vollständiges Meldungsprotokoll
@@ -49,7 +49,7 @@
    - **Frage 13** wird mit E1–E5 beantwortet.
 4. **Prüfen:** Titel und Herausgeber der Eppsteiner Lehnsverzeichnisse (Paul Wagner). Der historiker hat sie aus dem Gedächtnis ergänzt (`data/regionen/wetterau/haeuser.json`, `haus-eppstein`).
 5. **Quellen** (nach Empfehlung des historikers):
-   - LAGIS nur noch für **Münzenberg** und **Eberstadt (Lich)**, jeweils nur die Abschnitte Namensformen/Ersterwähnung, Herrschaft, Besitz, Kirche, Siedlungsplätze/Wüstungen sowie die Adresse.
+   - ~~LAGIS Münzenberg und Eberstadt~~ erledigt 15.12.2026; dazu Burg Münzenberg, Heuchelheim, Nieder-Hörgern und Altenburg (`quellen-lokal/lagis-*.txt`). Auswertung durch historiker steht aus.
    - Küther 1959 (bestellt, ca. 20.12.).
    - Löffler 1994, Band 2 (Fernleihe; viele Regesten zu Hörgern und Trais).
    - Später, für einen Start um 1300: Baur ab 1300.

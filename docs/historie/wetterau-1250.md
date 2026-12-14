@@ -114,6 +114,13 @@ Entscheidung: Wert 1240 nach NDB, Spanne bis 1249. Für den Start 1250 ändert s
 **Gambach, Pfarrei:** Widerspruch zwischen Ortsverein/Wikipedia (Lösung von Trais um 1200) und LAGIS (Kirche 1289, Pfarrei 1364).
 LAGIS Trais nennt 1323 nur Eberstadt und Münzenberg als Filialen. Für 1250 bleibt die Zugehörigkeit offen; prüfen über Kleinfeldt, Kirchenorganisation, S. 21.
 
+## Nachtrag 15.12.2026: Antworten zu den Fragen 5, 10, 15 und 22
+
+- Einstufung der Häuser und Rechtsstand: `stand-der-haeuser.md` (Korrektur K5).
+- Historischer Verlauf nach 1250 für das Kompendium (Erbfall, Käufe, Todesjahre): `geschichte-nach-1250.md`.
+- Vorbilder für das Familienbuch und Datierung nach dem Festkalender: `familienbuch-vorbilder.md`.
+- Die Tabelle „Todesjahre nach 1250 nur in `anmerkung`“ oben gilt weiter (Entscheidung des Menschen zu Frage 15).
+
 ## Nicht angelegt, aber für den Erbfall 1255 nötig
 
 Die übrigen Münzenberger Erbinnen und ihre Ehemänner: Mechtild (Engelhard von Weinsberg), Irmengard (Konrad von Weinsberg),

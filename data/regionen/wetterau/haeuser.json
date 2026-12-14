@@ -32,7 +32,7 @@
           "url": "https://adw-goe.de/fileadmin/forschungsprojekte/resikom/dokumente/pdfs/HBIV/A_B_C_Falkenstein.pdf"
         }
       ],
-      "anmerkung": "Stand „herr“ ist eine vorläufige Einstufung (offene Frage 5): rechtlich unfreie Reichsministerialen, tatsächlich aber Burg, Gericht und Vogteien wie ein Herr. Die Unfreiheit drückt dienstherr haus-reich aus."
+      "anmerkung": "Stand „herr“ (Stufe 7) geprüft und plausibel (docs/historie/stand-der-haeuser.md): rechtlich unfreie Reichsministerialen, tatsächlich mit Burg, Landgericht Assenheim, Wildbann Dreieich und Vogteien (NDB; Rabeler S. 415). Die Unfreiheit drückt bis zu einem eigenen Feld rechtsstand dienstherr haus-reich aus."
     },
     {
       "id": "haus-falkenstein",
@@ -61,7 +61,7 @@
           "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=64"
         }
       ],
-      "anmerkung": "Kein stammsitz gesetzt: Die namengebende Burg Falkenstein liegt am Donnersberg (Pfalz), außerhalb der Region; die Burg Falkenstein im Taunus ist nicht der Stammsitz. Heimatregion 1250 eigentlich die Pfalz; als Wetterau-Haus geführt, weil es nach 1255 dort sein Hauptgewicht hat (siehe offene Fragen). Stand „herr“ vorläufig wie Münzenberg (offene Frage 5). Löffler 1994 ist noch nicht abgeglichen."
+      "anmerkung": "Kein stammsitz gesetzt: Die namengebende Burg Falkenstein liegt am Donnersberg (Pfalz), außerhalb der Region; die Burg Falkenstein im Taunus ist nicht der Stammsitz. Heimatregion 1250 eigentlich die Pfalz; als Wetterau-Haus geführt, weil es nach 1255 dort sein Hauptgewicht hat (siehe offene Fragen). Stand „herr“ (Stufe 7) geprüft und plausibel (docs/historie/stand-der-haeuser.md): rechtlich Ministerialen bis zur Grafenerhebung 1397 (Rabeler S. 413). Löffler 1994 ist noch nicht abgeglichen."
     },
     {
       "id": "haus-hanau",
@@ -89,7 +89,7 @@
           "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=113"
         }
       ],
-      "anmerkung": "Kein dienstherr: Nach Löwenstein wurde Adelheid 1273 aus dem Ministerialenstand entlassen und „gleich ihm“ (Reinhard) für frei erklärt; Reinhard selbst war also frei. Stützt Korrekturvorschlag K1. Kein stammsitz gesetzt, weil Burg Hanau (noch) nicht als Ort angelegt ist."
+      "anmerkung": "Kein dienstherr: Nach Löwenstein wurde Adelheid 1273 aus dem Ministerialenstand entlassen und „gleich ihm“ (Reinhard) für frei erklärt; Reinhard selbst war also frei. Stützt Korrekturvorschlag K1. Stand „herr“ ist zu niedrig: Als edelfreies Haus gehört Hanau nach GDD zum Hochadel (Stufe 9, anerkannter Herrenstand); der Wert graf wäre für 1250 aber falsch (Grafenrang 1429). Bleibt herr, bis das Format Rechtsstand und Stufe trennt (docs/historie/stand-der-haeuser.md, Korrektur K5). Kein stammsitz gesetzt, weil Burg Hanau (noch) nicht als Ort angelegt ist."
     },
     {
       "id": "haus-trais",
@@ -130,7 +130,7 @@
           "url": "https://de.wikipedia.org/wiki/Trais-Münzenberg"
         }
       ],
-      "anmerkung": "Existenz (seit 1198, 1220 Konrad von Trais als Zeuge), Vogtamt 1250 und Ritterstand sind belegt: 1248 steht der Vogt Konrad in einer Urkunde Ulrichs von Münzenberg in der Gruppe der milites, 1272 sein Sohn Wernher als Ritter. Damit ist Stand „ritter“ für 1250 gestützt (Einstufung auf der Standesleiter bleibt Teil von offener Frage 5). Ergänzt ist dienstherr Münzenberg (Burgmannen der Münzenberger nur nach Wikipedia/Küther; die Zeugenschaft 1248 unter Münzenberger Leuten passt dazu). Küther 1959 abgleichen."
+      "anmerkung": "Existenz (seit 1198, 1220 Konrad von Trais als Zeuge), Vogtamt 1250 und Ritterstand sind belegt: 1248 steht der Vogt Konrad in einer Urkunde Ulrichs von Münzenberg in der Gruppe der milites, 1272 sein Sohn Wernher als Ritter. Damit ist Stand „ritter“ (Stufe 4) für 1250 gestützt; das Vogtamt über das eigene Dorf entspricht eher dem Dorfvogt (Stufe 2) als Stufe 6, „burgmann“ erst nach Bestätigung durch Küther 1959 (docs/historie/stand-der-haeuser.md). Ergänzt ist dienstherr Münzenberg (Burgmannen der Münzenberger nur nach Wikipedia/Küther; die Zeugenschaft 1248 unter Münzenberger Leuten passt dazu). Küther 1959 abgleichen."
     },
     {
       "id": "haus-arnsburg",
@@ -169,7 +169,7 @@
           "fundstelle": "S. 61 Nr. 72; S. 85 Nr. 165 (zitiert nach LAGIS, nicht eingesehen)"
         }
       ],
-      "anmerkung": "Ohne region und ohne Personen (Warnung W003 bewusst hingenommen): Das Haus sitzt im Taunus und tritt hier nur als Lehnsherr des Zehnten zu Ober-Hörgern auf. Herausgeber und Titel der Lehnsverzeichnisse nach Gedächtnis ergänzt; LAGIS zitiert nur „Wagner, Die eppsteinschen Lehensverzeichnisse“."
+      "anmerkung": "Ohne region und ohne Personen (Warnung W003 bewusst hingenommen): Das Haus sitzt im Taunus und tritt hier nur als Lehnsherr des Zehnten zu Ober-Hörgern auf. Herausgeber und Titel der Lehnsverzeichnisse nach Gedächtnis ergänzt; LAGIS zitiert nur „Wagner, Die eppsteinschen Lehensverzeichnisse“. Stand: edelfrei mit Blutgerichtsbarkeit und Grafenrechten schon im 13. Jh., Grafenrang erst 1505 (Schäfer, Residenzen-Handbuch 15.IV, S. 377, 381); eigentlich Stufe 9, vorläufig herr wie bei Hanau (docs/historie/stand-der-haeuser.md)."
     },
     {
       "id": "haus-isenburg",
@@ -187,7 +187,7 @@
           "url": "https://adw-goe.de/fileadmin/forschungsprojekte/resikom/dokumente/pdfs/HBIV/A_B_C_Isenburg.pdf"
         }
       ],
-      "anmerkung": "Ohne region und ohne Personen (Warnung W003 bewusst hingenommen): Das Haus sitzt außerhalb der Wetterau und dient nur als Inhaber der Rechte in Gambach. Die Isenburger um 1250 (Gerlach, später Limburg; Heinrich II., Grenzau) sind mit Lebensdaten noch nicht hinreichend belegt; Personen werden erst nach Prüfung angelegt, statt sie zu erfinden. Dass Gambach zum Kleeberger Erbe gehörte, steht nur beim Ortsverein (Stufe 3); siehe Rechte."
+      "anmerkung": "Ohne region und ohne Personen (Warnung W003 bewusst hingenommen): Das Haus sitzt außerhalb der Wetterau und dient nur als Inhaber der Rechte in Gambach. Die Isenburger um 1250 (Gerlach, später Limburg; Heinrich II., Grenzau) sind mit Lebensdaten noch nicht hinreichend belegt; Personen werden erst nach Prüfung angelegt, statt sie zu erfinden. Dass Gambach zum Kleeberger Erbe gehörte, steht nur beim Ortsverein (Stufe 3); siehe Rechte. Stand: Edelherren, Grafenrang erst 1442 (Residenzen-Handbuch 15.IV, S. 704 f.); eigentlich Stufe 9, vorläufig herr wie bei Hanau (docs/historie/stand-der-haeuser.md)."
     }
   ]
 }

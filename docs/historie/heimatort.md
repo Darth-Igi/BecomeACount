@@ -154,6 +154,8 @@ Nicht zu verwechseln mit Heuchelheim bei Gießen (Lahn).
 
 Das Format folgt den Feldern aus dem Skill `historische-quellen`. Die endgültige Struktur kommt aus ADR 0004 bzw. T03. Bis dahin ist dies nur eine Vorlage zum Übertragen.
 
+> **Überholt (15.12.2026):** Die Vorlage ist durch `data/regionen/wetterau/` ersetzt. Der Block `ereignisse_historisch` gilt nicht: Nach Entscheidung des Menschen (offene Fragen 10 und 15) sind Erbfall und Anteilskäufe keine Ereignisse in den Daten, und die Kaufjahre 1256/1272/1286 sind nach K3 wahrscheinlich falsch. Der historische Verlauf steht jetzt in `geschichte-nach-1250.md`.
+
 ```json
 {
   "id": "ort-trais",

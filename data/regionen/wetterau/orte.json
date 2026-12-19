@@ -68,7 +68,7 @@
       },
       "pfarrei": "ort-trais",
       "nachbarorte": ["ort-muenzenberg", "ort-gambach", "ort-arnsburg"],
-      "beschreibung": "Pfarrdorf mit Mutterkirche (Maria, später auch Pankratius) für Münzenberg und Eberstadt; die Städter von Münzenberg gehören bis 1376 hierher. Kirchliche Rechte der Abtei Fulda. Ortsadel: die Herren von Trais, seit 1198 bezeugt, 1250 mit Konrad als Vogt. Mühle an der Wetter. Erzbistum Mainz, Archidiakonat Mariengreden, Dekanat Friedberg.",
+      "beschreibung": "Pfarrdorf mit Mutterkirche (Maria, später auch Pankratius) für Münzenberg und Eberstadt; die Städter von Münzenberg gehören bis 1376 hierher. Kirchliche Rechte der Abtei Fulda. Ortsadel: die Herren von Trais, seit 1198 bezeugt, 1250 mit Konrad als Vogt. In der Kirche deckt eine schlichte Kreuzplatte das Grab eines Vornehmen aus der ersten Hälfte des 12. Jahrhunderts; eine Inschrift, die den Toten nennt, trägt sie nicht. Mühle an der Wetter. Erzbistum Mainz, Archidiakonat Mariengreden, Dekanat Friedberg.",
       "quelle": "belegt",
       "nachweis": [
         {
@@ -85,12 +85,19 @@
           "url": "https://mdz-nbn-resolving.de/details:bsb11697662"
         },
         {
+          "art": "fachliteratur",
+          "titel": "Die frühe, hochmittelalterliche Kreuzplatte in der Sakristei der Kirche von Trais-Münzenberg. In: Wetterauer Geschichtsblätter 41, S. 57–67",
+          "autor": "Friedrich Karl Azzola",
+          "erscheinungsjahr": 1992,
+          "fundstelle": "S. 58 f. und Abb. 4 (S. 64): Grabplatte in der Kirche, 1. Hälfte 12. Jh., heute Altarmensa"
+        },
+        {
           "art": "wikipedia",
           "titel": "Trais (Münzenberg). In: Wikipedia (Einzelnachweise u. a. Küther 1959)",
           "url": "https://de.wikipedia.org/wiki/Trais-Münzenberg"
         }
       ],
-      "anmerkung": "Heimatort des Spielers (Entscheidung 13.12.2026, offene Frage 9). Der heutige Name Trais-Münzenberg ist erst 1854 belegt (LAGIS) und liegt außerhalb des Spielzeitraums, daher nicht unter namensformen. Mühle (um 800) und Lage der Filiale Münzenberg bis 1376 nur nach Wikipedia; LAGIS nennt für 1323 Trais als Pfarrei mit den Filialen Eberstadt und Münzenberg."
+      "anmerkung": "Heimatort des Spielers (Entscheidung 13.12.2026, offene Frage 9). Der heutige Name Trais-Münzenberg ist erst 1854 belegt (LAGIS) und liegt außerhalb des Spielzeitraums, daher nicht unter namensformen. Mühle (um 800) und Lage der Filiale Münzenberg bis 1376 nur nach Wikipedia; LAGIS nennt für 1323 Trais als Pfarrei mit den Filialen Eberstadt und Münzenberg. Kreuzplatte (Azzola 1992): Die Datierung ist stilkritisch, eine Inschrift gibt es nicht. Ergänzt ist, dass sie 1250 noch über dem Grab im Langhaus lag; wann sie zur Mensa in der Sakristei wurde, ist unbekannt. Azzolas Zuweisung an die Herren von Hagen-Arnsburg (als mögliche Fuldaer Lehnsträger der Kirche) oder an die Herren von Trais ist nach seiner eigenen Aussage Spekulation und wird nicht übernommen. Details in docs/historie/trais-kreuzplatte.md."
     },
     {
       "id": "ort-gambach",

@@ -46,6 +46,7 @@ Nicht zu verwechseln mit Trais-Horloff (Stadt Hungen).
 | Pfarrei | **Mutterkirche** (Marien- und Pankratiuspatrozinium); Filialen Münzenberg und Eberstadt; Erzbistum Mainz, Archidiakonat St. Maria ad Gradus, Dekanat Friedberg. Münzenberg löst sich erst 1376 als eigene Pfarrei; Gambach schon um 1200 | [B?: Q3, Q11, Q5; zu Kleinfeldt/Weirich 1937, S. 34] |
 | Patronat | zunächst Fulda; in der ersten Hälfte des 14. Jh. Fuldaer Lehen an Hanau, 1323 von Hanau an Arnsburg gegeben | [B?: Q3] |
 | Kirchenbau | älteste Teile um 1100 | [B?: Q3] |
+| Grablege (Nachtrag 19.12.2026) | In der Sakristei liegt eine inschriftlose Kreuzplatte (1,73 × bis 0,60 m), heute als Altarmensa genutzt, ursprünglich Grabplatte in der Kirche. Stilkritisch datiert in die 1. Hälfte des 12. Jh. (um 1100 bis vor 1150, am ehesten um 1125). Wer dort begraben lag, ist unbekannt. Hagen-Arnsburg oder die Herren von Trais vermutet Azzola nur (selbst „Spekulation“). Eine zweite, ungeschmückte Grabplatte aus wohl dem 14. Jh. ist in die Kirchhofmauer eingelassen | [B: Q18, S. 58 f., Anm. 17]; Zuordnung [E]; Details `trais-kreuzplatte.md` |
 | Zehnt | Fuldaer Lehen. Der halbe Zehnt liegt (spätestens 1378) bei den Herren von Muschenheim; ein Drittel davon wird an Arnsburg verkauft, mit Zustimmung von Fulda, Hanau und Falkenstein | [B: Q6, HStAM Urk. 76, 2837, 2.10.1378] |
 | Flurname | „vor dem Eiling bei Münzenberg“ (Eigengüter der Muschenheimer) | [B: Q6] |
 | Mühle | Mühle seit etwa 800 genannt; Lage an der Wetter | [B?: Q3]; Mühlenbann im 13. Jh. [E] |
@@ -220,6 +221,9 @@ Rangstufen nach Skill `historische-quellen`: 1 = Edition/Regest, 2 = Fachliterat
 | Q15 | Evangelische Kirche Ober-Hörgern (Kirchenorganisation, erste Nennung der Kirche 1271), Zusammenfassung über Suchergebnis | 4, prüfen |
 | Q16 | Wikipedia: Heuchelheim (Reichelsheim). https://de.wikipedia.org/wiki/Heuchelheim_(Reichelsheim) | 4 (Einstieg) |
 | Q17 | Stadt Reichelsheim: Geschichte von Heuchelheim (PDF, Suchauszug). https://www.stadt-reichelsheim.de/freizeit-tourismus/tourismus/heuchelheimer-runde/geschichte-von-heuchelheim-1.pdf | 3 |
+| Q18 | Friedrich Karl Azzola: Die frühe, hochmittelalterliche Kreuzplatte in der Sakristei der Kirche von Trais-Münzenberg. In: Wetterauer Geschichtsblätter 41 (1992), S. 57–67. Der Sonderdruck liegt als Scan in `quellen-lokal/` (nicht im Repo). Der maschinenschriftliche Vermerk „Das Kleindenkmal 19 (1995), 2“ bezeichnet eine Zweitverwertung, keine Neufassung. Auswertung in `trais-kreuzplatte.md` | 2 |
+
+**Nachtrag 19.12.2026 zu Q3/Küther:** Azzola (Q18, Anm. 16) zitiert Küther 1959 mit **S. 17–66**, Wikipedia mit S. 6–66. Die Seitenzahlen am gelieferten Band prüfen.
 
 ## Beschaffung und Ablage der Quellen (Stand 13.12.2026)
 

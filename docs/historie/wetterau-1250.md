@@ -13,6 +13,7 @@ Heimatort ist **Trais** (Entscheidung des Menschen, offene Frage 9). Vorarbeit: 
 | RHB-I | Isenburg (A). Ebd., S. 704–707 | PDF der AdW Göttingen | 2 |
 | NDB | Dieter Rübsamen: Münzenberg, Herren von. NDB 18 (1997), S. 551 f. | online | 2 |
 | LAGIS | Historisches Ortslexikon Hessen, Trais (Ortskennziffer 440015040) | Textkopie des Menschen in `quellen-lokal/lagis-trais.txt` | 2 |
+| Azzola | Friedrich Karl Azzola: Die frühe, hochmittelalterliche Kreuzplatte in der Sakristei der Kirche von Trais-Münzenberg. *Wetterauer Geschichtsblätter* 41 (1992), S. 57–67 | Sonderdruck als Scan in `quellen-lokal/`, ausgewertet in `trais-kreuzplatte.md` (Nachtrag 19.12.2026) | 2 |
 
 `quellen-lokal/lagis-gambach.txt` enthält nur die Adresse (ID 12080), keinen Text. Gambach ist daher noch nicht über LAGIS geprüft.
 
@@ -120,6 +121,14 @@ LAGIS Trais nennt 1323 nur Eberstadt und Münzenberg als Filialen. Für 1250 ble
 - Historischer Verlauf nach 1250 für das Kompendium (Erbfall, Käufe, Todesjahre): `geschichte-nach-1250.md`.
 - Vorbilder für das Familienbuch und Datierung nach dem Festkalender: `familienbuch-vorbilder.md`.
 - Die Tabelle „Todesjahre nach 1250 nur in `anmerkung`“ oben gilt weiter (Entscheidung des Menschen zu Frage 15).
+
+## Nachtrag 19.12.2026: Azzola 1992 (Kreuzplatte Trais)
+
+Einzelheiten in `trais-kreuzplatte.md`.
+- **Belegt:** In der Kirche von Trais lag in der 1. Hälfte des 12. Jh. (stilkritisch, am ehesten um 1125) eine Grabplatte mit schlichtem Kreuz. Sie ist heute die Mensa des Altars in der Sakristei. Die Kirche war also schon vor 1150 Begräbnisort eines Vornehmen.
+- **Nur vermutet:** Die Herren von Hagen-Arnsburg könnten die Kirche als Fuldaer Lehen gehabt und dort ihre Grablege gehabt haben. Azzola nennt das selbst Spekulation, eine Verbindung sei nicht fassbar. Daraus folgt nichts für Patronat oder Lehnsform 1250. `recht-patronat-trais` bleibt unverändert und hat nur einen Hinweis in der `anmerkung` bekommen.
+- **Genealogie Hagen-Arnsburg:** Azzola folgt Küther: Kuno 1057, Gertrud ∞ Eberhard von Hagen, Konrad I., Konrad II. Seine Datierungen weichen von der NDB ab (Konrad II.: 1129 statt 1138). Außerdem nennt er Konrad I. einmal „Kuno I.“. In den Daten gilt die Zählung der NDB.
+- **Seitenzahl Küther 1959:** Azzola nennt S. 17–66, Wikipedia S. 6–66. Am Band prüfen.
 
 ## Nicht angelegt, aber für den Erbfall 1255 nötig
 

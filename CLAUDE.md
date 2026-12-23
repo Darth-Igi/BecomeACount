@@ -49,7 +49,7 @@ ein passender Agent existiert. Jeder Agent schreibt nur in seine Bereiche:
 | `godot-programmierer` | `game/` außer `game/ui/` |
 | `ui-programmierer` | `game/ui/`, Übersetzungen |
 | `art-director` | `docs/art/`, `tools/assetgen/styles.toml`, Freigaben im Manifest |
-| `asset-produzent` | `assets/`, `game/assets/` (nur über `assetgen einbinden`) |
+| `asset-produzent` | `assets/`, `game/assets/` (nur über `assetgen einbinden`), `tools/assetgen/blender/` |
 | `qa-tester` | `docs/qa/`, `sim/tests/`, `game/tests/` |
 
 Zwei Agenten bearbeiten nie gleichzeitig dieselbe Datei. Bei Überschneidung entscheidet der Lead.

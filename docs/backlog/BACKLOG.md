@@ -35,6 +35,7 @@ Der Lead verteilt die Tickets in dieser Reihenfolge; Tickets ohne gegenseitige A
 | T27 | Delegation von Pflichten, Heimfall mit Afterlehen (Nr. 10, 11, 12) | sim-programmierer | T26, Fragen 30, 31 | wartet |
 | T28 | Erbfolge, Gemeinherrschaft, Anteilshandel (`docs/design/erbfolge-ki-anforderungen.md`, Abschnitt 7) | sim-programmierer | T18, Frage 36, Daten der Erbinnen | wartet |
 | T29 | Neue LAGIS-Auszüge auswerten (Münzenberg, Burg Münzenberg, Eberstadt, Heuchelheim, Nieder-Hörgern, Altenburg) | historiker | Frage 18 | wartet |
+| T30 | Vergleich Bauernhaus: Blender-Skript gegen Meshy (ADR 0003, Nachtrag N1) | asset-produzent, art-director | T11 (Meshy-Bauernhaus) | wartet |
 
 T11 ist in `docs/pipeline/LOKAL-EINRICHTEN.md` beschrieben. Die Installation von ComfyUI und TRELLIS.2 macht der Mensch;
 erst danach läuft T07 mit lokalen Bildern.
@@ -181,3 +182,20 @@ Hintergrund-Komprimierung im Frontend, Lesen ohne `ToArray`, Schreibpuffer vorab
 Messung mit echtem Spielstand nach T16.
 
 Akzeptanz: Budget eingehalten oder vom Menschen angepasst; Messung dokumentiert.
+
+## T30 – Vergleich Bauernhaus: Blender-Skript gegen Meshy
+
+Klärt den Vorschlag aus ADR 0003, Nachtrag N1. Ein Python-Skript erzeugt in Blender (headless) ein Bauernhaus
+(Wetterau, um 1250) nach demselben Briefing wie das Meshy-Bauernhaus aus T11: Fachwerk mit Lehmflechtwerk, steiles
+Strohdach, keine Glasfenster, kein Schornstein. Parameter mindestens: Länge, Breite, Dachneigung, Gefachteilung, Seed.
+Beide Modelle durchlaufen dieselbe Nachbearbeitung (gleiche Höhe, höchstens 15.000 Dreiecke).
+
+Das Skript liegt in `tools/assetgen/blender/` und gehört dem `asset-produzent` (Tabelle in `CLAUDE.md`).
+
+Akzeptanz:
+- Gleiche Parameter ergeben dasselbe Modell (gleiche Eckpunkte und Dreiecke); drei Varianten allein durch andere Parameter.
+- Alle Modelle stehen mit Quelle und Lizenz im Manifest; GLB mit UVs und PBR-Materialien.
+- `docs/qa/T30.md` vergleicht beide Wege: Vorschaubilder aus gleicher Kamera (35–60°, 30–80 m), Dreiecke, Dateigröße,
+  Arbeitszeit, Kosten, Aufwand je weiterer Variante.
+- Der `art-director` bewertet Silhouette, Material und Epoche und empfiehlt einen Weg je Objektart.
+- Der Mensch entscheidet; der Lead trägt das Ergebnis in ADR 0003 ein (N1 angenommen oder abgelehnt).

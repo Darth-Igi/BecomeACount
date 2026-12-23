@@ -38,6 +38,23 @@ und 2D-Grafiken im Buchmalerei-Stil (Porträts, Ortsszenen, Chronik, Karten, UI)
 | FLUX.2 klein 4B | Text → Bild, Bearbeitung | lokal (ComfyUI) | grün | Apache 2.0: lokal kommerziell nutzbar. |
 | FLUX.2 dev / klein 9B | Text → Bild, Bearbeitung | lokal (ComfyUI) | grün | FLUX-Non-Commercial-Lizenz: für ein nicht-kommerzielles Projekt erlaubt. FLUX.2 dev liefert lokal die beste Qualität, braucht aber viel VRAM; klein 9B ist der Mittelweg. |
 | Blender | Nachbearbeitung | lokal | grün | Open Source; Ausgaben gehören dem Nutzer. |
+| Blender-Skripte (parametrische Gebäude) | Code → 3D | lokal | **Vorschlag** | Siehe Nachtrag N1. Produktiv erst nach Ticket T30 und Freigabe durch den Menschen. |
+
+## Nachtrag N1 (23.12.2026): Parametrische Gebäude per Blender-Skript
+
+Status: **vorgeschlagen**. Der Standard für 3D (Entscheidung, Punkt 3) bleibt bis zur Freigabe unverändert.
+
+**Vorschlag:** Modulare Gebäude (Fachwerk, Dächer, Mauern, Palisaden) erzeugen Python-Skripte in Blender
+(headless), die ein KI-Agent schreibt. Maße und Varianten sind Parameter, das Ergebnis ist GLB. Organische und stark
+detaillierte Objekte (Vegetation, Figuren) bleiben bei Bild-zu-3D (Meshy bzw. TRELLIS.2, siehe T11).
+
+- **Erwarteter Nutzen:** reproduzierbar, Varianten ohne Kosten je Modell, Dreiecksbudget und Maßstab direkt steuerbar,
+  keine Cloud, Bauteile wiederverwendbar.
+- **Risiken:** Aufwand für die Skripte; Ergebnis kann zu sauber und gleichförmig wirken; UVs und Alterung der Oberflächen
+  müssen gelöst werden. Texturen kommen aus der bestehenden Pipeline (Stil `textur`).
+- **Manifest:** Pflicht wie bei jedem Asset. Für den Vergleich über `run.py modell <id> --anbieter manuell --ki --quelle "…"`
+  (KI-geschriebener Code, vorsorglich als KI-Inhalt vermerkt). Ein eigener Anbieter in der Pipeline folgt erst nach Freigabe.
+- **Entscheidung:** nach dem Vergleich in Ticket T30.
 
 ## Lizenzen des Spiels selbst
 

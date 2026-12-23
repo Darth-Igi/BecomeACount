@@ -1,11 +1,11 @@
-# Nächste Schritte (Stand 15.12.2026, Abend)
+# Nächste Schritte (Stand 23.12.2026)
 
 Übergabe für die nächste Claude-Code-Sitzung. Nach Erledigung aktualisieren oder löschen.
 
 ## Stand
 
 - **Plattform:** .NET 10, Godot 4.8 (ADR 0005). Windows-Export läuft.
-- **Kern:** 237 Tests grün. CI „sim-tests“ unter Ubuntu und Windows grün (15.12.): Prüfsummen auf Linux gleich.
+- **Kern:** 237 Tests grün (lokal geprüft 23.12.). CI „sim-tests“ unter Ubuntu und Windows grün (15.12.): Prüfsummen auf Linux gleich.
 - **Referenzprüfsummen:**
   - T02 (150 Jahre, Seed 42, mit Befehlen): `AAEA04BA05274737`.
   - Godot-Prüflauf `godot --headless --path game -- --tage=400 --verkauf=100`: `FAB50FE1240EA6B2`.
@@ -13,7 +13,7 @@
 - **Daten:** Wetterau 1250 (Format v1), Heimatort Trais. 9 Häuser, 13 Personen, 13 Rechte.
 - **Lokale Quellen** (`quellen-lokal/`, nicht im Repo): Baur als Text (bis 1299); LAGIS-Auszüge Trais, Gambach, Ober-Hörgern, **neu** Münzenberg, Burg Münzenberg, Eberstadt, Heuchelheim, Nieder-Hörgern, Altenburg.
 
-## Erledigt am 14./15.12.
+## Erledigt am 14.–23.12.
 
 | Commit | Inhalt |
 |---|---|
@@ -23,17 +23,21 @@
 | `c912a3d` | Historie: `stand-der-haeuser.md`, `geschichte-nach-1250.md` (Kompendium), `familienbuch-vorbilder.md`, K5 |
 | `93f1645` | Offene Fragen: Frage 7 ausführlich neu, Fragen 23–29 |
 | `3191b35` | Design: `pflichten-mahnwesen.md`, `erbfolge-ki-anforderungen.md`, `gdd-vorschlaege.md` (G1–G3), Rechnungsmark und Mahnwerte in `werte.md`; Fragen 30–39 |
-| (dieser) | Tickets T20–T29, diese Übergabe |
+| `7cd10fd` | Tickets T20–T29, Übergabe 15.12. |
+| `2903140` | Historie: `rechtsstand.md`, `ehen_zwischen_ständen.md`, `trais-kreuzplatte.md`, K6; Antworten zu Fragen 23/24, neue Fragen 40–49 |
+| `2610307` | **ADR 0003, Nachtrag N1 (vorgeschlagen):** parametrische Gebäude per Blender-Skript; Ticket T30; `tools/assetgen/blender/` gehört dem `asset-produzent` |
+| `9118235` | `asset-produzent`: Ausnahme für Blender-Skripte in T30, Werkzeuge Write und Edit |
+| (dieser) | diese Übergabe |
 
-Nichts davon ist gepusht.
+Bis `2903140` ist alles gepusht; die Commits vom 23.12. pusht der Mensch.
 
 ## Für den Menschen
 
 ### Entscheiden (blockiert Arbeit)
 
 1. **ADR 0007 annehmen** (`docs/adr/0007-datenformat-v2.md`, Frage 26), vorher:
-   - **Frage 23:** Stufe der edelfreien Häuser (Hanau, Eppstein, Isenburg): Stufe 9 mit eigenem Wert ohne Grafentitel (z. B. `edelherr`) oder `herr`? Hängt mit **GDD-Vorschlag G1** (Stufenleiter neu fassen) zusammen.
-   - **Frage 24:** Rechtsstand nur `frei`/`unfrei` (sim-architekt) oder `hoerig`/`frei`/`ministerial`/`edelfrei` (historiker)? Dazu Vererbung bei ungleicher Ehe, Freilassung, Bauer frei oder hörig.
+   - **Fragen 23/24 (beantwortet 19.12.):** Rechtsstand und Herrenstand werden getrennt; beim Rechtsstand gilt der Vorschlag des historikers (`docs/historie/rechtsstand.md`). Daraus neu offen:
+   - **Fragen 40, 42, 43, 44:** Bedeutung von Stufe 9, Feld `titel`, Werteliste `Rechtsstand` mit `dienstherr`, Grundhörigkeit am Recht. Betreffen Stufenleiter und Datenformat; danach passt der sim-architekt ADR 0007 an. Frage 40 hängt mit **GDD-Vorschlag G1** zusammen.
    - **Lösung für D053:** Hofämter unterschieden über Feld `amt`.
    → blockiert T20–T24.
 2. **Frage 36:** Anteile als Bruch statt Promille (Sechstel). Blockiert T28 und betrifft T14.
@@ -50,12 +54,16 @@ Nichts davon ist gepusht.
 - **Frage 12**, Teilfrage: Bleibt eine Partie nach Inhaltsabgleich „wahre Chronik“?
 - **Fragen 25, 27, 29, 32–35, 37–39** (Details in `offene-fragen.md`). Viele gehen an den historiker und brauchen nur dein OK zur Weitergabe.
 
+- **Fragen 41, 45–48:** GDD-Texte der Stufen 1, 3, 8, 9; ungleiche Ehen; Wirkung von `ministerial` nach 1300; `zensual`; Startstand des Bauern und Freilassung.
+- **ADR 0003, Nachtrag N1:** erst nach dem Vergleich in T30.
+
 ### Besorgen / prüfen
 
 - Titel und Herausgeber der Eppsteiner Lehnsverzeichnisse (Paul Wagner) prüfen (`haus-eppstein`).
 - Küther 1959 (bestellt, ca. 20.12.), Löffler 1994 Band 2 (Fernleihe), Löwenstein 2014 – nötig für Geleit Münzenbergs und Rechte Hanaus (Frage 11).
-- T11: lokale Modelle einrichten (`docs/pipeline/LOKAL-EINRICHTEN.md`).
-- Bei Gelegenheit pushen.
+- T11: lokale Modelle einrichten (`docs/pipeline/LOKAL-EINRICHTEN.md`). Blockiert auch T30.
+- Weitere Literatur nach Frage 49 (Freigericht Kaichen, Kleines Kaiserrecht, Weistümer, Adamy 1895); bei Küther die Seitenzahlen prüfen (6–66 oder 17–66).
+- Commits vom 23.12. pushen.
 
 ## Für das Team (Lead verteilt)
 
@@ -70,10 +78,12 @@ Nichts davon ist gepusht.
 | 7 | **T20–T24** Format 2, Daten, Glossar | sim-programmierer, historiker, ui-programmierer | nach Annahme ADR 0007 |
 | 8 | **T27, T28, T29** | siehe Backlog | wartet auf Fragen |
 | 9 | **T07/T08/T11** Asset-Pipeline, **T10** Prototyp-Bericht | art-director, asset-produzent, qa-tester | T11 durch den Menschen |
+| 10 | **T30** Vergleich Bauernhaus: Blender-Skript gegen Meshy | asset-produzent, art-director | nach T11 (Meshy-Bauernhaus) |
 | – | Frage 22 erledigt; Chronik umsetzen nach E1–E5 | sim-programmierer | nach Entscheidung |
 
 ## Merkposten
 
+- Der Blender-MCP-Server ließ sich am 23.12. nicht verbinden („Connection closed“). Für T30 nicht nötig (Blender headless).
 - ADR-Nummern: 0007 = Datenformat v2, **0008** = Im Spiel entstehende Objekte (T18).
 - Format 2 ist brechend; Migration aller Daten per Skript unter `tools/` (T20).
 - Godot-Läufe von Agenten können hängen bleiben: nach einem Auftrag Godot-Prozesse prüfen, Editor des Menschen unangetastet lassen.

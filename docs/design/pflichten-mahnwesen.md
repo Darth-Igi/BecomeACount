@@ -1,6 +1,6 @@
 # Pflichten, Mahnwesen, Verweigern und Aushandeln
 
-Stand: 15.12.2026 · Status: designed (wartet auf Ticket) · Bezug: GDD „Rechte, Pflichten, Stand und Ansehen“ (Pflichten,
+Stand: 30.12.2026 (Fragen 30, 32, 33, 36 eingearbeitet; 31 als Vorschlag) · Status: designed (T25 bis T27) · Bezug: GDD „Rechte, Pflichten, Stand und Ansehen“ (Pflichten,
 Stufenleiter), „Zeit, Karten und Darstellung“ (Anwesenheit), „Familia“ (Verwalter, Frauen als Oberhaupt), „Kampf und
 Fehde“ (Fehdeverfahren); Antwort des Menschen auf offene Frage 3 (13.12.2026). Ersetzt das Prototyp-Mahnwesen aus T01
 (`Simulation.Zinstermin`, `Simulation.Mahnwesen`, `Mahnstufe`, `MahnWerte`).
@@ -8,15 +8,16 @@ Fehde“ (Fehdeverfahren); Antwort des Menschen auf offene Frage 3 (13.12.2026).
 ## 1. Ziel
 
 Jede Pflicht (Zins, Naturalabgabe, Kriegsdienst, Burghut, Fron, Erscheinen) läuft über dieselbe Stufenleiter von der
-Mahnung bis zur Fehde. Ob, wann und wie geleistet wird, ist eine **Entscheidung**: Das Oberhaupt entscheidet selbst, wenn
-es beim Gläubiger vor Ort ist, sonst entscheidet der Verwalter nach Leitlinie. Pflichten lassen sich an eigene
+Mahnung bis zur Fehde. Ob, wann und wie geleistet wird, ist eine **Entscheidung**: Das Oberhaupt entscheidet selbst, aus der
+Ferne über Boten; ohne Anweisung entscheidet der Verwalter nach Leitlinie. Pflichten lassen sich an eigene
 Lehnsnehmer weitergeben, und wer seine Pflicht bewusst verweigert, testet die Macht seines Herrn.
 
 Bezug zu den GDD-Leitlinien:
 
 - **Aufstieg über Rechte:** Pflichten hängen an Rechten. Die Strafe am Ende der Leiter ist der Verlust des Rechts, nicht
   bloß Geld.
-- **Anwesenheit zählt:** Aushandeln (Stundung, Ablösung, Minderung, Vergleich) gibt es nur vor Ort.
+- **Anwesenheit zählt:** Aushandeln (Stundung, Ablösung, Minderung, Vergleich) gelingt dem Oberhaupt vor Ort am besten. Ein
+  Gesandter darf es auch, mit schlechteren Aussichten. Anweisungen aus der Ferne brauchen einen Boten und damit Zeit.
 - **Mehrere Wege:** Verweigern ist ein Weg. Gegen einen schwachen Herrn kann ein Recht behauptet werden, gegen einen
   starken kostet es das Lehen.
 - **Der nächste Standesschritt:** Droht der Entzug eines Rechts, zeigt das Spiel, welche Standesbedingung damit wegfiele.
@@ -82,7 +83,7 @@ Lehnsentzug → Fehde zur Durchsetzung**. Vorschlag für die GDD-Formulierung in
 
 ### 3.3 Stufenleiter (für alle Pflichtarten)
 
-1. **Offen:** Der Schuldner kann leisten, verweigern oder (vor Ort) aushandeln. Bei `fristEnde` ohne Leistung:
+1. **Offen:** Der Schuldner kann leisten, verweigern oder aushandeln (3.4). Bei `fristEnde` ohne Leistung:
    - nachholbare Art → `Mahnung`, `fristEnde` += Mahnfrist, Gunst(Gläubiger → Schuldner) − Gunstverlust Mahnung.
    - nicht nachholbare Art → die Forderung wird in eine Geldforderung umgewandelt (`art` = `Geld`,
      `rest` = Ersatzgeld der Art) und springt direkt auf `Buße` (Regel 3); der verpasste Dienst lässt sich nicht
@@ -108,7 +109,7 @@ Lehnsentzug → Fehde zur Durchsetzung**. Vorschlag für die GDD-Formulierung in
    Forderung **nicht** mehr. Möglich sind nur:
    - **Herausgabe** durch den Schuldner → Ergebnis `Heimgefallen`: Das Recht geht an den Gläubiger (Inhaber = Gläubiger,
      Herr = dessen Herr bzw. keiner bei Eigen). Die Gunst erholt sich um den Herausgabe-Ausgleich.
-   - **Vergleich** durch Aushandeln vor Ort (3.4).
+   - **Vergleich** durch Aushandeln, hier nur durch das Oberhaupt selbst (3.4.2).
    - bei `fristEnde` ohne Herausgabe → **streitig**: Der Schuldner behält das Recht und seine Erträge tatsächlich;
      Gläubigerentscheidung „Fehde oder Verzicht“ (3.6).
 7. **Fehde:** Der Gläubiger sagt die Fehde an. Weil Klage und Rechtsverweigerung schon geschehen sind, beginnt das
@@ -123,9 +124,18 @@ Lehnsentzug → Fehde zur Durchsetzung**. Vorschlag für die GDD-Formulierung in
    Zeit (das Oberhaupt an zwei Orten, dieselben Männer in zwei Aufgeboten), erfüllt der Schuldner höchstens eine. Die
    andere bekommt `entschuldigt` = wahr: ihr Gunstverlust Verweigerung entfällt und die Stufenverluste halbieren sich
    (abgerundet). Die Leiter läuft trotzdem.
-10. **Heimfall und Afterlehen:** Fällt ein Recht nach 6. oder 7. an den Gläubiger, bleiben Afterlehen daran bestehen;
-    deren Herr wird der Gläubiger (Vorschlag, wartet auf `historiker`, siehe offene Fragen). Delegationen des
-    Schuldners an diesen Afterlehnsnehmer (3.5) erlöschen.
+10. **Heimfall und Afterlehen (Vorschlag, Frage 31 ist vom Menschen noch nicht beantwortet):** Fällt ein Recht nach 6. oder
+    7. an den Gläubiger, erlöschen Afterlehen daran nicht. Befund: Der Mann hat Anspruch auf Belehnung durch den Oberherrn
+    zu gleichen Bedingungen, muss sie aber binnen sechs Wochen und einem Jahr selbst erbitten (Sachsenspiegel, Lehnrecht
+    25; für die Wetterau `ergaenzt`; `docs/historie/grundhoerigkeit-hofaemter.md`, Abschnitt 2). Daraus:
+    - Am Tag des Heimfalls beginnt je Afterlehen die Folgefrist (407 Spieltage). Herr ist ab sofort der Gläubiger; der Mann
+      behält Recht und Erträge und schuldet ihm die Pflichten des Afterlehens.
+    - Der Mann bittet um Belehnung: Oberhaupt vor Ort (3.4.1) oder Gesandter (3.4.8). Kein Wurf: Der Oberherr belehnt zu
+      gleichen Bedingungen. KI-Häuser bitten am ersten möglichen Tag.
+    - Ohne Bitte bis Fristende fällt das Afterlehen an den Oberherrn heim.
+    - Ausnahme: Hält ein Bauer, Bürger, Geistlicher oder eine Frau ohne Lehnsträger das Afterlehen, besteht kein Anspruch.
+      Der Oberherr entscheidet frei; die KI belehnt bei Gunst ≥ Stundungsschwelle `nach_recht`.
+    - Delegationen des Schuldners an diesen Afterlehnsnehmer (3.5) erlöschen sofort.
 11. **Reihenfolge im Tick:** (1) neue Forderungen aus Terminen, (2) Leistungen des Schuldners nach Befehlen, dann nach
     Leitlinie, (3) Fristabläufe und Stufenwechsel, (4) Gläubigerentscheidungen der KI. Innerhalb jedes Schritts nach
     Forderungs-`id` aufsteigend.
@@ -169,9 +179,9 @@ Zustandswerte `ForderungZustand`: `Offen` 1, `Gestundet` 2, `Mahnung` 3, `Busse`
 `Entzogen` 7, `Fehde` 8. Ergebnisse `ForderungErgebnis` (nur im Ereignis): `Erfuellt` 1, `Nachgeleistet` 2,
 `Erlassen` 3, `Heimgefallen` 4, `Verglichen` 5.
 
-### 3.4 Aushandeln (nur vor Ort)
+### 3.4 Aushandeln (Oberhaupt vor Ort oder Gesandter)
 
-1. **Vor Ort** ist das Oberhaupt des Schuldners, wenn sein Aufenthaltsort gleich (a) dem Leistungsort der Pflicht,
+1. Verhandeln kann das Oberhaupt, wenn es vor Ort ist, oder ein Gesandter (Regel 8). **Vor Ort** ist das Oberhaupt des Schuldners, wenn sein Aufenthaltsort gleich (a) dem Leistungsort der Pflicht,
    (b) dem Stammsitz des Gläubigers oder (c) dem Aufenthaltsort des Oberhaupts des Gläubigers ist. **Abhängigkeit:**
    Bis ein Reisesystem den Aufenthaltsort führt, gilt `PersonState.Residenz` als Aufenthaltsort.
 2. Varianten und erlaubte Zustände:
@@ -181,11 +191,11 @@ Zustandswerte `ForderungZustand`: `Offen` 1, `Gestundet` 2, `Mahnung` 3, `Busse`
    | Stundung | Offen, Mahnung, Buße | Zustand → `Gestundet`, `fristEnde` = jetzt + Stundungsaufschub, `rest` += Aufschlag, `stundungen` + 1; Stufe und Buße bleiben im `rest` |
    | Ablösung | Offen | andere Leistungsart nach Ablösetabelle (Abschnitt 5), z. B. Geld statt Kriegsdienst, Vertreter statt Erscheinen; `fristEnde` = jetzt + Leistungsfrist der neuen Art |
    | Minderung | Offen, Mahnung | `rest` − Minderung (Promille); nur wenn im laufenden Jahr am Leistungsort oder an einem Ort des Rechts eine Missernte war oder der Schuldner Schaden durch Fehde erlitt |
-   | Vergleich | Klage, Drohung, Entzogen | Zustand → `Offen`, `fristEnde` = jetzt + Vergleichsfrist, `rest` − Hälfte von Buße und Gerichtskosten (abgerundet); bei `Entzogen` ist der Entzug aufgehoben |
+   | Vergleich | Klage, Drohung, Entzogen | Zustand → `Offen`, `fristEnde` = jetzt + Vergleichsfrist, `rest` − Hälfte von Buße und Gerichtskosten (abgerundet); bei `Entzogen` ist der Entzug aufgehoben. In `Entzogen` verhandelt nur das Oberhaupt selbst |
 
 3. Erfolgschance in Promille:
-   `Basis(Variante) + 40 × (Verhandlung − 5) + Gunst(Gläubiger → Schuldner) / 5 − 100 × Stufenabstand − 200 × stundungen`,
-   begrenzt auf [50, 950]. `Stufenabstand` = 0 für Offen und Gestundet, 1 für Mahnung, 2 für Buße, 3 für Klage,
+   `Basis(Variante) + 40 × (Verhandlung − 5) + Gunst(Gläubiger → Schuldner) / 5 − 100 × Stufenabstand − 200 × stundungen
+   − Abschlag des Verhandelnden`, begrenzt auf [50, 950]. Abschlag: Oberhaupt 0, Gesandter 150, Verwalter 200 (Regel 7). `Stufenabstand` = 0 für Offen und Gestundet, 1 für Mahnung, 2 für Buße, 3 für Klage,
    4 für Drohung, 5 für Entzogen. `Verhandlung` ist die Fähigkeit des Verhandelnden (0 bis 10, **Abhängigkeit:**
    Figurenmodell; bis dahin 5). Minderung mit Missernte: + Missernte-Zuschlag. Ganzzahlige Division, abgerundet zur Null.
 4. Wurf: `DeterministicRandom` aus dem Zustand, Zahl 0 bis 999; Erfolg, wenn kleiner als die Chance.
@@ -196,23 +206,34 @@ Zustandswerte `ForderungZustand`: `Offen` 1, `Gestundet` 2, `Mahnung` 3, `Busse`
    Fehlschlag, sonst ändert sich nichts.
 7. Ein Verwalter verhandelt nicht selbst, mit einer Ausnahme: Unter Leitlinie `vorrat_schonen` bittet er einmal je
    Forderung um Stundung, mit Abschlag Verwalter auf die Chance und seiner eigenen Fähigkeit `Verhandlung`.
+8. **Gesandter** (Grundsatz entschieden, Frage 33; Ausgestaltung und Abschlag sind Vorschlag):
+   - Das Oberhaupt schickt eine erwachsene Person der Familia oder seines Gefolges mit **einem** Auftrag: Forderung,
+     Variante, bei Ablösung die Zielart. Bis zum Figurenmodell ist der Gesandte namenlos mit Verhandlung 5.
+   - Er reist zum Leistungsort. Die Fristen der Forderung laufen weiter. Bei Ankunft wird sofort gewürfelt, mit seiner eigenen
+     `Verhandlung` und dem Abschlag Gesandter.
+   - Erlaubt sind alle Varianten, außer dem Vergleich in `Entzogen`: Die Unterwerfung verlangt das Oberhaupt selbst.
+   - Sein Versuch zählt nach Regel 6 wie einer des Oberhaupts. Ein gescheiterter Gesandter verbraucht also den Versuch. Das
+     ist der Preis der Bequemlichkeit.
+   - Ist die Variante bei Ankunft nicht mehr erlaubt oder die Forderung beendet, kehrt er zurück, ohne einen Versuch zu
+     verbrauchen. Je Forderung ist höchstens ein Gesandter unterwegs.
+   - Auf der Gegenseite gilt Regel 5: Auch wer den Spieler durch einen Gesandten bittet, wartet auf dessen Entscheidung.
 
 ### 3.5 Delegation an eigene Lehnsnehmer
 
 1. Delegierbar sind die Arten mit „delegierbar = ja“ (3.1.3). `Erscheinen` ist persönlich; ein Vertreter ist nur über
    Ablösung möglich, also mit Zustimmung des Gläubigers.
 2. Schuldner A kann eine Pflicht P (Gläubiger H) an ein Haus B delegieren, wenn B ein aktives Recht R' hält, dessen Herr
-   A ist. Parameter: `anteil` in Promille (1 bis 1000), `recht` R' (an diesem Afterlehen hängt die neue Pflicht).
-   Summe der Anteile je Pflicht höchstens 1000.
-3. Die Delegation erzeugt eine Pflicht P' mit Schuldner B, Gläubiger A, gleicher Art, `menge` = `menge(P) × anteil /
-   1000` (abgerundet, der Rest bleibt bei A), `termin` = `termin(P)` − Vorlauf (über den Jahreswechsel modulo
+   A ist. Parameter: `anteil` als Bruch (`zaehler`/`nenner`, größer 0, höchstens 1; Typ `Bruch`, ADR 0007 Abschnitt 8),
+   `recht` R' (an diesem Afterlehen hängt die neue Pflicht). Summe der Anteile je Pflicht höchstens 1, exakt geprüft.
+3. Die Delegation erzeugt eine Pflicht P' mit Schuldner B, Gläubiger A, gleicher Art, `menge` = `menge(P) × zaehler /
+   nenner` (abgerundet, der Rest bleibt bei A; ergibt das 0, wird die Delegation abgelehnt), `termin` = `termin(P)` − Vorlauf (über den Jahreswechsel modulo
    Jahreslänge), `leistungsort` = Stammsitz von A, `recht` = R', `delegiertVon` = P.
-4. **Haftung (Vorschlag): A haftet gegenüber H allein und voll.** Die Forderung aus P richtet sich immer über die ganze
+4. **Haftung (entschieden 30.12.2026, Frage 30): A haftet gegenüber H allein und voll.** Die Forderung aus P richtet sich immer über die ganze
    `menge` gegen A. Was B auf P' leistet, fließt an A (Pfennig, Scheffel, Männer zu A's Aufgebot). Leistet B nicht, muss
    A den Fehlbetrag aus eigenen Mitteln decken; sonst läuft die Leiter von H gegen A. H sieht B nicht. Gegen B führt A
    seine eigene Leiter als Gläubiger, bis zum Entzug von R'.
    Gründe: (a) Lehnsrecht verbindet nur Herrn und Mann; der Afterlehnsmann steht in keinem Verhältnis zum Oberherrn
-   (Bestätigung durch `historiker` erbeten). (b) Jede Forderung bleibt zweiseitig (ein Schuldner, ein Gläubiger), die
+   (vom `historiker` bestätigt, `docs/historie/grundhoerigkeit-hofaemter.md` Abschnitt 2). (b) Jede Forderung bleibt zweiseitig (ein Schuldner, ein Gläubiger), die
    Leiter braucht keine Dreiecksfälle. (c) Delegation wird zur echten Wahl mit Risiko: Wer an einen unzuverlässigen Mann
    delegiert, haftet selbst. Der Spieler erlebt das Mahnwesen so auch von der Gläubigerseite (GDD „Verwalter“: den
    eigenen Aufstiegsweg von der anderen Seite).
@@ -239,10 +260,15 @@ Zustandswerte `ForderungZustand`: `Offen` 1, `Gestundet` 2, `Mahnung` 3, `Busse`
    Recht streitig.
 2. Reichen die Mittel nicht für alle Forderungen, leistet der Verwalter in dieser Reihenfolge: höherer Zustand zuerst,
    dann früheres Entstehen, dann kleinere `id`. Keine Teilleistung durch den Verwalter.
-3. **Befehle des Oberhaupts** zu einer einzelnen Forderung (Leisten, Verweigern) haben Vorrang vor der Leitlinie und
-   wirken von überall: Sie gelten als Anweisung an den Verwalter (Botenlaufzeit in Spieltagen, Abschnitt 5; bis zum
-   Reisesystem 0). Aushandeln und Herausgabe gibt es nur vor Ort (3.4.1); Herausgabe zusätzlich auch per Anweisung,
-   weil sie dem Gläubiger nur nützt.
+3. **Befehle des Oberhaupts** zu einer einzelnen Forderung (Leisten, Verweigern, Herausgeben) haben Vorrang vor der
+   Leitlinie. Ist das Oberhaupt am Stammsitz seines Hauses, wirken sie sofort. **Aus der Ferne überbringt sie ein Bote**
+   (entschieden, Frage 32), mit diesen Regeln (Vorschlag):
+   - Die Anweisung wirkt nach der Botenlaufzeit (Abschnitt 5; bis zum Reisesystem 0). Bis dahin gilt die Leitlinie weiter.
+   - Sie wird bei Ankunft gegen den dann gültigen Zustand geprüft. Ist sie nicht mehr möglich, folgt `BefehlAbgelehnt`.
+   - Je Forderung ist höchstens eine Anweisung unterwegs. Eine neue ersetzt die alte und hat ihre eigene volle Laufzeit.
+   - Auch Änderungen der Leitlinien reisen per Bote, sonst ließe sich die Laufzeit umgehen. Boten gehen nicht verloren.
+
+   Aushandeln ist keine Anweisung an den Verwalter, sondern verlangt das Oberhaupt vor Ort oder einen Gesandten (3.4).
 4. **Gläubigerleitlinie** (`GlaeubigerLeitlinie`) je Haus:
 
    | Leitlinie | Wert | Stundungsanfrage | Drohung → Entzug | Fehde |
@@ -292,7 +318,9 @@ danach weichen Nachzahlungen vom Prototyp ab.
 - `PflichtState`: Felder aus 3.1.1.
 - `ForderungState`: `id`, `pflicht`, `art`, `rest`, `zustand`, `fristEnde`, `entstanden` (Tick), `verweigert`,
   `entschuldigt`, `wartetAufGlaeubiger`, `stundungen`, `versuche`, `anweisung` (keine, leisten, verweigern, herausgeben)
-  mit `anweisungAb` (Tick, Botenlaufzeit).
+  mit `anweisungAb` (Tick, Botenlaufzeit); für den Gesandten `gesandter` (Person oder 0), `gesandterVariante`,
+  `gesandterZielart`, `gesandterAnkunft` (Tick, 0 = keiner unterwegs).
+- Je Haus und Leitlinie eine ausstehende Änderung mit Wirkungstick. Bei Vorschlag 3.3.10 je Afterlehen `folgefristEnde`.
 - Alle Felder in `Write`/`Read` (ADR 0006). Verweise auf Haus, Recht, Ort über `Ref`; Pflicht- und Forderungs-Ids sind
   Laufnummern des Zustands, keine Inhalts-Ids (wie Fehdenummer, Frage 21).
 
@@ -303,9 +331,11 @@ danach weichen Nachzahlungen vom Prototyp ab.
 | `LeistenCommand` | Forderung | Spieler ist Schuldner; Zustand ≤ Drohung | Anweisung „leisten“; der Verwalter leistet, sobald Mittel reichen (auch gegen die Leitlinie) |
 | `VerweigernCommand` | Forderung | Spieler ist Schuldner; Zustand ≤ Drohung | Anweisung „verweigern“, 3.3.8 |
 | `AushandelnCommand` | Forderung, Variante, bei Ablösung Zielart | vor Ort (3.4.1); Variante im Zustand erlaubt; Versuch noch frei | Wurf bzw. Anfrage an Spieler-Gläubiger, 3.4 |
+| `GesandterSendenCommand` | Forderung, Variante, bei Ablösung Zielart, Person (oder 0) | Variante im Zustand erlaubt, nicht `Entzogen`; Versuch noch frei; kein Gesandter zu dieser Forderung unterwegs | Reise, dann Wurf bzw. Anfrage, 3.4.8 |
+| `BelehnungErbittenCommand` | Afterlehen in der Folgefrist, Person (oder 0 = Oberhaupt) | vor Ort oder Gesandter | Belehnung durch den Oberherrn, 3.3.10 (Vorschlag, Frage 31) |
 | `HerausgebenCommand` | Forderung | Zustand `Entzogen` | Ergebnis `Heimgefallen` |
 | `SetzeLeitlinieCommand` | Rolle (Schuldner/Gläubiger), Leitlinie, Gläubiger oder 0 (= allgemein) | – | ändert die Leitlinie; Ausnahme je Gläubiger, 0 setzt die allgemeine |
-| `DelegierenCommand` | Pflicht, Haus B, Recht R', Anteil | 3.5.2 | erzeugt P', 3.5.3 und 3.5.5 |
+| `DelegierenCommand` | Pflicht, Haus B, Recht R', Anteil (Bruch) | 3.5.2 | erzeugt P', 3.5.3 und 3.5.5 |
 | `DelegationAufhebenCommand` | Pflicht P' | Spieler ist Gläubiger von P' und P' hat `delegiertVon` | 3.5.8 |
 | `GlaeubigerEntscheidenCommand` | Forderung, Entscheidung (entziehen, erneut drohen, erlassen, Fehde ansagen, verzichten, Anfrage annehmen, Anfrage ablehnen) | Spieler ist Gläubiger; `wartetAufGlaeubiger` oder offene Anfrage; Entscheidung im Zustand erlaubt (Diagramm) | Übergang laut Diagramm |
 
@@ -344,6 +374,7 @@ Alle Werte sind Platzhalter und stehen in `werte.md`. Ganzzahlig; Promille-Rechn
 | Basischance Stundung / Ablösung / Minderung / Vergleich | 600 / 500 / 400 / 300 | Promille | Stundung ist die übliche Bitte, Vergleich nach Urteil schwer |
 | Missernte-Zuschlag (Minderung) | 300 | Promille | |
 | Abschlag Verwalter | 200 | Promille | Anwesenheit zählt |
+| Abschlag Gesandter | 150 | Promille | schlechter als das Oberhaupt, besser als die schriftliche Bitte des Verwalters; ein sehr guter Gesandter (Verhandlung 9) gleicht ihn knapp aus |
 | Gunstverlust Mahnung / Buße / Klage / Drohung / Entzug | 20 / 50 / 100 / 150 / 300 | Gunstpunkte | wachsend mit der Stufe |
 | Gunstverlust Verweigerung (einmalig) | 100 | Gunstpunkte | bewusstes Verweigern wiegt schwerer als Unvermögen |
 | Gunstverlust Stundung gebrochen | 50 | Gunstpunkte | |
@@ -356,7 +387,9 @@ Alle Werte sind Platzhalter und stehen in `werte.md`. Ganzzahlig; Promille-Rechn
 | Entzugsschwelle KI-Gläubiger | −200 | Gunstpunkte | |
 | Ansehensverlust Felonie (Adel) | 100 | Ansehenspunkte | Haken, Skala folgt mit Ansehen |
 | Vorlauf Delegation | 14 | Spieltage | Zeit zum Nachbeschaffen |
-| Botenlaufzeit Anweisung | 0 | Spieltage | bis zum Reisesystem |
+| Botenlaufzeit Anweisung, Reisezeit Gesandter | 0 | Spieltage | bis zum Reisesystem |
+| Botenlaufzeit mit Reisesystem | Entfernung / 40 km, aufgerundet, mindestens 1 | Spieltage | Vorschlag: Tagesstrecke eines Reiters |
+| Folgefrist Afterlehen | 407 | Spieltage | sechs Wochen und ein Jahr (42 + 365), Vorschlag zu Frage 31 |
 | Rücklage `vorrat_schonen` | 120 | Pfennig | Platzhalter |
 | Wintervorrat `vorrat_schonen` | Köpfe × 11 | Scheffel | Verbrauch von Martini bis Michaelis (≈ 322 Tage, 1 Scheffel je Kopf und 30 Tage) |
 
@@ -370,8 +403,11 @@ Alle Werte sind Platzhalter und stehen in `werte.md`. Ganzzahlig; Promille-Rechn
    steht dort das bedrohte Recht und welche Standesbedingung mit ihm wegfiele („Burglehen Münzenberg: Bedingung
    für Stufe 5 nicht mehr erfüllt“).
 3. **Knöpfe je Forderung:** Leisten, Verweigern, Aushandeln (Untermenü mit Varianten und angezeigter Chance in Prozent),
-   Herausgeben. Aushandeln ist ausgegraut mit Hinweis „Nur vor Ort beim Gläubiger. Reise nach Münzenberg: 1 Tag“, wenn
-   das Oberhaupt nicht dort ist. Ein schon verbrauchter Versuch ist ausgegraut mit Hinweis.
+   Herausgeben. Ist das Oberhaupt nicht vor Ort, stehen im Untermenü zwei Wege nebeneinander, je mit Chance und Dauer:
+   „Selbst reisen: 60 %, 1 Tag“ und „Gesandten schicken: 45 %, 1 Tag“, dazu der Hinweis „Es gibt nur einen Versuch“. Ein
+   verbrauchter Versuch ist ausgegraut mit Hinweis. Bei Leisten, Verweigern und Herausgeben aus der Ferne steht am Knopf
+   „Bote, Ankunft in 3 Tagen“, mit Warnung, wenn vorher eine Frist abläuft. Ein Bote oder Gesandter unterwegs steht mit
+   Ankunftstag in der Forderungszeile.
 4. **Leitlinien:** im Pflichtenbuch oben die allgemeine Schuldner- und Gläubigerleitlinie, in jeder Gläubigergruppe die
    Ausnahme. Ein Satz erklärt die Wirkung („Der Verwalter zahlt, sobald das Geld reicht“).
 5. **Als Gläubiger:** eigene Gruppe „Was man uns schuldet“ mit denselben Zeilen. Rückfragen (Entziehen? Fehde?
@@ -400,24 +436,32 @@ Alle Werte sind Platzhalter und stehen in `werte.md`. Ganzzahlig; Promille-Rechn
 5. **Hinhalten:** Unter `hinhalten` und genug Geld wird erst im Zustand `Klage` gezahlt.
 6. **Nicht nachholbar:** Eine `Erscheinen`-Forderung, deren Termin verstreicht, ist am Folgetick eine Geldforderung im
    Zustand `Buße` mit `rest` = Ersatzgeld + Buße (bzw. Mindestbuße).
-7. **Anwesenheit:** `AushandelnCommand` wird abgelehnt, wenn die Residenz des Oberhaupts nicht Leistungsort, Stammsitz
+7. **Anwesenheit:** `AushandelnCommand` (Verhandlung durch das Oberhaupt) wird abgelehnt, wenn die Residenz des Oberhaupts nicht Leistungsort, Stammsitz
    des Gläubigers oder Residenz von dessen Oberhaupt ist; sonst wird gewürfelt. Ein zweiter Versuch derselben Variante im
    selben Zustand wird abgelehnt.
 8. **Chance:** Für eine Tabelle von Eingaben (Basis, Verhandlung, Gunst, Stufe, Stundungen) liefert die Chancenfunktion
    die erwarteten Promille inklusive der Grenzen 50 und 950.
 9. **Stundung:** Erfolgreiche Stundung setzt `Gestundet`, verschiebt `fristEnde` um 90 Tage, erhöht `rest` um 100 ‰;
    Fristablauf in `Gestundet` führt zu `Mahnung` mit Gunstverlust Stundung gebrochen.
-10. **Delegation, Haftung:** A delegiert 500 ‰ einer 60-Pfennig-Pflicht an B. B leistet nicht. A hat genug Geld: H
+10. **Delegation, Haftung:** A delegiert 1/2 einer 60-Pfennig-Pflicht an B. B leistet nicht. A hat genug Geld: H
     erhält am Termin 60 Pfennig von A; gegen B läuft eine Forderung über 30 Pfennig mit Gläubiger A. A hat kein Geld:
     gegen A läuft H's Leiter über 60 Pfennig; H's Gunst gegenüber B ändert sich nicht.
-11. **Delegation, Grenzen:** Delegieren von `Erscheinen`, an ein Haus ohne Recht mit Herr = A oder über 1000 ‰ Summe wird
-    abgelehnt. Der Termin von P' liegt 14 Tage vor dem von P, auch über den Jahreswechsel.
+11. **Delegation, Grenzen:** Delegieren von `Erscheinen`, an ein Haus ohne Recht mit Herr = A, mit Summe der Anteile
+    über 1 oder mit Menge 0 wird abgelehnt. Dreimal 1/3 ist erlaubt. Der Termin von P' liegt 14 Tage vor dem von P, auch über den Jahreswechsel.
 12. **Heimfall:** `HerausgebenCommand` in `Entzogen` macht den Gläubiger zum Inhaber des Rechts; Afterlehen daran haben
-    danach den Gläubiger als Herrn; Delegationen an diese Afterlehnsnehmer sind gelöscht.
+    danach den Gläubiger als Herrn; Delegationen an diese Afterlehnsnehmer sind gelöscht. Nur bei Annahme von Vorschlag
+    3.3.10: Mit Bitte binnen 407 Spieltagen bleibt das Afterlehen, ohne Bitte fällt es am Fristende heim.
 13. **Spieler als Gläubiger:** Unter `nach_recht` entzieht der Verwalter des Spielers nie ohne `GlaeubigerEntscheidenCommand`;
     ohne Antwort bleibt die Forderung nach der Entscheidungsfrist in `Drohung`. Fehde entsteht nie ohne Befehl.
 14. **Determinismus:** Zwei Läufe mit gleichem Seed und gleichen Befehlen liefern dieselbe Prüfsumme; Speichern und Laden
     mitten in einer Leiter (jeder Zustand einmal) ändert den weiteren Verlauf nicht. `dotnet test sim` grün.
+15. **Gesandter:** `GesandterSendenCommand` würfelt bei Ankunft mit einer um 150 ‰ geringeren Chance als das Oberhaupt bei
+    gleicher Verhandlung (vor den Grenzen 50 und 950). Nach einem Fehlschlag wird derselbe Versuch durch das Oberhaupt
+    abgelehnt. Im Zustand `Entzogen` wird der Befehl abgelehnt. Ist die Variante bei Ankunft nicht mehr erlaubt, bleibt
+    der Versuch frei.
+16. **Bote:** Bei einer Test-Laufzeit von 5 Spieltagen wirkt eine Anweisung aus der Ferne am fünften Tag, am Stammsitz
+    sofort. Bis zur Ankunft gilt die Leitlinie. Läuft vorher die Frist ab, wechselt die Stufe trotzdem. Eine zweite
+    Anweisung ersetzt die erste.
 
 ## 8. Abhängigkeiten
 
@@ -435,14 +479,12 @@ Alle Werte sind Platzhalter und stehen in `werte.md`. Ganzzahlig; Promille-Rechn
 
 ## 9. Offene Fragen
 
-1. **Haftung bei Delegation:** Vorschlag 3.5.4 (A haftet allein). Mensch bestätigen; `historiker`: Stand das
-   Afterlehen um 1250 in keinem Verhältnis zum Oberherrn?
-2. **Afterlehen nach Entzug des Oberlehens** (3.3.10): Bleiben sie bestehen und rückt der Afterlehnsmann zum Oberherrn
-   auf, oder fallen sie mit? (`historiker`)
-3. **Anweisungen aus der Ferne:** Dürfen Leisten und Verweigern je Forderung von überall angewiesen werden (Vorschlag,
-   mit Botenlaufzeit), oder nur über Leitlinien?
-4. **Gesandter:** GDD „Anwesenheit“ erlaubt Gesandte mit schlechteren Aussichten; die Antwort auf Frage 3 nennt nur
-   Oberhaupt oder Verwalter. Darf ein Gesandter aushandeln (z. B. mit Abschlag wie der Verwalter)?
+1. **Haftung bei Delegation** (Frage 30): beantwortet am 30.12.2026, der Delegierende haftet (3.5.4).
+2. **Afterlehen nach Entzug des Oberlehens** (Frage 31): historischer Befund liegt vor, Vorschlag in 3.3.10. **Der Mensch
+   muss noch entscheiden:** mit Bitte und Frist (Vorschlag) oder vereinfacht ohne beides?
+3. **Anweisungen aus der Ferne** (Frage 32): beantwortet am 30.12.2026, über Boten (3.6.3).
+4. **Gesandter** (Frage 33): beantwortet am 30.12.2026, ja. Zu bestätigen sind Abschlag 150 Promille, der verbrauchte
+   Versuch und die Ausnahme bei `Entzogen` (3.4.8).
 5. **Pflichten ohne Recht** (Rentenkauf, Kredit, Vertrag): Bleibt es nach dem Urteil bei „Fehde oder Erlass“, oder gibt
    es eine Pfändung (Einlager, Pfandnahme)? (`historiker`: Einlager im 13. Jh.)
 6. **Gemeinherrschaft als Gläubiger:** Wer mahnt, wenn ein Dorf sechs Mitherren hat? Vorschlag: der Mitherr mit dem

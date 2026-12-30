@@ -19,21 +19,21 @@ Der Lead verteilt die Tickets in dieser Reihenfolge; Tickets ohne gegenseitige A
 | T11 | Lokale Modelle einrichten, TRELLIS.2 gegen Meshy vergleichen | asset-produzent, art-director, Mensch | – | offen |
 | T12 | Startzustand aus Inhaltsdaten (StartStateBuilder, S001–S004) | sim-programmierer, qa-tester | T03 | fertig |
 | T13 | Spielstände nach ADR 0006 | sim-programmierer, qa-tester | T12 | fertig (Nachbesserungen siehe docs/qa/T13.md) |
-| T14 | Anteilsprüfung über Afterlehen-Ketten (D053 neu, D056) | sim-programmierer | T03 | offen |
+| T14 | Anteilsprüfung über Afterlehen-Ketten (D053 neu, D056) | sim-programmierer | – | in T20 aufgegangen, Akzeptanzkriterien gelten dort |
 | T15 | Keine historische Zukunft im Startzustand (Lebensstand, S003 „nicht lebend“) | sim-programmierer | T12 | fertig |
 | T16 | Speichern und Laden im Frontend (Slots, Autosave, Chronik-Modus) | godot-programmierer, ui-programmierer | T13, T04 | offen |
 | T17 | Strukturfingerabdruck erfasst Aufzählungswerte | sim-programmierer | T13 | fertig |
-| T18 | ADR 0008 „Im Spiel entstehende Objekte“ (Häuser, Orte, Rechte, Nebenlinien) | sim-architekt | Frage 19 (ja) | offen |
+| T18 | ADR 0008 „Im Spiel entstehende Objekte“ (Häuser, Orte, Rechte mit Bezug und `amt`, Nebenlinien, erloschene Titel, Afterlehen unter geteiltem Oberrecht) | sim-architekt | Frage 19 (ja) | offen |
 | T19 | Leistung Spielstand (Budget ADR 0006, Maßnahmen N6) | sim-programmierer, qa-tester | T16 | offen |
-| T20 | Loader und Schemas Format 2 mit Migrationsskript (ADR 0007, Ticket T-A im Bericht sim-architekt) | sim-programmierer, historiker | Annahme ADR 0007 (Fragen 23, 24, 26) | wartet |
-| T21 | Zustand und Spielstand: `Rechtsstand`, Stichjahr im Kopf (Ticket T-B) | sim-programmierer | T20 | wartet |
-| T22 | Daten auf Format 2 nachziehen: Rechtsstand, `historischGestorben`, Reichstruchsess als `hofamt` (Ticket T-C) | historiker | T20 | wartet |
+| T20 | Loader und Schemas Format 2 mit Migrationsskript (ADR 0007 ohne Abschnitt 6), Anteile als Bruch, Stichjahr im Spielstandkopf, dazu T14; `amt` mit `kuechenmeister` (Frage 29) | sim-programmierer, historiker | – | offen (nicht parallel zu T25: beide erhöhen `SaveFormat.Version`) |
+| T21 | Zustand: `PersonState.Rechtsstand` und Loader-Erweiterung | sim-programmierer | T20, Fragen 40, 42, 43, 47, Nachtrag zu ADR 0007 Abschnitt 6 | wartet |
+| T22 | Daten auf Format 2: (a) `historischGestorben`, Reichstruchsess als `hofamt`, belegte Schutzvogteien; (b) Rechtsstand-Werte | historiker | (a) T20, (b) T21 | wartet |
 | T23 | Glossar-Grundtext Deutsch (Ticket T-D) | historiker | T20 | wartet |
 | T24 | Glossar englisch (Ticket T-E) | ui-programmierer | T23 | wartet |
 | T25 | Pflichten und Forderungen im Kern, ersetzt T01-Mahnwesen (`docs/design/pflichten-mahnwesen.md`, Abschnitt 7: Nr. 1, 2, 3, 6, 14) | sim-programmierer, qa-tester | – | offen |
 | T26 | Spielerbefehle Pflichten: Leisten, Verweigern, Herausgeben, Leitlinie, Aushandeln (Nr. 4, 5, 7, 8, 9, 13) | sim-programmierer | T25 | offen |
-| T27 | Delegation von Pflichten, Heimfall mit Afterlehen (Nr. 10, 11, 12) | sim-programmierer | T26, Fragen 30, 31 | wartet |
-| T28 | Erbfolge, Gemeinherrschaft, Anteilshandel (`docs/design/erbfolge-ki-anforderungen.md`, Abschnitt 7) | sim-programmierer | T18, Frage 36, Daten der Erbinnen | wartet |
+| T27 | Delegation von Pflichten, Heimfall mit Afterlehen (Nr. 10, 11, 12) | sim-programmierer | T26 | wartet |
+| T28 | Erbfolge, Gemeinherrschaft, Anteilshandel (`docs/design/erbfolge-ki-anforderungen.md`, Abschnitt 7) | sim-programmierer | T18, T20, Frage 35 | wartet |
 | T29 | Neue LAGIS-Auszüge auswerten (Münzenberg, Burg Münzenberg, Eberstadt, Heuchelheim, Nieder-Hörgern, Altenburg) | historiker | Frage 18 | wartet |
 | T30 | Vergleich Bauernhaus: Blender-Skript gegen Meshy (ADR 0003, Nachtrag N1) | asset-produzent, art-director | T11 (Meshy-Bauernhaus) | wartet |
 
@@ -182,6 +182,15 @@ Hintergrund-Komprimierung im Frontend, Lesen ohne `ToArray`, Schreibpuffer vorab
 Messung mit echtem Spielstand nach T16.
 
 Akzeptanz: Budget eingehalten oder vom Menschen angepasst; Messung dokumentiert.
+
+## T20 – Loader und Schemas Format 2
+
+ADR 0007 ohne Abschnitt 6 (Rechtsstand), ADR 0004 N14, ADR 0006 N10. Enthält T14, Anteile als Bruch, das Stichjahr im
+Spielstandkopf und das Migrationsskript. Nicht parallel zu T25 (beide erhöhen `SaveFormat.Version`).
+
+Akzeptanz: Akzeptanzkriterien aus T14; Pflichttests aus ADR 0006 N10 (u. a. sechsmal 1/6 ergibt genau 1); zwei ganze
+Truchsessenämter am selben Haus laden mit Warnung W012; dieselbe Überbuchung bei einer anderen Rechtsart ergibt D053;
+alle Dateien in `data/` auf Format 2 migriert; `dotnet test sim` grün.
 
 ## T30 – Vergleich Bauernhaus: Blender-Skript gegen Meshy
 

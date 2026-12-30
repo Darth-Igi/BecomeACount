@@ -1,4 +1,4 @@
-# Nächste Schritte (Stand 23.12.2026)
+# Nächste Schritte (Stand 30.12.2026)
 
 Übergabe für die nächste Claude-Code-Sitzung. Nach Erledigung aktualisieren oder löschen.
 
@@ -31,30 +31,34 @@
 
 Bis `2903140` ist alles gepusht; die Commits vom 23.12. pusht der Mensch.
 
+## Erledigt am 30.12.
+
+- Antworten des Menschen zu 14 Fragen geprüft und in `docs/design/offene-fragen.md` ergänzt; neue Fragen 50–53.
+- ADR 0007 angenommen außer Abschnitt 6 (Rechtsstand); Anteile als Bruch, Bezug `haus` für `vogtei`, `kuechenmeister`.
+  Nachträge ADR 0004 N14 und ADR 0006 N10.
+- Neu: `docs/historie/grundhoerigkeit-hofaemter.md`, `docs/design/leihe-rechtsstand.md`; Mahnwesen, Erbfolge, Chronik,
+  GDD-Vorschläge (G1 neu, G4) und Werte angepasst.
+- Vorschläge zu den Fragen 28, 31, 33, 44, 45, 48, 50 vom Menschen angenommen.
+- Backlog: T14 in T20 aufgegangen, T20 startbar, T21/T22/T27/T28 neu zugeschnitten.
+
 ## Für den Menschen
 
 ### Entscheiden (blockiert Arbeit)
 
-1. **ADR 0007 annehmen** (`docs/adr/0007-datenformat-v2.md`, Frage 26), vorher:
-   - **Fragen 23/24 (beantwortet 19.12.):** Rechtsstand und Herrenstand werden getrennt; beim Rechtsstand gilt der Vorschlag des historikers (`docs/historie/rechtsstand.md`). Daraus neu offen:
-   - **Fragen 40, 42, 43, 44:** Bedeutung von Stufe 9, Feld `titel`, Werteliste `Rechtsstand` mit `dienstherr`, Grundhörigkeit am Recht. Betreffen Stufenleiter und Datenformat; danach passt der sim-architekt ADR 0007 an. Frage 40 hängt mit **GDD-Vorschlag G1** zusammen.
-   - **Lösung für D053:** Hofämter unterschieden über Feld `amt`.
-   → blockiert T20–T24.
-2. **Frage 36:** Anteile als Bruch statt Promille (Sechstel). Blockiert T28 und betrifft T14.
-3. **Frage 18:** Ausdehnung der Region (du schaust noch nach). Blockiert T29 und Frage 28 (fehlende Münzenberger Erbinnen).
-4. **Frage 7:** Pflichten an Rechten, jetzt ausführlich mit Varianten A/B/C (unten in `offene-fragen.md`). Empfehlung C (Mischform). Dazu drei Zusatzfragen.
-5. **Fragen 30–31** (Haftung bei Delegation, Afterlehen nach Entzug) – blockieren T27.
-6. **GDD-Vorschläge G1–G3** in `docs/design/gdd-vorschlaege.md` (Stufenleiter, Erbfall 1255 aus der Ereignistabelle, Rechnungsmark).
-7. **CLAUDE.md:** Besitz eintragen – `data/glossar/` gehört historiker, `data/uebersetzungen/` ui-programmierer? (Vorschlag sim-architekt)
+1. **Fragen 40–43 und 47:** Rechtsstand, Stufe 9, Titel, Stufentexte, `zensual`. Blockiert T21 und T22 (b). Zu 41
+   (Stufe 3 und Startrolle Bauer) arbeiten historiker und game-designer einen Vorschlag aus.
+2. **Frage 35:** Vertretung der Gemeinherrschaft, bei Gleichstand jährlicher Wechsel. Blockiert T28.
+3. **Frage 7:** Pflichten an Rechten, Empfehlung C, mit drei Zusatzfragen.
+4. **Frage 18:** Ausdehnung der Region (vorläufig: nördliche Wetterau). Blockiert T29.
+5. **GDD-Vorschläge G1–G4** in `docs/design/gdd-vorschlaege.md`.
+6. **CLAUDE.md:** Besitz eintragen – `data/glossar/` historiker, `data/uebersetzungen/` ui-programmierer? Dazu „Bruch“ in
+   der Kurzfassung Determinismus und im Skill `determinismus` (Anteile stehen dort noch als Promille).
 
 ### Entscheiden (blockiert nichts sofort)
 
 - **Chronik E1–E5** (`docs/design/chronik.md`, Abschnitt 12), Empfehlung: E1 kein vollständiges Protokoll, E2 Ereignisse der KI-Häuser der Region, E3 Geburt/Tod/Heirat aus `PersonState`, E4 Meldungen 1 Spieljahr / höchstens 500, E5 Endchronik automatisch. Beantwortet auch **Frage 13**.
-- **Frage 21** (Verweisarten der Chronik), Empfehlung steht in der Frage.
 - **Frage 12**, Teilfrage: Bleibt eine Partie nach Inhaltsabgleich „wahre Chronik“?
-- **Fragen 25, 27, 29, 32–35, 37–39** (Details in `offene-fragen.md`). Viele gehen an den historiker und brauchen nur dein OK zur Weitergabe.
-
-- **Fragen 41, 45–48:** GDD-Texte der Stufen 1, 3, 8, 9; ungleiche Ehen; Wirkung von `ministerial` nach 1300; `zensual`; Startstand des Bauern und Freilassung.
+- **Fragen 34, 37, 51, 52:** Pfändung, Heimfall ans Reich, Vorrang der Ortsvogtei, weitere Haus-Rechte.
 - **ADR 0003, Nachtrag N1:** erst nach dem Vergleich in T30.
 
 ### Besorgen / prüfen
@@ -69,13 +73,13 @@ Bis `2903140` ist alles gepusht; die Commits vom 23.12. pusht der Mensch.
 
 | Reihenfolge | Ticket | Agent | Startbar? |
 |---|---|---|---|
-| 1 | **T25** Pflichten und Forderungen im Kern | sim-programmierer, danach qa-tester | **ja**, neue Referenzprüfsumme T02 nötig |
+| 1 | **T20** Format 2 (mit T14, Bruch) oder **T25** Pflichten und Forderungen | sim-programmierer, danach qa-tester | **ja**, nacheinander, nie parallel; T25 braucht neue Referenzprüfsumme T02 |
 | 2 | **T18** ADR 0008 „Im Spiel entstehende Objekte“ | sim-architekt | **ja** (Frage 19 beantwortet) |
-| 3 | historische Fragen 30, 31, 34, 38, 39 klären | historiker | **ja**, nach OK des Menschen |
+| 3 | historische Fragen 34, 38, 39, 53 klären | historiker | **ja**, nach OK des Menschen |
 | 4 | **T26** Spielerbefehle Pflichten | sim-programmierer | nach T25 |
-| 5 | **T14** Anteilsprüfung Afterlehen | sim-programmierer | besser nach Frage 36 |
+| 5 | **T22 (a)**, **T23**, **T24** Daten, Glossar | historiker, ui-programmierer | nach T20 |
 | 6 | **T05/T06** Detail- und Regionalkarte, **T16** Speichern/Laden im Frontend, danach **T19** | godot-, ui-programmierer | ja |
-| 7 | **T20–T24** Format 2, Daten, Glossar | sim-programmierer, historiker, ui-programmierer | nach Annahme ADR 0007 |
+| 7 | **T21**, **T22 (b)** Rechtsstand | sim-programmierer, historiker | nach Fragen 40, 42, 43, 47 |
 | 8 | **T27, T28, T29** | siehe Backlog | wartet auf Fragen |
 | 9 | **T07/T08/T11** Asset-Pipeline, **T10** Prototyp-Bericht | art-director, asset-produzent, qa-tester | T11 durch den Menschen |
 | 10 | **T30** Vergleich Bauernhaus: Blender-Skript gegen Meshy | asset-produzent, art-director | nach T11 (Meshy-Bauernhaus) |

@@ -1,6 +1,6 @@
 # Chronik, Familienbuch und Meldungen
 
-Stand: 13.12.2026 · Status: Vorschlag, wartet auf Entscheidung (offene Frage 13) · Bezug: GDD „Spielerrolle, Sieg und
+Stand: 30.12.2026 (Fragen 21 und 36 eingearbeitet) · Status: Vorschlag, wartet auf Entscheidung (offene Frage 13) · Bezug: GDD „Spielerrolle, Sieg und
 Spielende“ (Chronik), „Familia“, „Speichern“ (Chronik-Modus); ADR 0006 (Spielstandformat), ADR 0004 (Datenmodell)
 
 ## 1. Ziel
@@ -41,7 +41,7 @@ Was **nicht** in die Chronik gehört, weil es schon an anderer Stelle im Zustand
    - `kreis` (1 = Familia, 2 = Region, 3 = Reich),
    - `wichtigkeit` (1 = Hauptereignis, 2 = Familienbuch, 3 = Einzelheit),
    - `bezuege`: 0 bis 6 Verweise, je (`rolle`, `RefKind`, `id`),
-   - `werte`: 0 bis 3 Ganzzahlen (`long`), Bedeutung je Art laut Tabelle.
+   - `werte`: 0 bis 4 Ganzzahlen (`long`), Bedeutung je Art laut Tabelle.
 2. Der Eintrag enthält **keinen Text**. Das Frontend erzeugt Text aus `art`, `bezuege` und `werte` über Vorlagen je
    Sprache (Deutsch, Englisch), Schlüssel `chronik.<schluessel>`. Namen werden beim Anzeigen aus Katalog und Zustand
    gelesen.
@@ -50,7 +50,13 @@ Was **nicht** in die Chronik gehört, weil es schon an anderer Stelle im Zustand
    5 `ort`, 6 `region`, 7 `ereignis`. Verweise stehen in der Reihenfolge der Rollennummer; gleiche Rollen in der
    Reihenfolge, in der das System sie übergibt.
 4. Verweise werden über `IStateWriter.Ref` geschrieben (ADR 0006, Abschnitt 5), damit sie einen Inhaltsabgleich
-   überstehen. `werte` enthalten **nie** Ids, nur Mengen (Pfennig, Scheffel, Anzahl, Promille) und Aufzählungswerte.
+   überstehen. `werte` enthalten **nie** Ids, nur Mengen (Pfennig, Scheffel, Anzahl, Promille), Zähler und Nenner eines
+   Anteils, Aufzählungswerte und die Fehdenummer. Welche Gegenstände einen Verweis bekommen (Frage 21, entschieden
+   30.12.2026):
+   - Reichsereignisse: Verweis `RefKind.Ereignis`, sobald das Format von `data/ereignisse` feststeht.
+   - Burgen, Mühlen, Klöster: Verweis `ort`. Kleinere Bauwerke: Aufzählung in `werte` mit Verweis auf den Ort.
+   - Vogtei, Landvogtei, Hofamt, Burglehen: Verweis `recht`; nur die Art des Dienstes ist eine Aufzählung.
+   - Fehden: fortlaufende Fehdenummer aus einem Zähler im Zustand. Gerichtsfälle: **keine** Id und keine Fallnummer.
 5. Jede Art hat Pflichtverweise und Pflichtwerte (Tabelle Abschnitt 4). Ein System, das einen Eintrag ohne Pflichtfeld
    schreibt, löst im Debug-Build eine Ausnahme aus; im Release wird der Eintrag trotzdem geschrieben (keine Abweichung
    zwischen Builds im Zustand).
@@ -164,7 +170,7 @@ Geburt, Tod und Heirat sind abgeleitete Einträge aus `PersonState` (Abschnitt 2
 
 | Nr. | Schlüssel | Auslöser | Bezüge | Werte | W F/R/X | Rang | P |
 |---|---|---|---|---|---|---|---|
-| 40 | `rechts-uebergang` | ein Recht oder Anteil wechselt den Inhaber | recht, haupt: neuer Inhaber (Haus/Person), gegenueber?: bisheriger Inhaber, dritter?: Herr | Weg (1 Kauf, 2 Pfand, 3 Pfandlösung, 4 Lehen, 5 Erbe, 6 Mitgift/Wittum, 7 Vertrag, 8 Rodung, 9 Eroberung, 10 Stiftung, 11 Heimfall, 12 Entzug, 13 Revindikation, 14 Erbteilung), Betrag Pfennig, Anteil Promille | 2 (erstes Recht seiner Art für die Familia oder Siegbaustein-Art: 1)/2 (nur Herrschaftsrechte)/– | 2 | nein |
+| 40 | `rechts-uebergang` | ein Recht oder Anteil wechselt den Inhaber | recht, haupt: neuer Inhaber (Haus/Person), gegenueber?: bisheriger Inhaber, dritter?: Herr | Weg (1 Kauf, 2 Pfand, 3 Pfandlösung, 4 Lehen, 5 Erbe, 6 Mitgift/Wittum, 7 Vertrag, 8 Rodung, 9 Eroberung, 10 Stiftung, 11 Heimfall, 12 Entzug, 13 Revindikation, 14 Erbteilung), Betrag Pfennig, Anteil Zähler, Anteil Nenner (gekürzt; ganzes Recht 1, 1) | 2 (erstes Recht seiner Art für die Familia oder Siegbaustein-Art: 1)/2 (nur Herrschaftsrechte)/– | 2 | nein |
 | 41 | `belehnung` | Lehnserneuerung bei Herren- oder Mannfall (Recht bleibt beim selben Haus) | recht, haupt: Lehnsmann, dritter: Lehnsherr | Anlass (1 Herrenfall, 2 Mannfall), Gebühr Pfennig | 3/–/– | – | nein |
 | 42 | `pflicht-eskalation` | Stufe 3 (Klage) oder 4 (Felonie, Lehnsentzug) der Mahnstufen erreicht; Mahnung und Buße sind nur Meldungen | haupt: Pflichtiger, gegenueber: Berechtigter, recht? | Stufe (3 Klage, 4 Felonie), offener Betrag Pfennig | 2 (Felonie: 1)/–/– | 3 | ja (Klage) |
 | 43 | `ort-status` | Ort erhält Markt- oder Stadtrecht, wird wüst, wird neu besiedelt, Burg wird erbaut oder gebrochen | ort, dritter?: verleihendes bzw. verursachendes Haus | alter Zustand, neuer Zustand (Aufzählung `SiedlungsZustand` bzw. Ortstyp) | 1 (eigener Ort)/2/– | 2 | nein |
@@ -186,7 +192,21 @@ Pfandschaft auf Amt oder Burg, Landvogtei, Hofamt. Die genaue Zuordnung zu `Rech
 | Nr. | Schlüssel | Auslöser | Bezüge | Werte | W F/R/X | Rang | P |
 |---|---|---|---|---|---|---|---|
 | 60 | `urteil` | Urteil eines Gerichtstags, nur wenn (a) die Familia Partei ist, (b) ein Hochgerichtsurteil in einem Gericht der Familia fällt, oder (c) beide Parteien Häuser sind | recht: Gericht, haupt: Kläger, gegenueber: Beklagter, ort? | Fallart (Aufzählung Katalog Gerichtsfälle), Urteil (Aufzählung), Buße Pfennig | 2 (Fall b: 3)/3 (nur c)/– | 6 | nein |
-| 61 | `berufung` | Berufung beim Lehnsherrn eingelegt bzw. entschieden | haupt: Berufender, gegenueber: Gegenpartei, dritter: Lehnsherr | Phase (1 eingelegt, 2 bestätigt, 3 aufgehoben) | 2/–/– | 6 | nein |
+| 61 | `berufung` | Berufung beim Lehnsherrn eingelegt bzw. entschieden | haupt: Berufender, gegenueber: Gegenpartei, dritter: Lehnsherr | Phase (1 eingelegt, 2 bestätigt, 3 aufgehoben), Fallart, Buße Pfennig (Phase 1: angefochtene, sonst endgültige) | 2/–/– | 6 | nein |
+
+**Berufung (Frage 21, entschieden 30.12.2026):** Eine Berufung ist ein **neues Gerichtsverfahren** vor dem Lehnsherrn und
+verweist nicht auf das alte Urteil. Damit eine Aufhebung wirken kann, bekommt der neue Fall Kopien. Anforderungen an die spätere
+Gerichtsspezifikation (Vorschlag):
+
+1. Der neue Fall kopiert beim Einlegen: Kläger, Beklagten, Gericht der ersten Instanz (Recht), Fallart, Streitgegenstand
+   (Recht oder Ort, Betrag) und Urteilsinhalt (Urteil, verhängte und schon gezahlte Buße, zugesprochenes Recht).
+2. Dafür bleibt der alte Fall nach dem Urteil noch für die Berufungsfrist im Zustand (Vorschlag 42 Spieltage) und wird dann
+   oder beim Einlegen gelöscht. Danach ist keine Berufung mehr möglich.
+3. Das erste Urteil wird sofort vollzogen. Hebt der Lehnsherr es auf, wird anhand der Kopie die gezahlte Buße erstattet und
+   das zugesprochene Recht zurückgegeben, wenn der Gewinner es noch hält; sonst schuldet er dessen Wert in Geld. Gunst
+   und Ansehen aus dem ersten Urteil bleiben.
+4. Die Entscheidung über die Berufung schreibt Art 61, nicht zusätzlich Art 60. Das Familienbuch zeigt beide Einträge über
+   die gemeinsamen Parteien, nicht über eine Fallnummer.
 
 ### Fehde und Krieg
 
@@ -271,7 +291,7 @@ Generationen, fünf bis zehn Linien, rund 100 Rechte im Laufe der Partie, rund z
 Geburten, Tode und Heiraten (rund 1.000 Ereignisse in der Familia) sind nicht dabei; sie stehen ohnehin in `PersonState`.
 
 Größe eines Eintrags im kanonischen JSON: etwa 200 Byte (Beispiel:
-`{"id":1834,"tick":40210,"art":40,"kreis":1,"wichtigkeit":2,"bezuege":[{"rolle":4,"art":5,"id":118},{"rolle":1,"art":3,"id":7},{"rolle":2,"art":3,"id":12}],"werte":[2,14400,1000]}`).
+`{"id":1834,"tick":40210,"art":40,"kreis":1,"wichtigkeit":2,"bezuege":[{"rolle":4,"art":5,"id":118},{"rolle":1,"art":3,"id":7},{"rolle":2,"art":3,"id":12}],"werte":[2,14400,1,6]}`).
 JSON dieser Art komprimiert mit gzip etwa 1 : 10.
 
 | Umfang | JSON | gzip | Anteil am Budget ADR 0006 (Datei unter 2 MB, Zustand etwa 5 MB JSON) |
@@ -353,7 +373,8 @@ Eingetragen in `docs/design/werte.md`.
 | Endchronik, Ereignisse im Zeitstrahl | höchstens 40 | lesbar auf einer gemalten Doppelseite; etwa 8 je Generation |
 | Endchronik, Zusatzereignisse je Amtszeit | höchstens 6 | jede Generation ist vertreten, auch eine ereignisreiche verdrängt die anderen nicht |
 | Verweise je Eintrag | höchstens 6 | größter Bedarf im Katalog: Missernte mit Region und 5 Orten |
-| Werte je Eintrag | höchstens 3 | größter Bedarf im Katalog |
+| Werte je Eintrag | höchstens 4 | größter Bedarf im Katalog: Rechtsübergang mit Anteil als Bruch (40), Seuche (92) |
+| Berufungsfrist | 42 Spieltage | sechs Wochen; Zeit für die Reise zum Lehnsherrn |
 | Missernte, Schwelle für Regionseintrag | 300 Promille der Orte der Region | einzelne Missernten sind Alltag, regionale prägen ein Jahr |
 | Chronik, erwarteter Umfang | ≈ 2.000 Einträge in 150 Jahren | Schätzung Abschnitt 6 |
 | Chronik, Warngrenze im Test | 20.000 Einträge | darüber stimmt eine Eintragsregel nicht (Flut) |
@@ -386,7 +407,7 @@ Einträge für die Endchronik durch den Spieler (Entscheidung E5), optionale Pro
 2. Zwei Läufe mit gleichem Seed und gleichen Befehlen erzeugen nach 150 Jahren byte-gleiche Chronik-Abschnitte im
    unkomprimierten Spielstand.
 3. Die Chronik ist nach `id` streng aufsteigend sortiert, `tick` ist nicht fallend und nie größer als der aktuelle Tick,
-   `kreis` ∈ {1, 2, 3}, `wichtigkeit` ∈ {1, 2, 3}, höchstens 6 Verweise, höchstens 3 Werte.
+   `kreis` ∈ {1, 2, 3}, `wichtigkeit` ∈ {1, 2, 3}, höchstens 6 Verweise, höchstens 4 Werte.
 4. Jeder Eintrag hat die Pflichtverweise und Pflichtwerte seiner Art; jeder Verweis zeigt auf ein Objekt, das im Zustand
    bzw. Katalog existiert (auch nach 150 Jahren).
 5. **Rückwirkungsfreiheit**: Zustand `s` und Kopie `s'` mit geleerter Chronik laufen 10 Jahre mit denselben Befehlen;
@@ -422,9 +443,7 @@ In `docs/design/offene-fragen.md` eingetragen (Nr. 19 bis 22):
 - 19: Werden Nebenlinien als eigene Häuser geführt? Stammbaum, Kreis-Regel 11 und Endchronik setzen „Linie = Haus“ voraus.
 - 20: Dürfen verstorbene Personen entfernter Häuser je aus dem Zustand entfernt werden? Regel 8 verbietet das für alle,
   auf die die Chronik verweist.
-- 21: Neue Verweisarten für die Chronik (`RefKind` Ereignis für Reichsereignisse aus `data/ereignisse`), und ob
-  Gebäude, Ämter und Gerichtsfälle eigene Ids bekommen oder, wie hier vorgeschlagen, als Aufzählungswerte in `werte`
-  stehen.
+- 21: Verweisarten der Chronik: beantwortet am 30.12.2026, siehe Regel 4 und „Berufung“ in Abschnitt 4.
 - 22 (an `historiker`): Wie wurde in Adelsfamilien 1250–1400 Familiengeschichte festgehalten (Urkunden und Kopiare,
   Nekrologe und Memorienbücher der Hausklöster, Annalen, Geschlechterbücher)? Welche Gattung eignet sich als Rahmen für
   das Familienbuch, und sollen Chronik-Texte nach dem Festkalender datieren („am Tag nach Martini 1262“)?

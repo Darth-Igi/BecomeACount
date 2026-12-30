@@ -1,6 +1,7 @@
 # Anforderungen an Erbfolge und KI: Prüffall Münzenberger Erbfall
 
-Stand: 15.12.2026 · Status: Anforderungsnotiz (keine vollständige Spezifikation; Erbrecht und Haus-KI folgen eigens)
+Stand: 30.12.2026 (Frage 36 eingearbeitet; Abschnitte 9 und 10 neu, beide Vorschlag) · Status: Anforderungsnotiz (keine
+vollständige Spezifikation; Erbrecht und Haus-KI folgen eigens)
 · Bezug: GDD „Familia“ (Gesetzliche Erbfolge, Ganerbschaft), „Historischer Rahmen“ (Ereignisse: regionale Erbfälle
 entstehen frei), Stand 5 „Ganerbe“; Entscheidungen des Menschen zu Frage 10 (15.12.2026) und Frage 15;
 `docs/historie/heimatort.md`, `docs/historie/wetterau-1250.md`.
@@ -41,10 +42,9 @@ Familia des Spielers.
 5. **Unteilbares bleibt gemeinsam:** Burg, Stadt, Hochgericht und Hofamt werden nicht real geteilt, sondern als
    **Gemeinherrschaft** in ideellen Anteilen gehalten. Teilbares (Grundherrschaft, Zehnt, einzelne Dörfer) kann real
    geteilt werden. Für den ersten Umfang genügt: alles in ideellen Anteilen; Realteilung als spätere Erweiterung.
-6. **Anteile müssen exakt teilbar sein.** Heute ist `AnteilPromille` (1 bis 1000) das Format. Sechstel (166,67 ‰) und
-   Siebtel gehen darin nicht auf, und 5/6 nach drei Käufen wären 833 oder 834 ‰. **Vorschlag:** Anteile als Bruch
-   (`zaehler`/`nenner`, gekürzt, ganzzahlig) im Zustand; die Daten dürfen weiter Promille angeben. Betrifft ADR 0004 und
-   ADR 0006 sowie Prüfung D053 und T14 → `sim-architekt`.
+6. **Anteile sind exakt teilbar:** Sie werden als gekürzter Bruch geführt, in den Daten und im Zustand (entschieden
+   30.12.2026, Frage 36; ADR 0007 Abschnitt 8, ADR 0006 N10). Wer mehrere Anteile kauft, hält mehrere Titel; seine
+   Gesamtquote wird berechnet. Wie klein ein Titel werden darf, steht als Vorschlag in Abschnitt 9.
 7. **Ganerbschaft der Familia:** Dieselben Regeln gelten für den Spieler. Seine Nachfolgeregelung „Ganerbschaft“ (GDD)
    erzeugt eine Gemeinherrschaft unter seinen Linien (Frage 19: jede Linie ist ein Haus).
 
@@ -105,9 +105,77 @@ Familia des Spielers.
 ## 8. Offene Fragen
 
 1. Heimfall von Reichslehen, solange das Reich Kulisse ist (Abschnitt 3, Regel 4): Regel nach Interregnum-Phase oder anders?
-2. Anteile als Bruch statt Promille (Abschnitt 3, Regel 6) → `sim-architekt`.
+2. Anteile als Bruch statt Promille: beantwortet am 30.12.2026 (Frage 36), ja.
 3. Erbin oder Haus ihres Ehemanns als Rechtsträger (Abschnitt 3, Regel 3) → `historiker`.
 4. Vorkaufsrecht der Ganerben (Abschnitt 5, Regel 5) → `historiker`.
 5. Soll der Erbfall für Ulrich II. wahrscheinlicher sein als die allgemeine Sterblichkeit ergibt (z. B. Personen mit
    Startalter und Gesundheit aus den Daten), oder rein allgemein? Vorschlag: rein allgemein; Gesundheit darf aus den
    Daten kommen, wenn belegt.
+6. Kleinster Anteil 1/64 und die Regel darunter (Abschnitt 9): annehmen?
+7. Die vier übrigen Erbinnen weglassen (Frage 28, Abschnitt 10)? Der Mensch neigt dazu, entschieden ist es nicht.
+
+## 9. Kleinster Anteil (Vorschlag, wartet auf Entscheidung)
+
+**Warum eine Grenze?** Ohne sie zerfällt ein Recht bei jeder Erbteilung weiter: Fünf Teilungen unter je acht Erben machen aus
+einem Recht 32.768 Titel (ADR 0007, Abschnitt 8). Der Spieler verlöre den Überblick, und ein Titel brächte keinen Pfennig
+mehr.
+
+1. **Mindestanteil: 1/64 der ganzen Sache je Titel.** Damit hat ein Recht nie mehr als 64 Titel. Ein Sechstel lässt sich noch
+   zweimal unter drei Söhnen teilen (1/54), ein ganzes Recht sechsmal halbieren.
+2. **Erbfall:** Der Titel wird unter allen berechtigten Erben gleich geteilt, wenn jeder Teil mindestens 1/64 groß ist. Sonst
+   wird **dieser Titel gar nicht geteilt** und geht ungeteilt an einen Erben. Andere Titel und Rechte des Erblassers werden
+   für sich geprüft.
+3. **Wer ihn bekommt**, in dieser Reihenfolge: (a) der vom Erblasser bestimmte Erbe, (b) der Erbe, der schon einen Titel am
+   selben Recht hält (bei mehreren der mit der größten Quote), (c) der älteste Erbe, (d) die kleinste Personen-Id.
+4. **Abfindung:** Der Übernehmer schuldet jedem anderen Erben dessen Teil des Werts: Jahresertrag des Titels ×
+   Kaufpreisfaktor (15) / Zahl der Erben, abgerundet. Das ist eine Geldforderung nach `pflichten-mahnwesen.md` mit einer
+   Leistungsfrist von 365 Spieltagen. Weil sie an keinem Recht hängt, gilt am Ende der Leiter Frage 34.
+5. **Verkauf:** Ein Teilverkauf wird abgelehnt, wenn der verkaufte Teil oder der Rest unter 1/64 läge. Den ganzen Titel
+   zu verkaufen ist immer erlaubt.
+6. **Daten:** Ein kleinerer Anteil im Datensatz ist kein Fehler. Er wird nur nicht weiter geteilt.
+7. **Anzeige:** Vor einer Erbteilung zeigt die Nachfolgeübersicht je Recht „wird geteilt: je 1/18“ oder „zu klein, geht
+   ungeteilt an Konrad, Abfindung 120 Pfennig je Bruder“. So bleibt Zeit, die Nachfolge anders zu regeln.
+
+**Akzeptanzkriterien:** (a) 1/6 unter drei Erben ergibt drei Titel zu 1/18, danach unter drei Erben je 1/54. (b) 1/54 unter
+zwei Erben bleibt ein Titel, und es entsteht genau eine Abfindung. (c) Nach 150 Spieljahren über 100 Seeds hat kein im Spiel
+geteilter Titel weniger als 1/64, und die Summe der Anteile je Recht ist unverändert. (d) Ein Teilverkauf von 1/100 wird
+abgelehnt.
+
+## 10. Variante ohne die vier übrigen Erbinnen (Frage 28, nicht entschieden)
+
+Der Mensch hat gefragt, was es hieße, die vier Schwestern außer Isengard (Falkenstein) und Adelheid (Hanau) wegzulassen, und
+neigt dazu. Dieser Abschnitt beschreibt die Folgen. **Die Abschnitte 1 bis 8 gelten bis zur Entscheidung unverändert.** Die
+Regeln der Simulation bleiben in beiden Fällen gleich, nur die Daten unterscheiden sich.
+
+| Punkt | Mit allen sechs Erbinnen | Nur Hanau und Falkenstein |
+|---|---|---|
+| Anteile beim Erbfall | sechs Titel zu je 1/6 | zwei Titel zu je **1/2** |
+| Größter Mitherr | Weinsberg mit 2/6, wenn beide Weinsberger Ehemänner zu einem Haus gehören, sonst Gleichstand | immer Gleichstand |
+| Mehrheit (mehr als die Hälfte) | erreichbar durch Käufe | **niemand**, solange keiner dem anderen etwas abkauft |
+| Verkäufer | Weinsberg, Schöneberg, Pappenheim sitzen weit weg und verkaufen gern | Hanau und Falkenstein haben beide Interesse an der Gegend und verkaufen selten |
+| Wahl des Spielers | einer von bis zu sechs Herren, viele davon fern | klare Wahl zwischen zwei Rivalen |
+| Weg zur Stufe „Ganerbe“ (5) über Anteilskauf | mehrere Gelegenheiten | selten. Für den Spieler ist das der größte Verlust |
+| Datenaufwand | vier Frauen, vier Ehemänner, drei Häuser außerhalb der Region (hängt an Frage 18) | keiner |
+
+**Was sich ändern müsste, falls die Variante gewählt wird:**
+
+1. **Pattregel** (neu, sonst bleibt die gemeinsame Verwaltung stehen, Abschnitt 4 Regel 2): Haben zwei Mitherren je genau 1/2
+   und stirbt der Amtmann oder geht er, bestimmen sie den Nachfolger abwechselnd. Den ersten bestimmt der Mitherr mit der
+   höheren Gunst zum bisherigen Amtmann, bei Gleichstand die kleinere Haus-Id. Entscheidungen, die eine Mehrheit
+   brauchen, unterbleiben ohne Einigung.
+2. **Frage 35 (wer mahnt?):** „Der mit dem größten Anteil, bei Gleichstand die kleinste Haus-Id“ gäbe immer demselben Haus
+   den Vorrang, nur wegen der Nummerierung. Vorschlag: Bei Gleichstand wechselt die Vertretung jährlich zu Martini; eine
+   laufende Forderung behält ihren Vertreter. Das hilft auch beim Gleichstand unter sechs.
+3. **Kriterium 3 lautete dann:** Tritt der Erbfall ein, entsteht an Burg Münzenberg eine Gemeinherrschaft mit zwei Anteilen von
+   je genau 1/2.
+4. **Kriterium 4 lautete dann:** In einem Teil der Partien mit Erbfall hält ein Haus bis 1300 **mehr als** die Hälfte; welches,
+   variiert über die Seeds. Das heutige „mindestens die Hälfte“ wäre schon am ersten Tag erfüllt und prüfte nichts.
+   Kriterium 5 bräuchte einen eigens angelegten Testfall, weil verkaufswillige Miterben selten wären.
+5. Kriterien 1 und 2 bleiben. Abschnitt 6 verlöre die Forderung nach den Schwestern und ihren Häusern.
+
+**Zum Argument „nach 1250 sind wir nicht an reale Abläufe gebunden“:** Es trägt für alles, was nach dem Start geschieht. Die
+Schwestern leben aber 1250 schon und gehören damit zum Ausgangszustand, den das GDD als historisch belegt zusagt. Weglassen ist
+also eine bewusste Vereinfachung. Sie sollte in der `anmerkung` bei Ulrich II. und später im Kompendium stehen.
+
+**Empfehlung:** Für die erste Version weglassen, Pattregel aufnehmen und die Schwestern später als reine Datenergänzung
+nachtragen, falls der Anteilshandel im Spieltest zu selten vorkommt. Am Kern müsste dafür nichts geändert werden.

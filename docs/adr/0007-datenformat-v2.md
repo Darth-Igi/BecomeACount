@@ -1,14 +1,31 @@
-# ADR 0007: Datenformat v2 – Stichjahr-Datensätze, Glossar, Hofämter, Rechtsstand, historische Angaben
+# ADR 0007: Datenformat v2 – Stichjahr-Datensätze, Glossar, Hofämter, Anteile als Bruch, historische Angaben, Rechtsstand
 
-Datum: 15.12.2026 · Status: vorgeschlagen · Ticket: Umsetzung siehe Abschnitt 8 ·
-Bezug: ADR 0004 (Datenformat v1, gilt weiter, soweit hier nichts anderes steht), ADR 0006 (Spielstand),
-offene Fragen 4, 5, 8, 15, 16, 17 (Antworten des Menschen vom 13. und 15.12.2026), Skill `determinismus`
+Datum: 15.12.2026, überarbeitet 30.12.2026 · Status: **angenommen (30.12.2026, Frage 26) mit Ausnahme von Abschnitt 6
+(Rechtsstand), der offen ist** · Ticket: Umsetzung siehe Abschnitt 9 ·
+Bezug: ADR 0004 (Datenformat v1, gilt weiter, soweit hier nichts anderes steht; Nachtrag N14), ADR 0006 (Spielstand;
+Nachtrag N10), offene Fragen 4, 5, 8, 15, 16, 17 (Antworten vom 13. und 15.12.2026), 24 (19.12.2026), 25, 26, 36
+(30.12.2026), Skill `determinismus`
+
+## Geltung: was angenommen ist und was nicht
+
+| Teil | Status | Grundlage |
+|---|---|---|
+| Abschnitte 1, 2, 3, 5, 7 | **angenommen** | Frage 26 |
+| Abschnitt 4, Hofämter mit Feld `amt` (Lösung für D053) | **angenommen**; Werteliste nach Befund des `historiker`; W012 statt D053 bei Mehrfachbesetzung ist Vorschlag des `sim-architekt` vom 30.12.2026 | Fragen 26, 29 |
+| Abschnitt 4, Bezug `haus` für weitere Rechte | **Grundsatz angenommen**; die Auswahl (`vogtei`) ist Ausarbeitung des `sim-architekt` vom 30.12.2026 | Frage 25 |
+| Abschnitt 8, Anteile als Bruch | **Grundsatz angenommen**; Schreibweise und Grenzen sind Ausarbeitung des `sim-architekt` vom 30.12.2026 | Frage 36 |
+| Abschnitt 6, Rechtsstand: Trennung von der Stufe, Angabe an der Person, `dienstherr` an der Person | **Richtung entschieden** | Fragen 23, 24 |
+| Abschnitt 6, Werteliste, `zensual`, `titel`, Wirkung auf Stufe 9 | **offen, nicht umsetzen** | Fragen 40, 41, 42, 43, 47 |
+
+Die Annahme zu Frage 26 schließt die im Entwurf vom 15.12. stehende Werteliste `frei | unfrei` **nicht** ein: Ihr
+widerspricht die Antwort zu Frage 24. Vom offenen Teil hängen außerdem ab: `PersonState.Rechtsstand`, die Codes W008,
+W011 und S006 und die Glossar-Aufzählung `rechtsstand` in `fuer`. Alles Übrige ist davon unabhängig (Abschnitt 9).
 
 ## Kontext
 
-Der Mensch hat sechs Fragen zum Datenformat beantwortet. Drei davon sind brechende Änderungen nach ADR 0004,
-Abschnitt 5 (neues Pflichtfeld, geänderte Bedeutung). Sie werden in **einer** Formatversion gebündelt, damit es nur
-eine Migration gibt:
+Der Mensch hat mehrere Fragen zum Datenformat beantwortet. Zwei Antworten (8 und 36) sind brechende Änderungen nach
+ADR 0004, Abschnitt 5. Sie werden mit den additiven in **einer** Formatversion gebündelt, damit es nur eine Migration
+gibt:
 
 | Frage | Antwort des Menschen | Wirkung auf das Format |
 |---|---|---|
@@ -17,7 +34,9 @@ eine Migration gibt:
 | 16 | Glossar als eigene `art` | additiv: Arten `glossar` und `uebersetzungen` |
 | 17 | `hofamt` bekommt Bezug auf ein Haus, Widersprüche gemeinsam klären | additiv: Bezug `haus`, Unterart `amt` |
 | 15 | Todesjahre nach dem Stichjahr nicht bindend, im Kompendium richtigstellen | additiv: Feld `historischGestorben`; `historisch*` aus dem `ContentHash` |
-| 5 | Reichsministerialen sind `herr`; Häuser oberhalb der Leiter über `typ` bzw. `fuerst` | brechend: Pflichtfeld `rechtsstand` (frei/unfrei) bei Geschlechtern |
+| 25 | weitere Rechte mit Bezug `haus` vorsehen | additiv: Tabelle der erlaubten Bezüge, zunächst `vogtei` |
+| 36 | Anteile als Bruch statt Promille | brechend: `anteil` ist ein Bruch |
+| 5, 24 | Reichsministerialen sind `herr`; Rechtsstand getrennt von der Stufe, Werte nach Vorschlag des `historiker` | **offen** (Abschnitt 6); so geschnitten, dass es additiv nachgezogen werden kann |
 
 ## Entscheidung
 
@@ -115,7 +134,7 @@ Der Kopf bekommt dafür `inhalt.stichjahr` (`SaveHeader.Stichjahr`); Änderung d
     "kategorie": "stand",
     "kurz": "Unfreier Dienstmann eines Herrn, der Burgen, Ämter und Lehen erhält.",
     "text": "…",
-    "fuer": ["stand:dienstmann", "rechtsstand:unfrei"],
+    "fuer": ["stand:dienstmann"],
     "siehe": ["begriff-lehen", "begriff-dienstrecht"],
     "fassung": 1,
     "quelle": "belegt", "nachweis": [ { "art": "lexikon", "titel": "…" } ] } ] }
@@ -129,7 +148,7 @@ Der Kopf bekommt dafür `inhalt.stichjahr` (`SaveHeader.Stichjahr`); Änderung d
 | `kategorie` | ja | `stand`, `recht`, `besitz`, `gericht`, `kirche`, `geld`, `mass`, `krieg`, `wirtschaft`, `alltag` (additiv erweiterbar) |
 | `kurz` | ja | ein bis zwei Sätze für Tooltip und Ratgeber, höchstens 240 Zeichen |
 | `text` | ja | ausführliche Erklärung, Keim des späteren Kompendiums (GDD) |
-| `fuer` | nein | Aufzählungswerte des Kerns, die auf diesen Eintrag verlinken: `<aufzaehlung>:<json-wert>` mit `aufzaehlung` ∈ `stand`, `rechtsstand`, `rechtsart`, `besitzform`, `ortstyp`, `stellung`, `hofamt`, `geldeinheit` |
+| `fuer` | nein | Aufzählungswerte des Kerns, die auf diesen Eintrag verlinken: `<aufzaehlung>:<json-wert>` mit `aufzaehlung` ∈ `stand`, `rechtsart`, `besitzform`, `ortstyp`, `stellung`, `hofamt`, `geldeinheit`; `rechtsstand` kommt additiv mit Abschnitt 6 dazu |
 | `siehe` | nein | Verweise auf andere `begriff-*` |
 | `fassung` | ja | ganze Zahl ≥ 1; der `historiker` erhöht sie, wenn sich der Inhalt ändert (nicht bei Tippfehlern) |
 | Herkunft | ja | `quelle`, `nachweis`, `anmerkung` wie ADR 0004, Abschnitt 3 |
@@ -170,49 +189,97 @@ Oberflächentext. Die Besitzregel für `data/uebersetzungen/` muss der Lead in C
 `ContentCatalog.Uebersetzung(string sprache, string ziel)` für das Frontend. Glossar und Übersetzungen gehen **nicht**
 in den `ContentHash` und nicht in den Zustand; kein System liest sie. Eine Glossarkorrektur berührt keinen Spielstand.
 
-### 4. Hofämter: Bezug auf ein Haus (Frage 17)
+### 4. Rechte mit Bezug auf ein Haus: Hofämter und Schutzvogtei (Fragen 17 und 25)
 
 **Bezug.** Ein Recht hat genau **einen** Bezug: `ort`, `region` oder `haus` (bisher genau eines von `ort`/`region`).
-Welcher Bezug erlaubt ist, legt eine Tabelle je Rechtsart im Loader fest:
+`haus` heißt: Das Recht besteht gegenüber dem Haus als Ganzem (seinem Hof, seinen Leuten, seinem Besitz), nicht an
+einem bestimmten Ort. Welcher Bezug erlaubt ist, legt **eine Tabelle je Rechtsart** im Loader fest:
 
-| `art` | erlaubter Bezug |
+| `art` | `ort` | `region` | `haus` | erlaubter `typ` des Bezugshauses |
+|---|---|---|---|---|
+| `hofamt` | nein | nein | **ja, einziger Bezug** | `reich`, `geistlich`, `geschlecht` |
+| `vogtei` | ja | ja | **ja** | `geistlich` |
+| alle übrigen 15 Arten | ja | ja | nein | – |
+
+Beispiele: Reichstruchsess → `haus-reich`; Mainzer Truchsess → Haus des Erzbistums Mainz; Truchsess am Hof der Herren
+von Münzenberg → `haus-muenzenberg`; Schutzvogtei über Fulda mit seinem Streubesitz → `haus-fulda`.
+
+**Warum nur `vogtei` dazukommt.** Geprüft wurden alle 17 Werte von `RechtArt`. Eine Art bekommt den Bezug `haus` nur,
+wenn (1) das Recht sich seinem Wesen nach auf eine Institution richtet, (2) der Bezug auf einen Ort oder eine Region die
+Sache falsch oder nur in vielen Einzelrechten abbilden würde und (3) es Spiellogik dafür geben wird.
+
+| Rechtsart | Ergebnis |
 |---|---|
-| `hofamt` | nur `haus` |
-| alle anderen | `ort` oder `region` wie bisher |
+| `vogtei` | **ja.** Die Kirchenvogtei gilt der Institution. Als Ortsrecht müsste sie je Klosterdorf einzeln angelegt werden |
+| `hochgericht`, `niedergericht` | nein. Die Gerichtsbarkeit über Leute und Güter eines Klosters übt der Vogt aus; sie steckt in `vogtei` |
+| `patronat` | nein. Es haftet an einer Kirche, und die steht an einem Ort (auch Klöster und Stifte sind Orte) |
+| `landvogtei` | nein. Bezug ist der Amtssprengel (`region`), nicht das Reich als Haus |
+| `grundherrschaft`, `zehnt`, `muehlenbann`, `marktrecht`, `burg`, `burglehen`, `forst`, `wildbann`, `fischerei` | nein. Haften an Boden, Anlage oder Gebiet |
+| `zoll`, `geleit` | nein. Haften an Straße, Ort oder Gebiet; Befreiungen und Personenschutz wären eigene Rechtsarten |
 
-Bezug fehlt: D010. Mehr als ein Bezug oder unerlaubter Bezug: D017. Ziel von `haus` ist ein Haus mit `typ`
-`reich`, `geistlich` oder `geschlecht`, nicht `stadt` (D041). Beispiele: Reichstruchsess → `haus-reich`; Mainzer
-Truchsess → Haus des Erzbistums Mainz; Truchsess am Hof der Herren von Münzenberg → `haus-muenzenberg`.
+Weitere Einträge sind **additiv** (eine Tabellenzeile im Loader, Schema, Test; Formatversion bleibt), sobald die drei
+Bedingungen erfüllt sind. Neue Rechtsarten, die sich an Personengruppen oder Institutionen richten, können `haus` von
+Anfang an vorsehen.
+
+**Abgrenzung `vogtei` am Ort und am Haus.** `ort` ist die Vogtei über genau diesen Ort, `haus` die über die geistliche
+Institution mit allem, was keinen eigenen Vogt hat. Beide dürfen nebeneinander bestehen (Vogtei über Fulda, daneben eine
+Ortsvogtei in einem Dorf mit Fuldaer Besitz). Welche im Spiel vorgeht, ist eine Spielregel (Frage 51; Vorschlag: die
+Ortsvogtei).
+Steht neben der Vogtei an einem Haus eine zweite an dessen `stammsitz`, ist das meist dieselbe Sache doppelt: **W010**
+(Warnung).
 
 **Unterart `amt`.** Pflicht bei `hofamt`, verboten sonst (D010 bzw. D017): `truchsess | marschall | kaemmerer |
-schenk` (die vier Hofämter an Königs- und Fürstenhöfen; weitere Werte additiv, `historiker` prüft die Liste).
+schenk | kuechenmeister`. Das sind die Hofämter, die der `historiker` für 1250 belegt (Frage 29,
+`docs/historie/grundhoerigkeit-hofaemter.md`, Abschnitt 1): die klassischen vier und der Küchenmeister (am Königshof seit
+1209, auch in Fulda). Für spätere Stichjahre kommen additiv `hofmeister` (ab etwa 1275) und `jaegermeister` (ab etwa 1300)
+in Frage; sie werden erst mit einem solchen Datensatz aufgenommen. Kanzler, Protonotar und Hofrichter gehören **nicht** in
+`amt`: Es sind persönliche Kanzlei- bzw. Gerichtsämter, nicht lehnbar und nicht an ein Haus gebunden.
 
 Begründung: Ohne Unterart verletzen zwei verschiedene Ämter am selben Hof die Anteilsregel D053, die je (`art`, Bezug)
-summiert: Philipp I. von Falkenstein als Reichstruchsess (1000 Promille) und ein anderer Reichskämmerer (1000) ergäben
-2000 Promille an `haus-reich`. Der Schlüssel von **D053 und D056** wird deshalb (`art`, `amt`, Bezug); **D054**
-verlangt zusätzlich gleiches `amt` zwischen Recht und `oberrecht`. Eine eigene Rechtsart je Amt wurde verworfen:
-Die vier Ämter haben dieselbe Spiellogik, und neue Rechtsarten sind Code- und Datenänderungen (ADR 0004).
+summiert: Philipp I. von Falkenstein als Reichstruchsess (ganz) und ein anderer Reichskämmerer (ganz) ergäben an
+`haus-reich` die Summe 2. Der Schlüssel von **D053** wird deshalb (`art`, `amt`, Bezug); **D054** verlangt zusätzlich
+gleiches `amt` zwischen Recht und `oberrecht`. Eine eigene Rechtsart je Amt wurde verworfen: Die Ämter haben
+dieselbe Spiellogik, und neue Rechtsarten sind Code- und Datenänderungen (ADR 0004).
+
+**Mehrfachbesetzung.** Zwei Truchsessen am selben Hof sind historisch kein Datenfehler. D053 würde sie ablehnen: zwei
+ganze Ämter mit gleichem Schlüssel ergeben 2. Anteile von je 1/2 wären eine falsche Aussage, denn jeder hat das volle Amt;
+geteilt wird ein Hofamt nur in Gemeinherrschaft. Deshalb ist eine Summe über 1 **bei `hofamt`** kein Fehler, sondern
+**W012** (Warnung „mehrfach besetzt oder doppelt angelegt?“); für alle anderen Arten bleibt es bei D053. Ein neues Feld
+ist nicht nötig. D056 gilt auch bei Hofämtern unverändert als Fehler. Folgen für Abschnitt 8: Die Invariante „Summe höchstens
+1“ gilt für Hofämter nicht (Teilung und Verkauf erhalten die Summe trotzdem), und Einkünfte eines Hofamts werden je Titel
+berechnet (Betrag × Anteil, abgerundet), ohne gemeinsame Restverteilung.
 
 **Form.** Ein auf Widerruf verliehenes Hofamt hat `form: amt`, ein erbliches (Erbhofamt) `form: lehen`. Ein Erbamt,
 das ein Herr als Lehen eines Inhabers des Erzamts hält (Reichserbämter als Afterlehen der Kurfürsten, nach 1250
 ausgebildet), ist mit `oberrecht` abbildbar; D054 passt ohne Änderung, weil `herr` (der Kurfürst) und Bezug (das Reich)
 verschieden sein dürfen.
 
-**Geprüfte Regeln auf Widersprüche:**
+**Geprüfte Regeln:**
 
 | Regel | Ergebnis |
 |---|---|
-| Schema „genau eines von `ort`/`region`“ (ADR 0004, Abschnitt 2; `recht.schema.json`) | wird zu „genau einer von `ort`/`region`/`haus`“; kein Widerspruch, Verallgemeinerung |
-| D053/D056 Anteilssumme je (`art`, Bezug) | **Widerspruch** bei mehreren Ämtern am selben Hof; gelöst durch `amt` (oben) |
-| D054 `oberrecht` gleiche Art und gleicher Bezug, `inhaber` = `herr` | passt; zusätzlich gleiches `amt` |
-| `herr` Pflicht außer bei `eigen` | passt: Herr eines Hofamts ist der Hof oder der Inhaber des übergeordneten Amts |
-| D055, `RechteAnOrt` | unberührt; neu `ContentCatalog.RechteAnHaus(HausId)` (Hofämter eines Hofes, nach Id) |
-| Rechte im Spiel erzeugt (`RechtState`) | `RechtState` führt heute keinen Bezug; der Bezug im Spiel entstandener Rechte (einschließlich `haus` und `amt`) ist Teil von T18 („Im Spiel entstehende Objekte“) |
-| Standesstufe 8 „Erbhofamt“ (GDD) | Format liefert die Angabe (Hofamt in Form `lehen`); die Bedingung der Stufe legt der `game-designer` fest |
+| Schema „genau eines von `ort`/`region`“ (ADR 0004, Abschnitt 2; `recht.schema.json`) | wird zu „genau einer von `ort`/`region`/`haus`“ |
+| **D010** | kein Bezug angegeben; bei `hofamt` nennt die Meldung `haus`. `amt` fehlt bei `hofamt` |
+| **D017** | mehr als ein Bezug, oder Bezug für diese `art` nicht erlaubt (Meldung nennt die erlaubten). `amt` bei anderer `art` |
+| **D041** | Ziel von `haus` ist kein `haus-*`, oder sein `typ` ist für diese `art` nicht erlaubt (Vogtei über ein Geschlecht, Hofamt an einer Stadt). Die Typprüfung braucht aufgelöste Verweise und läuft in Phase 6 |
+| **D042** | neu auch: `inhaber` ist das Bezugshaus selbst. Ein Kloster ohne Vogt oder ein unbesetztes Hofamt hat keinen Eintrag. `herr` darf das Bezugshaus sein (Fulda belehnt seinen Vogt; das Reich vergibt sein Hofamt) |
+| **D053** | Schlüssel (`art`, `amt`, Bezug); Bezug einschließlich seiner Art. **Widerspruch** bei mehreren Ämtern am selben Hof gelöst durch `amt`; dasselbe Amt mehrfach besetzt ist W012 statt D053. Vogtei am Haus und Vogtei am Ort sind verschiedene Bezüge und werden nicht zusammengezählt |
+| **D054** | gleiche `art`, gleiches `amt`, gleicher Bezug, `inhaber` des Oberrechts = `herr`. Folge: Eine Untervogtei über **ein Dorf**, vergeben vom Vogt des ganzen Klosters, hat einen anderen Bezug und kann das Hausrecht nicht als `oberrecht` nennen. Sie wird als eigenes Recht mit `herr` = Obervogt angelegt. D054 wird dafür nicht gelockert, weil sonst D056 Anteile verschiedener Sachen vergliche. Ebenso die Kette über Ämter hinweg (1356: Küchenmeister unter dem Erztruchsess): `herr` = Pfalzgraf, kein `oberrecht`. Für 1250 ohne Folgen; braucht ein Datensatz nach 1356 die Kette ausdrücklich, ist eine Lockerung nur für `hofamt` additiv |
+| **D056** (ADR 0004, N1) | Summe je `oberrecht`; durch D054 haben alle Beteiligten denselben Schlüssel, keine Änderung durch `haus` |
+| `herr` Pflicht außer bei `eigen` | passt für Hofamt und Vogtei |
+| D055, `RechteAnOrt` | unberührt. `RechteAnOrt` enthält **keine** Hausrechte: Die Vogtei über den klösterlichen Grundherrn eines Dorfes findet das Frontend über dessen Haus |
 
-Bewusst **nicht** entschieden (neue offene Frage, trägt der Lead in `docs/design/offene-fragen.md` ein): ob weitere Rechtsarten ohne Ort einen Haus-Bezug bekommen,
-etwa die Schutzvogtei über ein Kloster mit Streubesitz (`vogtei` mit Bezug `haus-fulda` statt eines Ortes). Die
-Tabelle oben ist dafür die einzige Stelle; eine Erweiterung ist additiv.
+**Katalog.** Neu `ContentCatalog.RechteAnHaus(HausId)`: alle Rechte mit diesem Haus als **Bezug** (Hofämter und Vogteien),
+nach Id sortiert; der Aufrufer unterscheidet nach `Art`. Es sind nicht die Rechte, die das Haus **innehat**; Inhaber
+wechseln im Spiel und werden aus dem Zustand gelesen. `RechtDef` bekommt `HausId? Haus` und `Hofamt? Amt`, beide im
+`ContentHash`.
+
+**Im Spiel entstandene Rechte.** `RechtState` führt heute keinen Bezug. Bezug (`ort`, `region`, `haus`) und `amt` solcher
+Rechte sind Teil von T18; die Tabelle der erlaubten Bezüge steht deshalb im Kern an einer Stelle, die Loader und
+Simulation gemeinsam nutzen. Das gilt auch für den Zusammenhang Obervogt–Untervogt beim Heimfall (T27).
+
+Die Standesstufe 8 „Erbhofamt“ (GDD) kann sich auf ein Hofamt in Form `lehen` stützen; die Bedingung legt der
+`game-designer` fest.
 
 ### 5. Historische Angaben nach dem Stichjahr (Frage 15)
 
@@ -242,63 +309,172 @@ den Zustand.
    Reservierte Arten sind eine Ausnahme von „Tippfehler nie still ignorieren“ (ADR 0004 N6) und sollen nicht ohne Bedarf
    wachsen.
 
-### 6. Rechtsstand neben der Standesstufe (Frage 5)
+### 6. Rechtsstand neben der Standesstufe (Fragen 5, 23, 24) – OFFEN, nicht umsetzen
+
+> Dieser Abschnitt ist **nicht** Teil der Annahme vom 30.12.2026. Er hält den Befund, die entschiedene Richtung und die
+> offenen Punkte fest. Umsetzung erst nach den Antworten auf die Fragen 40, 42, 43 und 47 und einem Nachtrag hier.
 
 **Befund.** Die Standesleiter (GDD) mischt zwei Dinge: eine erreichte Stufe (Besitz, Ämter, Burg, Konnubium) und die
-persönliche Rechtsstellung. Die Daten 1250 enthalten schon heute alle Kombinationen:
+persönliche Rechtsstellung. Die Daten 1250 enthalten schon heute mehrere Kombinationen:
 
 | Haus | Stufe | rechtlich |
 |---|---|---|
 | Münzenberg, Falkenstein (Reichsministerialen) | `herr` | unfrei (Dienstherr Reich) |
-| Hanau, Eppstein, Isenburg | `herr` | frei (edelfrei) |
+| Hanau, Eppstein, Isenburg | `herr` | edelfrei |
 | Trais (Münzenberger Ministerialen) | `ritter` | unfrei (Dienstherr Münzenberg) |
 
-Das GDD knüpft Regeln an die Rechtsstellung, nicht an die Stufe: „Heirat nur mit Erlaubnis des Herrn“ (unfrei),
-Startrolle „unfreier Ministerialer“, Konnubium mit Grafenhäusern (Stufe 8) und Ebenbürtigkeit. Adelheid von
-Münzenberg ist im edelfreien Haus Hanau verheiratet und bleibt bis zur Freilassung 1273 Reichsministerialin: Die
-Rechtsstellung ist **persönlich**, nicht Eigenschaft des Hauses. Die Antwort „Reichsministerialen sind `herr`“ ist
-deshalb nur mit einem getrennten Rechtsstand widerspruchsfrei.
+Adelheid von Münzenberg ist im edelfreien Haus Hanau verheiratet und bleibt bis zur Freilassung 1273
+Reichsministerialin: Die Rechtsstellung ist **persönlich**, nicht Eigenschaft des Hauses.
 
-**Entscheidung.**
+**Entschiedene Richtung** (Antworten zu 23 und 24 vom 19.12.2026, `docs/historie/rechtsstand.md`):
 
-- `Stand` bleibt die Stufe der Leiter (Haus, unverändert). Häuser oberhalb der Leiter: `typ` `reich`/`geistlich`
-  ohne Stand, weltliche Fürsten `stand: fuerst` (Antwort des Menschen, bestätigt).
-- Neu **`rechtsstand`**: `frei | unfrei`. Edelfreiheit ist keine dritte Stufe, sondern ergibt sich aus `frei` und
-  einer Stufe ab `herr`; ein freier Bauer ist `frei` und `bauer`. Zwei Werte genügen; weitere wären additiv.
-- **Haus** (Daten): `rechtsstand` Pflicht bei `typ: geschlecht` (D010), verboten sonst (D017). Er ist der Standardwert
-  für die Personen des Hauses. `dienstherr` ist der Herr der Unfreien (Dienstherr der Ministerialen, Leibherr der
-  Hörigen); `dienstherr` bei `frei`: D017; `unfrei` ohne `dienstherr`: **W008** (Herr unbekannt, erlaubt).
-- **Person** (Daten): `rechtsstand` optional, überschreibt den Wert des Hauses (Adelheid: `unfrei` im Haus Hanau).
-  Personen ohne Haus brauchen ihn (D010).
-- **Zustand:** `PersonState.Rechtsstand` (Aufzählung `Rechtsstand { Frei = 1, Unfrei = 2 }`, nach ADR 0006 N7 mit
-  festen Werten). Der Rechtsstand eines Hauses wird im Zustand **nicht** gespeichert, sondern ist der seines
-  Oberhaupts (eine Quelle der Wahrheit; Freilassung, Ergebung und Heirat wirken auf Personen). `HausState.Stand` bleibt.
-- **Nicht** Teil dieses ADR (Spielregeln, `game-designer`): Vererbung bei ungleicher Ehe („Kind folgt der ärgeren
-  Hand“ oder Regel des Dienstherrn), Freilassung als Handlung oder Ereignis, ob Stufe 9 (Graf, Sieg) `frei`
-  voraussetzt, ob der Bauer-Start frei oder hörig ist.
+- Rechtsstand und Stufe werden getrennt geführt; der Rechtsstand gehört zur **Person**, mit `dienstherr` an der Person.
+- Die Werte folgen dem Vorschlag des `historiker`. Die Liste `frei | unfrei` aus dem Entwurf vom 15.12. ist damit
+  **ersetzt**, ebenso dessen Regel, Edelfreiheit ergebe sich aus `frei` und einer Stufe ab `herr`.
 
-**Migration v1 → v2:** `rechtsstand` wird für jedes Geschlecht aus `dienstherr` vorbelegt (vorhanden → `unfrei`,
-sonst `frei`); der `historiker` prüft die Werte im selben Auftrag (Frage 5 liegt ohnehin bei ihm). Personen ohne Haus
-(heute zwei) setzt er von Hand.
+**Offen** (Format und Zustand hängen daran):
+
+| Frage | Offen ist | Wirkung auf das Format |
+|---|---|---|
+| 43 | genaue Werteliste (Vorschlag `historiker`: `eigenmann`, `zensual`, `ministerial`, `frei`, `edelfrei`) und ob `unfrei` nur abgeleitet wird | Aufzählung `Rechtsstand` in Daten und Zustand |
+| 47 | ob `zensual` gebraucht wird | ein Wert mehr oder weniger; nachträglich additiv |
+| 42 | ob das Haus ein Feld `titel` bekommt | optionales Feld am Haus; additiv |
+| 40, 41 | Bedeutung von Stufe 9, Beschreibung der Stufen 1, 3, 8, 9 | keine Strukturänderung am Rechtsstand; siehe Restrisiko unten |
+| 44 | Grundhörigkeit an der Leihe statt an der Person (wird ausgearbeitet) | betrifft Pflichten an Rechten (Frage 7), nicht diesen Abschnitt |
+
+**Festlegung für den Schnitt von Format 2.** Der Rechtsstand wird, sobald er entschieden ist, **additiv** nachgezogen, ohne
+Format 3:
+
+- `rechtsstand` und `dienstherr` an der Person und ein Standardwert `rechtsstand` am Haus sind im Schema **optional** (nicht
+  D010, wie im Entwurf). `dienstherr` am Haus gilt bis dahin unverändert wie in Format 1.
+- Eine Person, deren Rechtsstand weder bei ihr noch bei ihrem Haus steht, meldet der Loader als **W011** (Warnung); ein
+  Test verlangt, dass die ausgelieferten Daten kein W011 enthalten. Sobald der Zustand den Wert braucht, lehnt der
+  `StartStateBuilder` das Fehlen mit **S006** (Fehler) ab.
+- **W008** (Unfreier ohne bekannten `dienstherr`) bleibt reserviert; für welche Werte, hängt an Frage 43.
+- Bis dahin kennt der Loader das Feld nicht (D011). Niemand trägt vorab Werte ein.
+
+**Restrisiko.** Ändern die Antworten auf 40 und 41 die Bedeutung oder die Namen vorhandener `stand`-Werte, ist das nach
+ADR 0004, Abschnitt 5 brechend. Heute benutzen die Daten nur `herr` und `ritter`; die in Frage stehenden Werte (`bauer`,
+`dienstmann`, `erbhofamt`, `graf`) kommen nicht vor. Es wäre dann ein Versionssprung ohne inhaltliche Migration. Bis zur
+Antwort trägt niemand diese vier Werte in `data/` ein.
+
+**Bleibt aus dem Entwurf als Vorschlag** (mit der endgültigen Werteliste zu bestätigen): `Stand` bleibt die Stufe des
+Hauses, Häuser oberhalb der Leiter haben `typ` `reich`/`geistlich` ohne Stand oder `stand: fuerst`; im Zustand steht der
+Rechtsstand nur an `PersonState`, der eines Hauses ist der seines Oberhaupts (eine Quelle der Wahrheit).
 
 ### 7. Startwerte aus Spannen (Frage 4)
 
 Endgültig: gleichverteilt je Partie aus dem abgeleiteten Strom (ADR 0004, Abschnitt 7; dort ist „vorläufig“
 gestrichen). Gleicher Seed ergibt gleiche Startwerte; die Spanne bleibt im Katalog und darf angezeigt werden.
 
+### 8. Anteile als Bruch (Frage 36)
+
+**Befund.** `anteil` steht heute als Promille (1–1000) in `recht.schema.json`, `RawRecht`, `RechtDef.AnteilPromille`,
+`ContentHasher`, `Validator` (D053, `int`-Summe > 1000), `StartStateBuilder` und `RechtState.AnteilPromille` (Feld
+`anteilPromille` in `Write`/`Read`). Sechstel und Siebtel gehen darin nicht auf, und Teilungsfehler summieren sich.
+Dieser Abschnitt regelt Daten, Katalog und Rechenregeln; Zustand und Spielstand regelt ADR 0006, Nachtrag N10.
+
+**Bedeutung.** Der Anteil ist wie bisher ein Teil der **ganzen** Sache, auch bei Afterlehen (nicht ein Teil des Oberrechts).
+Wahrscheinlichkeiten, Bußen und Zuschläge bleiben Promille.
+
+**Daten.**
+
+```json
+"anteil": { "zaehler": 1, "nenner": 6 }
+```
+
+- Beide Felder Pflicht, Ganzzahlen, `1 ≤ zaehler ≤ nenner ≤ 1000`; sonst D010 bzw. D012. Fehlt `anteil`, gilt 1/1.
+- Ungekürzte Angaben sind erlaubt (`3/6`, wenn die Quelle so zählt); der Loader kürzt. Katalog, Hash und Zustand kennen nur
+  die gekürzte Form, 3/6 und 1/2 ergeben denselben `ContentHash`.
+- Eine nackte Zahl (`"anteil": 500`) ist in Format 2 D012 mit dem Hinweis auf die Bruchform. Zwei Schreibweisen
+  nebeneinander gibt es nicht.
+
+**Kern.** Neuer Wertetyp in `BecomeACount.Sim.Core`; `RechtDef.Anteil` und `RechtState.Anteil` ersetzen `AnteilPromille`.
+
+```csharp
+/// <summary>Gekürzter Bruch, 0 &lt; Zaehler ≤ Nenner ≤ NennerMax. Nur Ganzzahlen; default(Bruch) ist ungültig.</summary>
+public readonly record struct Bruch
+{
+    public const int NennerMax = 1_000_000_000;
+    public static readonly Bruch Ganz;                                   // 1/1
+    public int Zaehler { get; }
+    public int Nenner { get; }
+    /// <summary>Kürzt; falsch, wenn der Wert außerhalb (0, 1] oder der gekürzte Nenner über NennerMax liegt.</summary>
+    public static bool TryCreate(long zaehler, long nenner, out Bruch wert);
+    /// <summary>Teil teil von diesem Anteil (1/6 mal 1/3 = 1/18); falsch bei Nenner über NennerMax.</summary>
+    public bool TryMal(Bruch teil, out Bruch ergebnis);
+    /// <summary>Rest nach Abgabe eines Teils; falsch, wenn nichts bleibt oder der Nenner zu groß wird.</summary>
+    public bool TryMinus(Bruch abgabe, out Bruch ergebnis);
+    public int CompareTo(Bruch anderer);                                 // Kreuzprodukt in long, ohne Rundung
+}
+```
+
+**Grenzen und Überlauf.**
+
+- *Reine Teilung:* Der Nenner wächst höchstens um das Produkt der Erbenzahlen. Fünf Teilungen unter je zwölf Erben ergeben
+  den Faktor 12⁵ = 248.832; mit dem größten Nenner aus den Daten (1000) sind das rund 2,5 × 10⁸, unter `NennerMax`.
+- *Rechnen:* Weil Zähler und Nenner höchstens 10⁹ sind, passen Kreuzprodukte (≤ 10¹⁸) in `long` (9,2 × 10¹⁸). Erst
+  multiplizieren, dann kürzen, dann die Grenze prüfen.
+- *Zusammenlegen* ist der kritische Fall: Beim Addieren wächst der Nenner auf das kleinste gemeinsame Vielfache
+  verschiedener Erbgänge. Darum werden Anteile im Zustand **nicht** verschmolzen: Wer einen zweiten Anteil kauft, hält
+  zwei Titel (zwei `RechtState`). Seine Gesamtquote ist eine berechnete Größe.
+- *Grenze erreicht:* `Try…` liefert falsch, es wird **nie** gerundet und nie eine Ausnahme im Tick geworfen. Das aufrufende
+  System führt die Teilung oder den Teilverkauf dann nicht aus. Was stattdessen gilt (etwa ungeteilter Übergang mit
+  Abfindung), ist eine Spielregel für T28 (Frage 50).
+- Die praktische Grenze ist nicht der Überlauf, sondern die **Zahl der Titel**: Fünf Teilungen unter je acht Erben machen
+  aus einem Recht 32.768 Titel. T28 braucht deshalb einen kleinsten zulässigen Anteil als Designwert (Frage 50).
+
+**Summenprüfung ohne Rundung.** Summen über mehrere Titel werden exakt mit `System.Numerics.BigInteger` gebildet (Ganzzahl,
+deterministisch, kein Überlauf), nie als `Bruch`. Sie kommen nur beim Laden, in Tests, zu Ertragsterminen und bei seltenen
+Entscheidungen (Mehrheit) vor, nicht täglich je Recht.
+
+- **D053**: Summe über alle Rechte **ohne** `oberrecht` je (`art`, `amt`, Bezug) höchstens 1; bei `hofamt` W012
+  statt Fehler (Abschnitt 4).
+- **D056**: Summe der Rechte mit demselben `oberrecht` höchstens dessen Anteil.
+- Damit ist der Vorschlag aus ADR 0004, N1 (T14) übernommen; sechsmal 1/6 ergibt genau 1. Eine Summe **unter** 1 ist
+  erlaubt (Inhaber der anderen Hälfte unbekannt, wie beim Zehnt zu Hörgern) und erzeugt keine Meldung.
+- Im Spiel gilt dieselbe Bedingung als Invariante: Teilung und Verkauf erhalten die Summe exakt. Ein Test prüft sie nach
+  Langzeitläufen; das System zählt nicht bei jedem Tag nach.
+- **Offen für T18:** Wird ein Oberrecht geteilt, an dem Afterlehen hängen, passt ein Afterlehen von 1/1 unter keinen der
+  neuen Titel (D056). `oberrecht` nennt genau ein Recht, die Gemeinherrschaft als Lehnsherr besteht aber aus mehreren
+  Titeln. `RechtState` führt heute kein `oberrecht`; T18 legt die Darstellung fest, bevor T28 Oberrechte teilt.
+
+**Ertragsverteilung mit Rest.** Ein Ertrag *E* (Pfennig oder Scheffel, ganzzahlig, ≥ 0) eines Rechts wird auf seine
+nutzungsberechtigten Titel verteilt. Wer das bei Afterlehen ist, legt die Spielregel fest; ein Oberrecht und sein Afterlehen
+zählen nie zugleich.
+
+1. Titel sortieren nach Rechtsträger (Art, dann Id), dann `RechtId`. Die Ordnung ist total.
+2. Jeder erhält `E × Zaehler / Nenner`, abgerundet (Zwischenwert in `Int128`).
+3. Verteilt wird insgesamt `S × E`, abgerundet, mit *S* = Summe der Anteile. Die Differenz zu Schritt 2 ist kleiner als die
+   Zahl der Titel; sie geht einzeln an die ersten Titel der Sortierung.
+4. Ist *S* < 1, bleibt der übrige Ertrag unverteilt (unbekannter Inhaber) und wird niemandem gutgeschrieben.
+
+Beispiel: 100 Pfennig auf sechs Sechstel: je 16, Rest 4, die ersten vier Titel bekommen 17. Das folgt
+`docs/design/erbfolge-ki-anforderungen.md` 4.1 („Rest nach Haus-Id“). Bei genau einem Titel 1/1 entfällt die Rechnung.
+
+**Migration der Daten.** Das Migrationsskript setzt `n` Promille auf `n/1000`, gekürzt: exakt und ohne Deutung. Heute gibt es
+genau einen Wert, 500 → 1/2 (`recht-zehnt-ober-hoergern-cranich`). Werte wie 333 oder 167 würden **nicht** zu 1/3 oder 1/6
+geraten, sondern vom Skript gemeldet; das entscheidet der `historiker`. Der `ContentHash` enthält Zähler und Nenner statt
+der Promille; er ändert sich durch Format 2 ohnehin.
+
 ## Folgen
 
 - Alle Dateien in `data/` ändern Ort und Hülle; der `ContentHash` aller Daten ändert sich einmalig. Spielstände mit
   Daten werden unladbar (L021); das ist vor dem ersten externen Spieltest akzeptiert (Frage 12). Die T02-Referenz ohne
   Daten bleibt unberührt; Prüfsummen von Tests mit Wetterau-Daten werden neu gesetzt.
-- Schemas: `common` (Hülle mit `stichjahr`, `sprache`; Id-Muster `begriff-`), `region` (ohne `stichjahr`), `haus`
-  (`rechtsstand`), `person` (`rechtsstand`, `historischGestorben`), `recht` (`haus`, `amt`, Bezugsregel), neu
-  `glossar.schema.json` und `uebersetzungen.schema.json`. Der Schema-Gleichlauf-Test (ADR 0004, Folgen) deckt die neuen
-  Aufzählungen ab (`Hofamt`, `Rechtsstand`, `kategorie`, `sprache`).
-- Neue Codes: D004, D005, D019, D031, D057, D060, W005–W009. S004 entfällt (wird W007), S001 vereinfacht.
-- Neue Aufzählungen mit festen Werten ab 1: `Hofamt { Truchsess = 1, Marschall = 2, Kaemmerer = 3, Schenk = 4 }`,
-  `Rechtsstand { Frei = 1, Unfrei = 2 }`, `GlossarKategorie`. `Rechtsstand` steht im Zustand (ADR 0006 N7:
-  Fingerabdruck, Version).
+- Schemas: `common` (Hülle mit `stichjahr`, `sprache`; Id-Muster `begriff-`), `region` (ohne `stichjahr`), `person`
+  (`historischGestorben`), `recht` (`haus`, `amt`, Bezugsregel je Art, `anteil` als Bruch), neu `glossar.schema.json` und
+  `uebersetzungen.schema.json`. Der Schema-Gleichlauf-Test (ADR 0004, Folgen) deckt die neuen Aufzählungen
+  (`Hofamt`, `kategorie`, `sprache`) und die Tabelle der erlaubten Bezüge ab.
+- Neue Codes: D004, D005, D019, D031, D056, D057, D060, W005, W006, W007, W009, W010, W012. S004 entfällt (wird
+  W007), S001 vereinfacht. Erst mit Abschnitt 6: W008, W011, S006.
+- Neue Aufzählungen mit festen Werten ab 1: `Hofamt { Truchsess = 1, Marschall = 2, Kaemmerer = 3, Schenk = 4,
+  Kuechenmeister = 5 }`, `GlossarKategorie`. Erst mit Abschnitt 6: `Rechtsstand`, der im Zustand steht (ADR 0006 N7: Fingerabdruck, Version).
+- `SaveFormat.Version` steigt mit Format 2 (Bruch in `RechtState`, `stichjahr` im Kopf; ADR 0006, N10) und noch einmal mit
+  dem Rechtsstand. Vor dem ersten externen Spieltest braucht keiner der Sprünge eine Migration.
+- Andere Dokumente nennen Anteile noch in Promille und sind durch ihre Besitzer nachzuziehen: Skill `determinismus` und
+  CLAUDE.md (Lead), `docs/design/pflichten-mahnwesen.md` 3.5.2 (Anteil bei Delegation) und `docs/design/chronik.md` (Art 40:
+  Zähler und Nenner als zwei Werte) (`game-designer`).
 - Der Lead trägt in CLAUDE.md die Besitzregel für `data/uebersetzungen/` (ui-programmierer) und `data/glossar/`
   (historiker) ein und gibt dem `historiker` den Agentenauftrag „`data/glossar.json`“ auf `data/glossar/glossar.json`
   um.
@@ -313,17 +489,45 @@ gestrichen). Gleicher Seed ergibt gleiche Startwerte; die Spanne bleibt im Katal
 | Frage 8: Ids mit Jahr (`ort-trais-1250`) | zerreißt Glossar-, Kompendium- und Spielstandbezüge zwischen Startjahren |
 | Frage 16: englischer Text im selben Eintrag wie der deutsche | zwei Agenten in einer Datei; jede Übersetzung wäre eine Änderung am Quellendatensatz |
 | Frage 16: Glossar in den CSV-Übersetzungen von `game/ui/i18n/` | keine Herkunft, keine Prüfung durch den Loader, lange Texte in CSV, Inhalt im Frontend statt in `data/` |
-| Frage 17: eigene Rechtsart je Hofamt | gleiche Spiellogik viermal; Rechtsarten sind Code |
+| Frage 17: eigene Rechtsart je Hofamt | gleiche Spiellogik je Amt; Rechtsarten sind Code |
 | Frage 15: `gestorben` beliebig, Builder schneidet ab | Bedeutung des Feldes hinge vom Stichjahr ab; Korrektur der Zukunft änderte den `ContentHash`; Systeme könnten `PersonDef.Gestorben` versehentlich lesen |
+| Frage 25: Bezug `haus` für alle Rechtsarten freigeben | jede Angabe wäre auf zwei Arten möglich (Zehnt am Dorf oder am Haus), D053 fände Überbuchungen nicht mehr, und Systeme müssten Bezüge ohne Spiellogik behandeln |
+| Frage 25: Kloster-Streubesitz als viele Ortsvogteien | mit jedem Gütererwerb des Klosters entstünde ein neues Recht; der Übergang der Vogtei wären viele Einzelübergänge |
+| Frage 29: Zahl der Amtsstellen als eigenes Feld, damit D053 bei Hofämtern streng bleibt | neues Feld ohne Quellenangabe (die Stellenzahl eines Hofes ist selten belegt), nur für eine Prüfung |
+| Frage 36: feste, gut teilbare Einheit (z. B. 1/5040) statt Bruch | vom Menschen als Bruch entschieden; jede feste Einheit scheitert an einer weiteren Teilung |
+| Frage 36: Bruch als Text `"1/6"` | eigene Textsyntax mit eigenem Parser; das Objekt nutzt die vorhandenen Prüfungen, `spanne` und `betrag` sind ebenso gebaut |
+| Frage 36: Bruch mit `BigInteger` im Zustand | unbegrenzt, aber variable Größe in Hash und Spielstand; die Grenze von 10⁹ reicht für reine Teilung |
+| Schnitt: Format 2 erst nach allen Antworten zum Rechtsstand | blockiert Stichjahr, Glossar, Hofämter und Bruch ohne technischen Grund |
+| Schnitt: Rechtsstand als Pflichtfeld in einem Format 3 | zweite Migration aller Dateien; optionales Feld mit W011 und S006 leistet dieselbe Prüfung |
 | Frage 5: Rechtsstand nur aus `dienstherr` ableiten | Adelheid (unfrei im freien Haus) und Hörige ohne bekannten Herrn sind nicht abbildbar; die Angabe hätte keine eigene Herkunft |
 | Frage 5: Rechtsstand je Haus im Zustand | Freilassung, Heirat und Vererbung wirken auf Personen; zwei Quellen derselben Angabe |
 
-## 8. Umsetzung (Ticketvorschläge an den Lead)
+## 9. Umsetzung (Ticketvorschläge an den Lead)
 
-| Nr. | Inhalt | Agent |
-|---|---|---|
-| a | Loader und Schemas Format 2 (Abschnitte 2–6), Migrationsskript, Daten umziehen | `sim-programmierer` (Code, Skript), `historiker` (Prüfung `rechtsstand`, Umtrag `historischGestorben`) |
-| b | `PersonState.Rechtsstand`, Spielstandkopf `stichjahr`, `SaveFormat.Version` + 1 | `sim-programmierer` |
-| c | Glossar-Grundtext | `historiker` (nach a) |
-| d | englische Übersetzungen des Glossars | `ui-programmierer` (nach c) |
-| e | Bezug und `amt` für im Spiel entstandene Rechte | in T18 |
+**Schnitt.** Format 2 kann ohne Abschnitt 6 umgesetzt werden, ohne dass später eine zweite Migration nötig wird: Alles,
+was vorhandene Daten bricht (`stichjahr` in der Hülle, `anteil` als Bruch, `gestorben` nur bis zum Stichjahr, `hofamt` nur
+am Haus), ist entschieden. Der Rechtsstand kommt als
+optionales Feld dazu (Abschnitt 6). Der `historiker` muss dafür später Werte eintragen, das müsste er in jedem Fall.
+
+| Nr. | Inhalt | Agent | Startbar |
+|---|---|---|---|
+| a | Loader und Schemas Format 2 (Abschnitte 1–5, 8) mit D053/D056 (übernimmt T14), Migrationsskript, Umzug der Daten; `Bruch` im Kern, `RechtState.Anteil`, `stichjahr` im Spielstandkopf, `SaveFormat.Version` + 1 (ADR 0006, N10) | `sim-programmierer` | **ja** |
+| b | Daten nachziehen: `historischGestorben`, Reichstruchsess als `hofamt`, Schutzvogteien, soweit belegt | `historiker` | nach a |
+| c | Glossar-Grundtext, zunächst ohne `fuer: rechtsstand:*` | `historiker` | nach a |
+| d | englische Übersetzungen des Glossars | `ui-programmierer` | nach c |
+| e | Bezug, `amt` und Bruch für im Spiel entstandene Rechte; erloschene Titel | in T18 | ja |
+| f | Rechtsstand: Nachtrag zu Abschnitt 6, dann Loader, Schema, `PersonState.Rechtsstand`, S006, `SaveFormat.Version` + 1 | `sim-architekt`, `sim-programmierer` | nach Fragen 40, 42, 43, 47 |
+| g | Werte für `rechtsstand` und `dienstherr` an Personen eintragen | `historiker` | nach f (Loader kennt die Felder), vor S006 |
+
+`Bruch` und Spielstand gehören in a und nicht in ein eigenes Ticket: Sobald der Katalog Brüche führt, kann ein Zustand in
+Promille sie nicht mehr verlustfrei übernehmen.
+
+## Nachtrag 30.12.2026 (Annahme, Antworten auf Fragen 25, 26, 29, 36)
+
+- Status und Abschnitt „Geltung“ ergänzt; Abschnitt 6 vom angenommenen Teil getrennt, `frei | unfrei` zurückgezogen.
+- Abschnitt 4: Tabelle der erlaubten Bezüge je Rechtsart, `vogtei` mit Bezug `haus`, D042 und W010 ergänzt. Ob weitere
+  Arten gemeint waren, ist Frage 52.
+- Abschnitt 4, Frage 29: `kuechenmeister` als fünfter Wert von `amt`; Mehrfachbesetzung eines Hofamts ist W012 statt D053.
+- Abschnitt 8 (Anteile als Bruch) neu; die Umsetzung rückt von 8 nach 9 und ist neu geschnitten.
+- `rechtsstand` ist kein Pflichtfeld von Format 2 mehr; die im Entwurf vorgesehene Vorbelegung aus `dienstherr` durch das
+  Migrationsskript entfällt.

@@ -1,7 +1,7 @@
 # ADR 0004: Datenformat für Inhalte (Region, Ort, Haus, Person, Recht) und Loader
 
 Datum: 13.12.2026 · Status: angenommen (13.12.2026), präzisiert durch Nachträge vom 13.12.2026 (Umsetzung T03 und T12),
-fortgeschrieben durch ADR 0007 (Format v2, vorgeschlagen 15.12.2026; Nachtrag N13) ·
+fortgeschrieben durch ADR 0007 (Format v2, angenommen 30.12.2026 außer Abschnitt 6; Nachträge N13, N14) ·
 Ticket: T03, T12 · Bezug: ADR 0002, ADR 0006, Skills `determinismus`, `historische-quellen`
 
 ## Kontext
@@ -87,7 +87,7 @@ Alle Einträge tragen zusätzlich den Herkunftsblock (Abschnitt 3). Felder im Ei
 | Ganzzahl, Spanne | `{ "min": 80, "max": 140, "quelle": "ergaenzt" }` | `int`; Startwert siehe Abschnitt 7 |
 | Jahr | `1239` oder `{ "wert": 1255, "unsicher": true, "fruehestens": 1250, "spaetestens": 1260 }` | `Jahresangabe(int, bool, int?, int?)` |
 | Koordinaten | `{ "breite": 50.451234, "laenge": 8.771 }`, höchstens 6 Nachkommastellen | `GeoPunkt(int BreiteMikrograd, int LaengeMikrograd)` |
-| Anteil | `"anteil": 500` (Promille, 1–1000, Standard 1000) | `int` Promille |
+| Anteil | `"anteil": 500` (Promille, 1–1000, Standard 1000) | `int` Promille; ab Format 2 Bruch (Nachtrag N14) |
 | Geld | `{ "wert": 300, "einheit": "mark-silber" }` in der Einheit der Quelle | Umrechnung in Pfennig erst im `StartStateBuilder` über Designwert |
 
 Koordinaten liest der Loader mit `JsonElement.GetRawText()` und wandelt den Dezimaltext ziffernweise in Mikrograd um.
@@ -591,3 +591,19 @@ Ordnung aus N3 gilt nur für Loader-Meldungen.
   `hofamt`, Feld `historischGestorben` und `historisch*` außerhalb des `ContentHash`, `rechtsstand` (frei/unfrei)
   neben der Standesstufe. Mit Annahme von ADR 0007 gelten dessen Regeln vor den entsprechenden Stellen dieses ADR
   (Abschnitte 1, 2, 6 und 7: Ablage, Bezugsregel für Rechte, S001/S004, Id-Eindeutigkeit je Datensatz).
+
+## Nachtrag 30.12.2026 (Annahme ADR 0007, Antworten auf offene Fragen 25 und 36)
+
+### N14. Format 2 angenommen, Anteile als Bruch, D053/D056
+
+- ADR 0007 ist angenommen, **außer** Abschnitt 6 (Rechtsstand). Die Angabe „`rechtsstand` (frei/unfrei)“ in N13 ist
+  überholt; Werteliste und Zeitpunkt sind offen (Fragen 40, 42, 43, 47). Bis zur Umsetzung von T20 gilt im Code Format 1.
+- **Frage 36:** `anteil` ist ab Format 2 ein Bruch `{ "zaehler": 1, "nenner": 6 }`, `RechtDef.AnteilPromille` wird
+  `RechtDef.Anteil` (`Bruch`). Das ändert die Bedeutung eines Feldes, ist also brechend (Abschnitt 5), und steht deshalb in
+  ADR 0007, Abschnitt 8. Es ersetzt die Zeile „Anteil“ in Abschnitt 4.
+- **D053 und D056:** Der Vorschlag aus N1 ist damit angenommen und wird mit Format 2 umgesetzt: D053 summiert die Rechte
+  ohne `oberrecht` je (`art`, `amt`, Bezug), höchstens 1; D056 summiert die Rechte mit demselben `oberrecht`, höchstens
+  dessen Anteil. Beide rechnen exakt, ohne Rundung. Ausnahme: Bei `hofamt` ist eine
+  Summe über 1 nur eine Warnung (W012, Mehrfachbesetzung; ADR 0007, Abschnitt 4). Die Blattregel aus N1 entfällt.
+- **Frage 25:** Rechte können sich auf ein `haus` beziehen, zunächst `hofamt` und `vogtei` (ADR 0007, Abschnitt 4).
+  Das erweitert D010, D017, D041, D042 und D054.

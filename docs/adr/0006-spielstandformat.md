@@ -1,6 +1,7 @@
 # ADR 0006: Spielstandformat des Simulationskerns
 
-Datum: 13.12.2026 · Status: angenommen (13.12.2026), präzisiert durch Nachträge vom 13.12.2026 (Umsetzung T13) ·
+Datum: 13.12.2026 · Status: angenommen (13.12.2026), präzisiert durch Nachträge vom 13.12.2026 (Umsetzung T13),
+15.12.2026 (N9) und 30.12.2026 (N10) ·
 Ticket: T02, T13 · Bezug: ADR 0002 (Simulationskern), ADR 0004 (Datenformat),
 ADR 0005 (.NET 10), Skill `determinismus`
 
@@ -649,3 +650,31 @@ Die Menge wird an der Quelle begrenzt: Entfernte, vereinfacht simulierte Häuser
 Personen (Oberhaupt, Ehepartner, erbfähige Kinder) als `PersonState`. Nach dem ersten 150-Jahre-Lauf mit echten
 Systemen wird gemessen (T19); erst bei mehr als dem Doppelten des Mengengerüsts folgt ein neues ADR (etwa eine
 verdichtete Archivform unter gleicher Id). Keine Änderung an Format oder `SaveFormat.Version`.
+
+## Nachtrag 30.12.2026 (Frage 36, Annahme ADR 0007)
+
+### N10. Anteile als Bruch im Zustand, Stichjahr im Kopf
+
+Rechenregeln, Grenzen und Ertragsverteilung: ADR 0007, Abschnitt 8. Hier steht nur, was Spielstand und Hash betrifft.
+
+- **Feld.** `RechtState.Anteil` (`Bruch`) ersetzt `AnteilPromille`. Geschrieben werden an derselben Stelle zwei
+  Ganzzahlen, `anteilZaehler` und `anteilNenner`, statt `anteilPromille`. Beide gehen in den Hash ein.
+- **Kanonische Form.** Gespeichert wird nur gekürzt; sonst hätten gleiche Zustände verschiedene Prüfsummen. `Read` kürzt
+  nicht stillschweigend, sondern lehnt ab: `1 ≤ zaehler ≤ nenner ≤ Bruch.NennerMax` und größter gemeinsamer Teiler 1,
+  sonst **L040**. `Write` weist ein nicht gesetztes `default(Bruch)` (0/0) ab.
+- **Keine Verschmelzung, keine Löschung.** `Rechte` ist lückenlos nach Id (Index = Id − 1). Eine Teilung verkleinert den
+  vorhandenen Titel und legt die übrigen über `ReserveRecht()` an; ein Kauf ändert den Inhaber eines Titels. Zwei Titel
+  desselben Inhabers bleiben zwei Titel. Ob ein Titel erlöschen kann und wie er dann im Zustand steht, regelt T18 (`Aktiv`
+  bedeutet heute nur „`seit` erreicht“).
+- **Kopf.** `kopf.inhalt.stichjahr` (`SaveHeader.Stichjahr`, ADR 0007, Abschnitt 2) kommt im selben Schritt dazu. Es muss
+  gleich `zustand.partie.startjahr` sein, sonst L040; ohne Inhaltsdaten (`contentHash` 0) steht dort 0.
+- **Version.** Zusammen **ein** Sprung von `SaveFormat.Version` und ein neuer `StructureFingerprint`. Kommt vorher ein
+  anderer Sprung (T25), zählt dieser darauf weiter.
+- **Migration.** Vor dem ersten externen Spieltest keine (Abschnitt 6); alte Stände scheitern ohnehin an der
+  Inhaltsformatversion (L020). Die Umrechnung wäre exakt möglich (`p/1000`, gekürzt), das Stichjahr ist das Startjahr.
+- **Prüfsummen.** Die T02-Referenz läuft ohne Inhaltsdaten und damit mit leerer Rechteliste; sie ändert sich durch den
+  Bruch nicht. Prüfsummen von Tests mit Wetterau-Daten werden neu gesetzt.
+- **Pflichttests.** Rundlauf mit 1/6; ungekürzter Bruch, 0/1, 7/6 und zu großer Nenner ergeben L040; der Hash-Test ändert
+  Zähler und Nenner einzeln; sechsmal 1/6 besteht die Summenprüfung.
+
+Das Beispiel in N4 (`"anteilPromille": 1000`) zeigt Version 1 und bleibt unverändert.

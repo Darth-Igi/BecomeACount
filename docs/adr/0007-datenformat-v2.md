@@ -13,6 +13,7 @@ Nachtrag N10), offene Fragen 4, 5, 8, 15, 16, 17 (Antworten vom 13. und 15.12.20
 | Abschnitte 1, 2, 3, 5, 7 | **angenommen** | Frage 26 |
 | Abschnitt 4, Hofämter mit Feld `amt` (Lösung für D053) | **angenommen**; Werteliste nach Befund des `historiker`; W012 statt D053 bei Mehrfachbesetzung ist Vorschlag des `sim-architekt` vom 30.12.2026 | Fragen 26, 29 |
 | Abschnitt 4, Bezug `haus` für weitere Rechte | **Grundsatz angenommen**; die Auswahl (`vogtei`) ist Ausarbeitung des `sim-architekt` vom 30.12.2026 | Frage 25 |
+| Abschnitt 4, Rechtsart `schirm`; Empfehlungen zu Vormundschaft und Geldrente | **Vorschlag, nicht entschieden** | Frage 52 |
 | Abschnitt 8, Anteile als Bruch | **Grundsatz angenommen**; Schreibweise und Grenzen sind Ausarbeitung des `sim-architekt` vom 30.12.2026 | Frage 36 |
 | Abschnitt 6, Rechtsstand: Trennung von der Stufe, Angabe an der Person, `dienstherr` an der Person | **Richtung entschieden** | Fragen 23, 24 |
 | Abschnitt 6, Werteliste, `zensual`, `titel`, Wirkung auf Stufe 9 | **offen, nicht umsetzen** | Fragen 40, 41, 42, 43, 47 |
@@ -189,7 +190,7 @@ Oberflächentext. Die Besitzregel für `data/uebersetzungen/` muss der Lead in C
 `ContentCatalog.Uebersetzung(string sprache, string ziel)` für das Frontend. Glossar und Übersetzungen gehen **nicht**
 in den `ContentHash` und nicht in den Zustand; kein System liest sie. Eine Glossarkorrektur berührt keinen Spielstand.
 
-### 4. Rechte mit Bezug auf ein Haus: Hofämter und Schutzvogtei (Fragen 17 und 25)
+### 4. Rechte mit Bezug auf ein Haus: Hofämter und Klostervogtei (Fragen 17, 25, 52)
 
 **Bezug.** Ein Recht hat genau **einen** Bezug: `ort`, `region` oder `haus` (bisher genau eines von `ort`/`region`).
 `haus` heißt: Das Recht besteht gegenüber dem Haus als Ganzem (seinem Hof, seinen Leuten, seinem Besitz), nicht an
@@ -202,28 +203,34 @@ einem bestimmten Ort. Welcher Bezug erlaubt ist, legt **eine Tabelle je Rechtsar
 | alle übrigen 15 Arten | ja | ja | nein | – |
 
 Beispiele: Reichstruchsess → `haus-reich`; Mainzer Truchsess → Haus des Erzbistums Mainz; Truchsess am Hof der Herren
-von Münzenberg → `haus-muenzenberg`; Schutzvogtei über Fulda mit seinem Streubesitz → `haus-fulda`.
+von Münzenberg → `haus-muenzenberg`; Vogtei über ein Kloster mit Streubesitz → dessen Haus, etwa
+`haus-fulda`. Fulda ist hier **nur Formatbeispiel**, kein Datensatz: Die Fuldaer Vogtei lag nach dem `historiker` nicht bei
+Wetterauer Herren.
 
-**Warum nur `vogtei` dazukommt.** Geprüft wurden alle 17 Werte von `RechtArt`. Eine Art bekommt den Bezug `haus` nur,
+**Nicht jedes Kloster hat einen Vogt.** Zisterzienser beanspruchten Vogtfreiheit; eine Kirchenvogtei über Arnsburg wäre
+falsch (`docs/historie/aufstieg-und-hausrechte.md`, Abschnitt 2.3). Der Loader kennt den Orden nicht und prüft das nicht; es
+ist eine Regel für den `historiker`. Für solche Klöster ist `schirm` vorgeschlagen (unten).
+
+**Warum von den vorhandenen Arten nur `vogtei` dazukommt.** Geprüft wurden alle 17 Werte von `RechtArt`. Eine Art bekommt den Bezug `haus` nur,
 wenn (1) das Recht sich seinem Wesen nach auf eine Institution richtet, (2) der Bezug auf einen Ort oder eine Region die
 Sache falsch oder nur in vielen Einzelrechten abbilden würde und (3) es Spiellogik dafür geben wird.
 
 | Rechtsart | Ergebnis |
 |---|---|
 | `vogtei` | **ja.** Die Kirchenvogtei gilt der Institution. Als Ortsrecht müsste sie je Klosterdorf einzeln angelegt werden |
-| `hochgericht`, `niedergericht` | nein. Die Gerichtsbarkeit über Leute und Güter eines Klosters übt der Vogt aus; sie steckt in `vogtei` |
+| `hochgericht`, `niedergericht` | nein. Das Gericht hängt am Ort oder Gebiet. Bei Klöstern **mit** Vogt übt dieser es für das ganze Haus aus (in `vogtei` enthalten); bei vogtfreien Klöstern bleibt es beim Ortsrecht |
 | `patronat` | nein. Es haftet an einer Kirche, und die steht an einem Ort (auch Klöster und Stifte sind Orte) |
 | `landvogtei` | nein. Bezug ist der Amtssprengel (`region`), nicht das Reich als Haus |
 | `grundherrschaft`, `zehnt`, `muehlenbann`, `marktrecht`, `burg`, `burglehen`, `forst`, `wildbann`, `fischerei` | nein. Haften an Boden, Anlage oder Gebiet |
-| `zoll`, `geleit` | nein. Haften an Straße, Ort oder Gebiet; Befreiungen und Personenschutz wären eigene Rechtsarten |
+| `zoll`, `geleit` | nein. Haften an Straße, Ort oder Gebiet; Befreiungen und Personenschutz wären eigene Rechtsarten, ebenfalls ohne `haus`: Das befreite Haus ist **Inhaber**, Bezug bleiben Ort oder Region |
 
 Weitere Einträge sind **additiv** (eine Tabellenzeile im Loader, Schema, Test; Formatversion bleibt), sobald die drei
 Bedingungen erfüllt sind. Neue Rechtsarten, die sich an Personengruppen oder Institutionen richten, können `haus` von
 Anfang an vorsehen.
 
 **Abgrenzung `vogtei` am Ort und am Haus.** `ort` ist die Vogtei über genau diesen Ort, `haus` die über die geistliche
-Institution mit allem, was keinen eigenen Vogt hat. Beide dürfen nebeneinander bestehen (Vogtei über Fulda, daneben eine
-Ortsvogtei in einem Dorf mit Fuldaer Besitz). Welche im Spiel vorgeht, ist eine Spielregel (Frage 51; Vorschlag: die
+Institution mit allem, was keinen eigenen Vogt hat. Beide dürfen nebeneinander bestehen (Vogtei über ein Kloster, daneben eine
+Ortsvogtei in einem Dorf mit Klosterbesitz). Welche im Spiel vorgeht, ist eine Spielregel (Frage 51; Vorschlag: die
 Ortsvogtei).
 Steht neben der Vogtei an einem Haus eine zweite an dessen `stammsitz`, ist das meist dieselbe Sache doppelt: **W010**
 (Warnung).
@@ -262,7 +269,7 @@ verschieden sein dürfen.
 | **D010** | kein Bezug angegeben; bei `hofamt` nennt die Meldung `haus`. `amt` fehlt bei `hofamt` |
 | **D017** | mehr als ein Bezug, oder Bezug für diese `art` nicht erlaubt (Meldung nennt die erlaubten). `amt` bei anderer `art` |
 | **D041** | Ziel von `haus` ist kein `haus-*`, oder sein `typ` ist für diese `art` nicht erlaubt (Vogtei über ein Geschlecht, Hofamt an einer Stadt). Die Typprüfung braucht aufgelöste Verweise und läuft in Phase 6 |
-| **D042** | neu auch: `inhaber` ist das Bezugshaus selbst. Ein Kloster ohne Vogt oder ein unbesetztes Hofamt hat keinen Eintrag. `herr` darf das Bezugshaus sein (Fulda belehnt seinen Vogt; das Reich vergibt sein Hofamt) |
+| **D042** | neu auch: `inhaber` ist das Bezugshaus selbst. Ein Kloster ohne Vogt oder ein unbesetztes Hofamt hat keinen Eintrag. `herr` darf das Bezugshaus sein (ein Kloster belehnt seinen Vogt; das Reich vergibt sein Hofamt) |
 | **D053** | Schlüssel (`art`, `amt`, Bezug); Bezug einschließlich seiner Art. **Widerspruch** bei mehreren Ämtern am selben Hof gelöst durch `amt`; dasselbe Amt mehrfach besetzt ist W012 statt D053. Vogtei am Haus und Vogtei am Ort sind verschiedene Bezüge und werden nicht zusammengezählt |
 | **D054** | gleiche `art`, gleiches `amt`, gleicher Bezug, `inhaber` des Oberrechts = `herr`. Folge: Eine Untervogtei über **ein Dorf**, vergeben vom Vogt des ganzen Klosters, hat einen anderen Bezug und kann das Hausrecht nicht als `oberrecht` nennen. Sie wird als eigenes Recht mit `herr` = Obervogt angelegt. D054 wird dafür nicht gelockert, weil sonst D056 Anteile verschiedener Sachen vergliche. Ebenso die Kette über Ämter hinweg (1356: Küchenmeister unter dem Erztruchsess): `herr` = Pfalzgraf, kein `oberrecht`. Für 1250 ohne Folgen; braucht ein Datensatz nach 1356 die Kette ausdrücklich, ist eine Lockerung nur für `hofamt` additiv |
 | **D056** (ADR 0004, N1) | Summe je `oberrecht`; durch D054 haben alle Beteiligten denselben Schlüssel, keine Änderung durch `haus` |
@@ -277,6 +284,38 @@ wechseln im Spiel und werden aus dem Zustand gelesen. `RechtDef` bekommt `HausId
 **Im Spiel entstandene Rechte.** `RechtState` führt heute keinen Bezug. Bezug (`ort`, `region`, `haus`) und `amt` solcher
 Rechte sind Teil von T18; die Tabelle der erlaubten Bezüge steht deshalb im Kern an einer Stelle, die Loader und
 Simulation gemeinsam nutzen. Das gilt auch für den Zusammenhang Obervogt–Untervogt beim Heimfall (T27).
+
+**VORSCHLAG (Frage 52, nicht entschieden): Rechtsart `schirm`.** Schutzherrschaft über eine geistliche Institution **ohne**
+Gerichtsgewalt. Für Arnsburg vor 1250 mehrfach belegt (König, Abt von Hersfeld, Landgraf).
+
+| Punkt | Vorschlag |
+|---|---|
+| Wert | `schirm`, `RechtArt.Schirm = 18` (hinten angehängt) |
+| Bezug | nur `haus`, `typ: geistlich`; sonst D010, D017, D041 wie oben |
+| Form | alle Formen; Beauftragte des Königs (Burggraf von Friedberg) `amt` mit `herr` = `haus-reich` |
+| D042 | `inhaber` ist nicht das Kloster selbst |
+| D053 | mehrere Schirmherren zugleich sind belegt, jeder mit vollem Schutz: wie bei `hofamt` **W012** statt D053 |
+| D054, D056 | unverändert |
+| Abgrenzung zu `vogtei` | `vogtei` schließt Gericht und dessen Einkünfte ein, `schirm` nicht. Beide am selben Haus sind erlaubt (Kloster mit Vogt und Königsschutz), keine Meldung |
+| Spiellogik | Schutzpflicht, Einfluss, Ansehen; Gastung als mögliche Folge statt als eigene Art. Regeln: `game-designer` |
+
+Eine Unterscheidung über ein Merkmal an `vogtei` („ohne Gericht“) wurde geprüft und nicht vorgeschlagen: Jedes System, das
+Gerichtseinkünfte einer Vogtei berechnet, müsste das Merkmal kennen, und Spieltexte sprächen von einer Vogtei, wo keine war.
+Zeitpunkt: Die Art ist additiv. Empfohlen ist sie **mit T20**, weil Arnsburg sie im Datensatz 1250 braucht (T22); T20 wartet
+aber nicht auf die Antwort. Ohne Zustimmung bleibt der Schirm über Arnsburg in `anmerkung`, nicht als `vogtei`.
+
+**EMPFEHLUNG (nicht entschieden): Vormundschaft** als Zustand des Hauses, nicht als Recht. Sie entsteht mit einem
+unmündigen Oberhaupt, endet mit dessen Mündigkeit und wird in der Regel nicht geteilt oder gehandelt; als Recht bräuchte sie
+Ausnahmen bei Anteil, Form und Erbgang. Denkbar ist ein Feld `Vormund` an `HausState`, in den Daten ein optionales Feld am
+Haus. Die Einkünfte, die der Lehnsherr bis zur Mündigkeit zieht, hängen am einzelnen Lehen und sind davon getrennt. Gehört zu
+T18 bzw. T28, nicht zu T20.
+
+**EMPFEHLUNG (nicht entschieden): Geldrente (Manngeld)** später als eigene Rechtsart: Bezug `haus` (der Zahler), wenn die
+Kammer zahlt, sonst `ort`. Sie braucht Betrag und Termin und hängt damit an den Pflichten und Forderungen (Frage 7, T25);
+sinnvoll ab etwa 1280. Additiv, nicht in T20.
+
+Judenschutz, Zoll- und Abgabenfreiheit und Öffnungsrecht brauchen nach dem `historiker` **keinen** Bezug `haus`, sondern `ort`
+oder `region`; als neue Rechtsarten sind sie additiv und hier nicht vorgeschlagen.
 
 Die Standesstufe 8 „Erbhofamt“ (GDD) kann sich auf ein Hofamt in Form `lehen` stützen; die Bedingung legt der
 `game-designer` fest.
@@ -340,7 +379,8 @@ Reichsministerialin: Die Rechtsstellung ist **persönlich**, nicht Eigenschaft d
 | 47 | ob `zensual` gebraucht wird | ein Wert mehr oder weniger; nachträglich additiv |
 | 42 | ob das Haus ein Feld `titel` bekommt | optionales Feld am Haus; additiv |
 | 40, 41 | Bedeutung von Stufe 9, Beschreibung der Stufen 1, 3, 8, 9 | keine Strukturänderung am Rechtsstand; siehe Restrisiko unten |
-| 44 | Grundhörigkeit an der Leihe statt an der Person (wird ausgearbeitet) | betrifft Pflichten an Rechten (Frage 7), nicht diesen Abschnitt |
+| 48 (erster Teil) | Startstand des Bauern, wieder offen | keine: ein Startwert, kein Format; beide Fälle brauchen nur Werte aus der Liste zu 43 |
+| 44 | entschieden (30.12.2026): Grundhörigkeit hängt an der Leihe, nicht an der Person | betrifft Pflichten an Rechten (Frage 7), nicht diesen Abschnitt |
 
 **Festlegung für den Schnitt von Format 2.** Der Rechtsstand wird, sobald er entschieden ist, **additiv** nachgezogen, ohne
 Format 3:
@@ -420,9 +460,11 @@ public readonly record struct Bruch
   zwei Titel (zwei `RechtState`). Seine Gesamtquote ist eine berechnete Größe.
 - *Grenze erreicht:* `Try…` liefert falsch, es wird **nie** gerundet und nie eine Ausnahme im Tick geworfen. Das aufrufende
   System führt die Teilung oder den Teilverkauf dann nicht aus. Was stattdessen gilt (etwa ungeteilter Übergang mit
-  Abfindung), ist eine Spielregel für T28 (Frage 50).
+  Abfindung), ist eine Spielregel für T28 (Frage 50: ungeteilter
+  Übergang an einen Erben mit Abfindung in Geld).
 - Die praktische Grenze ist nicht der Überlauf, sondern die **Zahl der Titel**: Fünf Teilungen unter je acht Erben machen
-  aus einem Recht 32.768 Titel. T28 braucht deshalb einen kleinsten zulässigen Anteil als Designwert (Frage 50).
+  aus einem Recht 32.768 Titel. T28 braucht deshalb einen kleinsten zulässigen Anteil als Designwert
+  (Frage 50, entschieden: 1/64 je Titel).
 
 **Summenprüfung ohne Rundung.** Summen über mehrere Titel werden exakt mit `System.Numerics.BigInteger` gebildet (Ganzzahl,
 deterministisch, kein Überlauf), nie als `Bruch`. Sie kommen nur beim Laden, in Tests, zu Ertragsterminen und bei seltenen
@@ -512,7 +554,7 @@ optionales Feld dazu (Abschnitt 6). Der `historiker` muss dafür später Werte e
 | Nr. | Inhalt | Agent | Startbar |
 |---|---|---|---|
 | a | Loader und Schemas Format 2 (Abschnitte 1–5, 8) mit D053/D056 (übernimmt T14), Migrationsskript, Umzug der Daten; `Bruch` im Kern, `RechtState.Anteil`, `stichjahr` im Spielstandkopf, `SaveFormat.Version` + 1 (ADR 0006, N10) | `sim-programmierer` | **ja** |
-| b | Daten nachziehen: `historischGestorben`, Reichstruchsess als `hofamt`, Schutzvogteien, soweit belegt | `historiker` | nach a |
+| b | Daten nachziehen: `historischGestorben`, Reichstruchsess als `hofamt`, Klostervogteien, soweit belegt (nicht über vogtfreie Klöster wie Arnsburg) | `historiker` | nach a |
 | c | Glossar-Grundtext, zunächst ohne `fuer: rechtsstand:*` | `historiker` | nach a |
 | d | englische Übersetzungen des Glossars | `ui-programmierer` | nach c |
 | e | Bezug, `amt` und Bruch für im Spiel entstandene Rechte; erloschene Titel | in T18 | ja |
@@ -525,9 +567,12 @@ Promille sie nicht mehr verlustfrei übernehmen.
 ## Nachtrag 30.12.2026 (Annahme, Antworten auf Fragen 25, 26, 29, 36)
 
 - Status und Abschnitt „Geltung“ ergänzt; Abschnitt 6 vom angenommenen Teil getrennt, `frei | unfrei` zurückgezogen.
-- Abschnitt 4: Tabelle der erlaubten Bezüge je Rechtsart, `vogtei` mit Bezug `haus`, D042 und W010 ergänzt. Ob weitere
-  Arten gemeint waren, ist Frage 52.
+- Abschnitt 4: Tabelle der erlaubten Bezüge je Rechtsart, `vogtei` mit Bezug `haus`, D042 und W010 ergänzt. Weitere
+  Arten: Frage 52.
 - Abschnitt 4, Frage 29: `kuechenmeister` als fünfter Wert von `amt`; Mehrfachbesetzung eines Hofamts ist W012 statt D053.
 - Abschnitt 8 (Anteile als Bruch) neu; die Umsetzung rückt von 8 nach 9 und ist neu geschnitten.
 - `rechtsstand` ist kein Pflichtfeld von Format 2 mehr; die im Entwurf vorgesehene Vorbelegung aus `dienstherr` durch das
   Migrationsskript entfällt.
+- Abschnitt 4 nach dem Befund zu Frage 52 (`docs/historie/aufstieg-und-hausrechte.md`): Fulda nur Formatbeispiel, keine Vogtei
+  über vogtfreie Klöster, Begründung zu den Gerichten berichtigt; `schirm`, Vormundschaft und Geldrente als Vorschlag bzw.
+  Empfehlung, nicht entschieden. Antworten auf die Fragen 44 und 50 nachgetragen.

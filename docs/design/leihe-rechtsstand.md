@@ -1,9 +1,10 @@
 # Leihe, Rechtsstand und Freilassung
 
-Stand: 30.12.2026 · Status: **Vorschlag, wartet auf Entscheidung des Menschen** (entschieden ist nur, was in Abschnitt 2 so
-gekennzeichnet ist) · Bezug: GDD „Spielerrolle“ (Startrollen), „Rechte, Pflichten, Stand und Ansehen“, „Familia“
-(Heirat, Nachfolge), „Wirtschaft und Arbeitskräfte“ (Pool, Schlüsselpersonen); offene Fragen 44, 45, 46, 48; berührt 7, 34,
-41, 43, 47 · Befunde: `docs/historie/grundhoerigkeit-hofaemter.md` (Abschnitte 3 und 4), `docs/historie/rechtsstand.md`
+Stand: 30.12.2026 · Status: **Leihe, Freilassung und ungleiche Ehen entschieden (Abschnitte 3 bis 9); Rechtsstand des
+Startbauern und Standesstufen Vorschlag (Abschnitt 10)** · Bezug: GDD „Spielerrolle“ (Startrollen), „Rechte, Pflichten,
+Stand und Ansehen“, „Familia“ (Heirat, Nachfolge), „Wirtschaft und Arbeitskräfte“ (Pool, Schlüsselpersonen); Fragen 41, 44,
+45, 46, 48; berührt 7, 34, 40, 43, 47 · Befunde: `docs/historie/grundhoerigkeit-hofaemter.md` (Abschnitte 3 und 4),
+`docs/historie/rechtsstand.md`, `docs/historie/aufstieg-und-hausrechte.md` (Abschnitt 1)
 
 ## 1. Ziel
 
@@ -18,12 +19,14 @@ die an einen **Herrn** (Unfreiheit). Das dient den Leitlinien so:
 
 | Punkt | Stand |
 |---|---|
-| Der Bauer startet **persönlich frei auf geliehenem Gut** (Frage 48) | entschieden 30.12.2026 |
+| Der Bauer startet auf geliehenem Hof; **ob persönlich frei oder als Eigenmann, ist wieder offen** (Frage 48, erster Teil) | Vorschlag, Abschnitt 10 |
+| Beschreibung der Stufen 1, 3, 8, 9 (Frage 41) | Vorschlag, Abschnitt 10.5 |
 | Der Rechtsstand steht an der Person, getrennt von der Standesstufe, mit `dienstherr` (Fragen 23, 24) | Richtung entschieden |
 | `ministerial` verliert nach 1300 **nicht** an Wirkung (Frage 46): Alle Regeln unten gelten 1250 bis 1400 unverändert | entschieden 30.12.2026 |
-| Grundhörigkeit am Hof statt an der Person (Frage 44) | Vorschlag, Abschnitte 3 und 4 |
-| Auslöser und Folgen der Freilassung (Frage 48, zweiter Teil) | Vorschlag, Abschnitt 5 |
-| Ungleiche Ehen (Frage 45) | Meinung und Vorschlag, Abschnitt 6 |
+| Grundhörigkeit am Hof statt an der Person (Frage 44): **Variante Hof** | entschieden 30.12.2026, Abschnitte 3 und 4 |
+| Auslöser und Folgen der Freilassung (Frage 48, zweiter Teil) | entschieden 30.12.2026, Abschnitt 5 |
+| Ungleiche Ehen (Frage 45), Regelpaket 6.2 | entschieden 30.12.2026, Abschnitt 6 |
+| Zahlen in Abschnitt 8 | Platzhalter, im Spieltest anpassbar |
 | Werteliste des Rechtsstands (Fragen 43, 47) | offen. Hier vorläufig `eigenmann`, `ministerial`, `frei`, `edelfrei` |
 | Woher Pflichten kommen (Frage 7, Varianten A/B/C) | offen, siehe 3.4 |
 
@@ -45,7 +48,7 @@ Eigenmann der Münzenberger. Beide bewirtschaften in Trais eine Hufe (30 Morgen)
 
 | Situation | Variante Hof | Variante Person | Was der Spieler merkt |
 |---|---|---|---|
-| **Start als Bauer** | Eckhard besitzt das Recht „Hufe in Trais, Erbleihe, Herr: Münzenberg“. Daran hängen 60 Pfennig zu Martini, 6 Tage Fuhren und ein Besthaupt. Er selbst ist frei | Eckhard trägt das Merkmal „hörig, Herr: Münzenberg“. Das widerspricht der Entscheidung „persönlich frei“ oder braucht einen Zusatz „hörig, aber frei“ | Hof: Das erste eigene Recht steht vom ersten Tag an im Pflichtenbuch, mit klarer Ursache |
+| **Start als Bauer** | Eckhard besitzt das Recht „Hufe in Trais, Erbleihe, Herr: Münzenberg“. Daran hängen 60 Pfennig zu Martini, 6 Tage Fuhren und ein Besthaupt. Er selbst ist frei | Eckhard trägt das Merkmal „hörig, Herr: Münzenberg“. Ein persönlich freier Bauer bräuchte einen Zusatz „hörig, aber frei“ | Hof: Das erste eigene Recht steht vom ersten Tag an im Pflichtenbuch, mit klarer Ursache |
 | **Heirat** | Eckhards Tochter heiratet ohne Erlaubnis. Gerlachs Tochter braucht die des Leibherrn (24 Pfennig), obwohl beide gleiche Höfe haben | Beide brauchen Erlaubnis, weil beide „hörig“ sind | Hof: Freiheit ist ein spürbarer Vorteil bei der Brautschau |
 | **Tod und Erbe** | Der Sohn übernimmt die Hufe zum selben Zins. Der **Grundherr** bekommt das Besthaupt (80 Pfennig), weil es auf dem Hof liegt. Bei Gerlach nimmt zusätzlich der **Leibherr** den Todfall (40 Pfennig) | Eine einzige Todesabgabe an den einen Herrn. Hält ein Sohn keinen Hof, erbt er das Merkmal trotzdem und schuldet Zins ohne Land, oder es braucht eine Ausnahme | Hof: Zwei Abgaben mit zwei Gründen. Eine lässt sich durch Freikauf loswerden, die andere nur mit dem Hof |
 | **Wegzug** | Eckhard gibt die Hufe zu Martini zurück und schuldet nichts mehr. Gerlach schuldet nach dem Wegzug weiter Leibzins und kann zurückgefordert werden | Beide müssen freikommen oder fliehen. Die Pflicht wandert mit | Hof: Ein neuer Ort ist für den freien Bauern eine echte Option, etwa ein besserer Hof bei einem anderen Herrn |
@@ -67,8 +70,9 @@ Grundherr und Leibherr derselbe, fallen bei ihm beide an.
 | Umfang im Kern | neue Rechtsart, Leiheform und je Ort eine Hufenzählung | kein neues Recht, dafür viele Personen |
 | Passt zu `pflichten-mahnwesen.md` | ja: Eine Pflicht hängt schon heute an einem `recht`; am Ende steht die Abmeierung | nein: Ohne Recht gibt es nichts zu entziehen (3.3.4 dort) |
 
-**Empfehlung: Variante Hof.** Der Preis ist ein zweiter Begriff. Den erklärt der Ratgeber beim ersten Zins: „Du schuldest
-das, weil du diesen Hof hast. Dir selbst befiehlt niemand.“
+**Entschieden am 30.12.2026: Variante Hof.** Der Preis ist ein zweiter Begriff. Den erklärt der Ratgeber beim ersten Zins:
+„Du schuldest das, weil du diesen Hof hast.“ Einem Eigenmann sagt er beim ersten Leibzins: „Und das, weil du sein Mann
+bist.“
 
 ### 3.4 Verhältnis zu Frage 7 (nicht entschieden)
 
@@ -85,7 +89,7 @@ Die Tabelle 4.1 ist für B und C nötig, bei A nur für neu vergebene Leihen. Zu
 bei: Persönliche Lasten (Leibzins, Todfall, Heiratsabgabe) sind Pflichten **ohne Recht** und lassen sich aus Rechtsstand und
 Dienstherr ableiten.
 
-## 4. Regeln zur Leihe (bei Variante Hof)
+## 4. Regeln zur Leihe
 
 ### 4.1 Die Leihe als Recht
 
@@ -100,7 +104,8 @@ Dienstherr ableiten.
    | `zeitleihe` (2) | 12 Spieljahre, höchstens auf Lebenszeit | 12 Scheffel, bei Neuvergabe neu festgelegt | keiner | nein |
 
 3. **Start des Bauern:** eine Leihe über 1 Hufe in Trais, Form `erbleihe`, Herr = Inhaber der Grundherrschaft Trais.
-   Rechtsstand aller Personen des Haushalts: `frei`, ohne Dienstherr.
+   Das gilt für jede Startvariante. Der Rechtsstand des Haushalts ist offen (Abschnitt 10): entweder `frei` ohne Dienstherr
+   oder `eigenmann` mit Dienstherr Münzenberg.
 4. Die Pflichten einer Leihe laufen durch die Stufenleiter in `pflichten-mahnwesen.md`. Der Entzug heißt hier Abmeierung.
 
 ### 4.2 Was mit einer Leihe geschieht
@@ -145,14 +150,15 @@ stateDiagram-v2
 
 ## 5. Frage 48: Freilassung
 
-### 5.1 Wen betrifft das, wenn der Startbauer frei ist?
+### 5.1 Wen betrifft das?
 
-Trotzdem viele: den Startministerialen und seine Kinder, unfreie Ehepartner, Verwalter und Schlüsselpersonen des Spielers und
-später seine eigenen Leute. Für den Bauern ist Freilassung vor allem ein Thema der **Heirat**.
+Den Startministerialen und seine Kinder, unfreie Ehepartner, Verwalter und Schlüsselpersonen des Spielers und später seine
+eigenen Leute. Einen Startbauern, der Eigenmann ist, betrifft Freilassung vom ersten Tag an, einen freien vor allem bei der
+**Heirat**.
 
 ### 5.2 Auslöser: Handlung und Ereignis
 
-**Vorschlag: beides, mit klarer Rollenverteilung.** Die Handlung ist immer möglich. Ereignisse schaffen günstige
+**Entschieden am 30.12.2026: beides, mit klarer Rollenverteilung.** Die Handlung ist immer möglich. Ereignisse schaffen günstige
 Gelegenheiten, lassen aber nie ohne Zustimmung jemanden frei. Nur Handlung wäre planbar, aber ohne Anlass. Nur Ereignis machte
 die Freiheit der Blutlinie zur Glückssache.
 
@@ -204,7 +210,7 @@ stateDiagram-v2
 
 ## 6. Frage 45: Ungleiche Ehen
 
-### 6.1 Meinung aus Spielsicht
+### 6.1 Begründung aus Spielsicht
 
 **Herrenverträge als Normalfall: ja, aber nur für Ehen zwischen Unfreien zweier verschiedener Herren.** Der Einwand des
 `historiker` trifft zu und hilft dem Spiel:
@@ -218,7 +224,7 @@ stateDiagram-v2
 - **Lücke im Rückfall:** „Ärgere Hand“ sagt, **welchen Stand** ein Kind hat, aber nicht, **wem** es gehört, wenn beide Eltern
   gleich unfrei sind. Dafür braucht es eine zweite Regel (Regel 3 unten).
 
-### 6.2 Vorschlag für die Regeln
+### 6.2 Regeln (entschieden am 30.12.2026)
 
 1. Reihenfolge der Stände für den Vergleich, vom schlechteren zum besseren: `eigenmann`, `ministerial`, `frei`, `edelfrei`.
 2. Beim Eheschluss gilt:
@@ -288,8 +294,10 @@ Alle Werte sind Platzhalter und in `werte.md` eingetragen.
 
 ## 9. Akzeptanzkriterien
 
-1. **Start Bauer:** Alle Personen des Haushalts sind `frei` ohne Dienstherr. Der Haushalt hält genau eine Erbleihe über
-   1 Hufe. Es gibt keine Pflicht mit Grund Person. Der Zins zu Martini beträgt 60 Pfennig.
+1. **Start Bauer:** Der Haushalt hält genau eine Erbleihe über 1 Hufe, der Hofzins zu Martini beträgt 60 Pfennig. Diese
+   Prüfung ist verbindlich. Der Rechtsstand wird erst nach der Entscheidung zu Abschnitt 10 geprüft: bei `frei` kein
+   Dienstherr und keine Pflicht mit Grund Person, bei `eigenmann` Dienstherr Münzenberg und genau ein Leibzins von
+   6 Pfennig je Jahr für den Haushalt.
 2. **Erbe:** Stirbt das Oberhaupt bei Erbleihe, hält der Erbe dieselbe Leihe mit gleichem Zins. Es entsteht genau eine
    Besthaupt-Forderung an den Grundherrn und bei einem freien Toten kein Todfall. Bei einem Eigenmann entsteht zusätzlich
    genau eine Todfall-Forderung an seinen Dienstherrn.
@@ -309,16 +317,117 @@ Alle Werte sind Platzhalter und in `werte.md` eingetragen.
 11. **Determinismus:** Gleicher Seed und gleiche Befehle ergeben dieselbe Prüfsumme. Speichern und Laden während eines offenen
     Angebots ändert den Verlauf nicht.
 
-## 10. Offene Fragen
+## 10. Frage 41: Start des Bauern und Beschreibung der Stufen (Vorschlag, wartet auf Entscheidung)
 
-1. **Frage 44:** Variante Hof annehmen? (Empfehlung: ja)
-2. **Frage 48:** Handlung plus Gelegenheiten als Auslöser annehmen? (Empfehlung: ja)
-3. **Frage 45:** Regelpaket 6.2 annehmen, einschließlich „bei gleichem Stand folgt das Kind dem Herrn der Mutter“?
-4. **Aufstieg des freien Bauern (gehört zu Frage 41):** Stufe 3 des GDD heißt „Dienstmann: rechtlich unfrei“. Der jetzt freie
-   Startbauer müsste sich dafür in die Unfreiheit ergeben, historisch möglich, oder Stufe 3 wird ohne Rechtsstand
-   beschrieben. Das sollte vor der Ausarbeitung des Bauernwegs entschieden sein.
-5. **Persönliche Lasten im Mahnwesen (gehört zu Frage 34):** Leibzins hängt an keinem Recht. Nach heutiger Regel endete die
+### 10.1 Warum die Frage wieder offen ist
+
+Der `historiker` hat seine Empfehlung geändert. Urkunden aus der Nachbarschaft von Trais (1275, 1287, 1297) zeigen Leute mit
+Hof, die persönlich einem Herrn gehörten. Freie Bauern sind möglich, dort aber nicht bezeugt. Der Vorsprung für den Eigenmann
+ist klein. Außerdem verlangt das GDD auf Stufe 3 Unfreiheit, was zu einem freien Bauern nicht passt.
+
+Ein wichtiger Befund für beide Varianten: Dienen durfte auch ein Freier. Unfrei sein musste nur, wer **Ministeriale** werden
+wollte. Ein belegter Aufstieg einer Wetterauer Bauernfamilie in die Ritterschaft fehlt. Der Bauernweg bleibt also `ergaenzt`
+und soll sich als Ausnahme anfühlen.
+
+### 10.2 Vergleich aus Spielsicht
+
+| | A: freier Bauer | B: Eigenmann der Münzenberger | C: Spieler wählt A oder B |
+|---|---|---|---|
+| Erstes Spieljahr | eine Bindung (Hof), leicht zu erklären | zwei Bindungen (Hof und Person), mehr zu erklären | je nach Wahl |
+| Frühes Ziel | fehlt fast: Der Bauer ist schon frei | greifbar: Tochter verheiraten, Loskauf, oder gerade unfrei bleiben und dienen | beide |
+| Nutzen der Regeln aus Abschnitt 5 und 6 | erst bei Heirat mit Unfreien | ab der ersten Generation | beide |
+| Abstand zum Ministerialenstart | groß | kleiner: beide unfrei, aber zwei Stufen Abstand | groß bis klein |
+| Stärke | Bewegung, freie Heirat | Nähe zum Herrn, kürzerer Weg in den Dienst | Wiederspielwert |
+| Historisch in Trais | möglich | etwas wahrscheinlicher | gibt die offene Lage ehrlich wieder |
+
+### 10.3 Der Weg über die Stufen 1 bis 4
+
+| Stufe | A: freier Bauer | B: Eigenmann |
+|---|---|---|
+| 1 Bauer | Hofzins, Fuhren, Besthaupt. Startgunst des Herrn 0 | dasselbe, dazu Leibzins, Heiratserlaubnis, Todfall. Startgunst des Herrn +100 |
+| 2 Meier, Schultheiß, Dorfvogt | Vertrauen des Grund- oder Ortsherrn erarbeiten | gleich, durch die Startgunst etwas früher: Herren setzten bevorzugt eigene Leute ein |
+| 3 Dienst | **zwei Wege.** *Ergebung:* ab Gunst 200, wird `ministerial` und bekommt Dienstgut. *Freier Dienst:* ab Gunst 400 und mit eigener Ausrüstung (480 Pfennig), bleibt `frei` und bekommt ein Lehen | **Aufnahme:** ab Gunst 200 hebt ihn der Herr in die Dienstmannschaft: vom `eigenmann` zum `ministerial`. Wer sich vorher freikauft, geht den Weg von A |
+| 4 Edelknecht, Ritter | frühestens die Generation **nach** der Aufnahme in den Dienst, wenn das Kind als Knappe erzogen wurde | ebenso |
+
+Regeln dazu:
+
+1. Ergebung und Aufnahme gelten je Person. Der Spieler entscheidet, welche lebenden Kinder mitgehen. Später geborene folgen
+   Regel 6.2. Eine Rückkehr in die Freiheit kostet die Loskaufsumme für Ministerialen (4.800 Pfennig). Das Spiel zeigt das
+   **vor** der Zustimmung.
+2. Die Generation Wartezeit vor Stufe 4 passt zum GDD („braucht eine Generation länger“). Streng nach Lehnrecht wären es zwei,
+   weil erst der Enkel als ritterbürtig galt. Eine genügt: authentisch, nicht dokumentarisch.
+3. Der Startministeriale beginnt auf Stufe 3 und gilt als ritterbürtig. Für ihn entfällt die Wartezeit.
+4. Die Ausnahme in `pflichten-mahnwesen.md` 3.3.10 („Bauer ohne Anspruch auf Folge“) meint Häuser der Stufen 1 und 2, nicht
+   aufgestiegene Bauern ab Stufe 3.
+
+### 10.4 Aufwand und Empfehlung
+
+- **Prototyp:** Für alle drei Varianten ist nichts zu ändern. Er kennt noch keinen Rechtsstand und rechnet nur mit dem Hofzins
+  von 60 Pfennig, der überall gleich ist. Die Entscheidung hält also kein laufendes Ticket auf.
+- **Erste Version:** B braucht den Rechtsstand an der Person (Frage 43) und die persönlichen Lasten (Frage 34). Beides
+  verlangt der Ministerialenstart zum großen Teil ohnehin. A ist danach B ohne diese Lasten, dazu die Wege Ergebung und freier
+  Dienst. C kostet zusätzlich eine Auswahl beim Start und das Ausbalancieren von zwei Bauernstarts.
+
+**Empfehlung: C, der Spieler wählt, mit B als vorausgewählter Rolle. Gebaut wird zuerst B, dann A.** Der Unterschied zwischen
+beiden Bauern ist genau das, was die Regeln dieses Dokuments zeigen wollen: weniger Lasten oder mehr Nähe zum Herrn. Reicht die
+Zeit nur für eine Rolle, dann B.
+
+**Stärkstes Gegenargument:** Die Wahl kommt, bevor ein neuer Spieler ihren Sinn verstehen kann, und verdoppelt den
+Testaufwand für einen Start, den das GDD gar nicht als Einstieg empfiehlt. Wer das höher gewichtet, sollte nur B bauen. Dagegen
+hilft teilweise, dass die Wahl aus zwei Sätzen besteht: „Frei: weniger Abgaben, freie Heirat, längerer Weg in den Dienst“ und
+„Mann der Münzenberger: mehr Abgaben, Heirat mit Erlaubnis, kürzerer Weg in den Dienst“.
+
+### 10.5 Text der Stufen 1, 3, 8, 9
+
+Die Stufe beschreibt nur noch, was ein Haus **hat und tut**. Ob jemand frei ist, steht im Rechtsstand.
+
+| Stufe | Vorschlag für das GDD |
+|---|---|
+| 1 | Bauer auf eigenem oder geliehenem Hof |
+| 3 | Dienst- oder Lehnsmann: dient einem Herrn zu Pferd oder in der Verwaltung und hält dafür Dienstgut oder Lehen. Ist er Ministerialer, braucht er für die Heirat die Erlaubnis seines Herrn |
+| 8 | Herr mit Erbhofamt **oder** Ehen mit edelfreien und gräflichen Häusern |
+| 9 | Graf oder Edelherr: vom König und den Standesgenossen anerkannter Hochadel (Sieg). Verlangt Rechtsstand `edelfrei`, Ehen mit edelfreien oder gräflichen Häusern und eine königliche Erhebung oder ein Erbhofamt |
+
+### 10.6 Was der Mensch dabei wissen muss
+
+1. **Das „oder“ in Stufe 8 macht sie leichter.** Heute verlangt das GDD beides. Mit „oder“ genügt eine gute Heirat oder ein
+   Hofamt. Dafür sprechen Hanau und Eppstein, deren Rang nicht am Hofamt hing. Für das „und“ spricht nur, dass die Stufe dann
+   ein größerer Schritt vor dem Ziel ist. Empfehlung: „oder“.
+2. **Dann muss Stufe 9 beides verlangen.** Sonst stünden Hanau und Eppstein womöglich schon 1250 am Ziel, denn sie sind edelfrei
+   und heiraten in ihren Kreisen. Auch die in Frage 40 genannte Kurzform „Stufe 7 oder 8 und `edelfrei`“ hätte diese Folge.
+   Der Text oben verhindert das und hält sich an die Siegbedingung des GDD (Erhebung oder Erbamt, **sowie** Konnubium).
+3. **Der Sieg führt für den Spieler immer über den König.** Weil Stufe 9 `edelfrei` verlangt und niemand außer dem König
+   Edelfreiheit verleiht, genügt ein Erbhofamt allein nicht mehr. Der König ist laut GDD aber Kulisse. Es braucht also einen
+   spielbaren Weg zur Erhebung, etwa über Hoftag und Landvogt, bei dem ein Erbhofamt die Chancen verbessert. Das ist noch
+   nicht ausgearbeitet.
+4. **Frage 40 wird damit mitentschieden:** Der Text setzt Lesart A voraus (Stufe rein herrschaftlich, Rechtsstand getrennt).
+   Bei Lesart B müsste Stufe 9 neu formuliert werden.
+5. **Daten:** Mit dem „oder“ könnten edelfreie Häuser 1250 auf Stufe 8 statt 7 gehören. Das prüft der `historiker` je Haus. Die
+   Werte der Aufzählung `Stand` (`bauer`, `dienstmann`, `erbhofamt`, `graf`) können bleiben, es ändert sich nur der angezeigte Text.
+
+### 10.7 Designwerte und Prüfung (nur bei Annahme)
+
+| Wert | Größe | Begründung |
+|---|---|---|
+| Startgunst des Herrn, Eigenmann / freier Bauer | +100 / 0 Gunstpunkte | gleicht die Mehrlast aus; entspricht 20 Jahren pünktlicher Zahlung |
+| Gunst für Aufnahme oder Ergebung / freien Dienst | 200 / 400 Gunstpunkte | allein durch Zinszahlen kaum erreichbar, die Gunst muss aus dem Amt der Stufe 2 kommen |
+| Ausrüstung für freien Dienst | 480 Pfennig | zwei Pfund für Pferd und Waffen; acht Jahre Hofzins |
+
+Akzeptanzkriterien: (a) Beide Startvarianten haben dieselbe Leihe und unterscheiden sich nur in Rechtsstand, Dienstherr,
+persönlichen Lasten und Startgunst. (b) Ein freier Bauer erreicht Stufe 3 auf beiden Wegen; nach Ergebung ist er
+`ministerial`, nach freiem Dienst `frei`. (c) Das Oberhaupt, das aus Stufe 2 aufsteigt, kann selbst nicht Stufe 4 erreichen,
+sein als Knappe erzogener Nachfolger schon. (d) Ein Haus ohne `edelfrei` erreicht Stufe 9 nie. (e) Kein Haus steht beim Start
+1250 auf Stufe 9.
+
+## 11. Offene Fragen
+
+1. **Frage 41 mit Frage 48, erster Teil:** Spieler wählt, Eigenmann vorausgewählt? (Empfehlung: ja)
+2. **Stufentexte 1, 3, 8, 9** mit „oder“ in Stufe 8 und den drei Bedingungen in Stufe 9? (Empfehlung: ja, damit auch Frage 40
+   Lesart A)
+3. **Königliche Erhebung als spielbarer Weg:** eigene Spezifikation, sobald 1 und 2 entschieden sind.
+4. **Persönliche Lasten im Mahnwesen (gehört zu Frage 34):** Leibzins hängt an keinem Recht. Nach heutiger Regel endete die
    Leiter bei „Fehde oder Erlass“, was gegen einen Eigenmann nicht passt. Vorschlag: Pfändung statt Fehde.
-6. **An `sim-architekt`:** Rechtsart und Felder der Leihe, Hufenzählung je Grundherrschaft, Grund einer Pflicht (Recht oder
+5. **An `sim-architekt`:** Rechtsart und Felder der Leihe, Hufenzählung je Grundherrschaft, Grund einer Pflicht (Recht oder
    Person) in `PflichtState`.
-7. **An `historiker`:** Durfte eine Erbleihe in der Wetterau geteilt werden, und brauchte das den Grundherrn (Regel 4.2.7)?
+6. **An `historiker` (Frage 53):** Durfte eine Erbleihe in der Wetterau geteilt werden, und brauchte das den Grundherrn
+   (Regel 7 in Abschnitt 4.2)?

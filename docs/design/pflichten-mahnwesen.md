@@ -1,6 +1,6 @@
 # Pflichten, Mahnwesen, Verweigern und Aushandeln
 
-Stand: 30.12.2026 (Fragen 30, 32, 33, 36 eingearbeitet; 31 als Vorschlag) · Status: designed (T25 bis T27) · Bezug: GDD „Rechte, Pflichten, Stand und Ansehen“ (Pflichten,
+Stand: 30.12.2026 (Fragen 30, 31, 32, 33, 36 entschieden und eingearbeitet) · Status: designed (T25 bis T27) · Bezug: GDD „Rechte, Pflichten, Stand und Ansehen“ (Pflichten,
 Stufenleiter), „Zeit, Karten und Darstellung“ (Anwesenheit), „Familia“ (Verwalter, Frauen als Oberhaupt), „Kampf und
 Fehde“ (Fehdeverfahren); Antwort des Menschen auf offene Frage 3 (13.12.2026). Ersetzt das Prototyp-Mahnwesen aus T01
 (`Simulation.Zinstermin`, `Simulation.Mahnwesen`, `Mahnstufe`, `MahnWerte`).
@@ -124,7 +124,7 @@ Lehnsentzug → Fehde zur Durchsetzung**. Vorschlag für die GDD-Formulierung in
    Zeit (das Oberhaupt an zwei Orten, dieselben Männer in zwei Aufgeboten), erfüllt der Schuldner höchstens eine. Die
    andere bekommt `entschuldigt` = wahr: ihr Gunstverlust Verweigerung entfällt und die Stufenverluste halbieren sich
    (abgerundet). Die Leiter läuft trotzdem.
-10. **Heimfall und Afterlehen (Vorschlag, Frage 31 ist vom Menschen noch nicht beantwortet):** Fällt ein Recht nach 6. oder
+10. **Heimfall und Afterlehen (entschieden 30.12.2026, Frage 31):** Fällt ein Recht nach 6. oder
     7. an den Gläubiger, erlöschen Afterlehen daran nicht. Befund: Der Mann hat Anspruch auf Belehnung durch den Oberherrn
     zu gleichen Bedingungen, muss sie aber binnen sechs Wochen und einem Jahr selbst erbitten (Sachsenspiegel, Lehnrecht
     25; für die Wetterau `ergaenzt`; `docs/historie/grundhoerigkeit-hofaemter.md`, Abschnitt 2). Daraus:
@@ -133,7 +133,7 @@ Lehnsentzug → Fehde zur Durchsetzung**. Vorschlag für die GDD-Formulierung in
     - Der Mann bittet um Belehnung: Oberhaupt vor Ort (3.4.1) oder Gesandter (3.4.8). Kein Wurf: Der Oberherr belehnt zu
       gleichen Bedingungen. KI-Häuser bitten am ersten möglichen Tag.
     - Ohne Bitte bis Fristende fällt das Afterlehen an den Oberherrn heim.
-    - Ausnahme: Hält ein Bauer, Bürger, Geistlicher oder eine Frau ohne Lehnsträger das Afterlehen, besteht kein Anspruch.
+    - Ausnahme (Ausarbeitung nach dem Befund): Hält ein Bauer, Bürger, Geistlicher oder eine Frau ohne Lehnsträger das Afterlehen, besteht kein Anspruch.
       Der Oberherr entscheidet frei; die KI belehnt bei Gunst ≥ Stundungsschwelle `nach_recht`.
     - Delegationen des Schuldners an diesen Afterlehnsnehmer (3.5) erlöschen sofort.
 11. **Reihenfolge im Tick:** (1) neue Forderungen aus Terminen, (2) Leistungen des Schuldners nach Befehlen, dann nach
@@ -206,7 +206,7 @@ Zustandswerte `ForderungZustand`: `Offen` 1, `Gestundet` 2, `Mahnung` 3, `Busse`
    Fehlschlag, sonst ändert sich nichts.
 7. Ein Verwalter verhandelt nicht selbst, mit einer Ausnahme: Unter Leitlinie `vorrat_schonen` bittet er einmal je
    Forderung um Stundung, mit Abschlag Verwalter auf die Chance und seiner eigenen Fähigkeit `Verhandlung`.
-8. **Gesandter** (Grundsatz entschieden, Frage 33; Ausgestaltung und Abschlag sind Vorschlag):
+8. **Gesandter** (entschieden 30.12.2026, Frage 33):
    - Das Oberhaupt schickt eine erwachsene Person der Familia oder seines Gefolges mit **einem** Auftrag: Forderung,
      Variante, bei Ablösung die Zielart. Bis zum Figurenmodell ist der Gesandte namenlos mit Verhandlung 5.
    - Er reist zum Leistungsort. Die Fristen der Forderung laufen weiter. Bei Ankunft wird sofort gewürfelt, mit seiner eigenen
@@ -320,7 +320,7 @@ danach weichen Nachzahlungen vom Prototyp ab.
   `entschuldigt`, `wartetAufGlaeubiger`, `stundungen`, `versuche`, `anweisung` (keine, leisten, verweigern, herausgeben)
   mit `anweisungAb` (Tick, Botenlaufzeit); für den Gesandten `gesandter` (Person oder 0), `gesandterVariante`,
   `gesandterZielart`, `gesandterAnkunft` (Tick, 0 = keiner unterwegs).
-- Je Haus und Leitlinie eine ausstehende Änderung mit Wirkungstick. Bei Vorschlag 3.3.10 je Afterlehen `folgefristEnde`.
+- Je Haus und Leitlinie eine ausstehende Änderung mit Wirkungstick. Je Afterlehen `folgefristEnde` (3.3.10).
 - Alle Felder in `Write`/`Read` (ADR 0006). Verweise auf Haus, Recht, Ort über `Ref`; Pflicht- und Forderungs-Ids sind
   Laufnummern des Zustands, keine Inhalts-Ids (wie Fehdenummer, Frage 21).
 
@@ -332,7 +332,7 @@ danach weichen Nachzahlungen vom Prototyp ab.
 | `VerweigernCommand` | Forderung | Spieler ist Schuldner; Zustand ≤ Drohung | Anweisung „verweigern“, 3.3.8 |
 | `AushandelnCommand` | Forderung, Variante, bei Ablösung Zielart | vor Ort (3.4.1); Variante im Zustand erlaubt; Versuch noch frei | Wurf bzw. Anfrage an Spieler-Gläubiger, 3.4 |
 | `GesandterSendenCommand` | Forderung, Variante, bei Ablösung Zielart, Person (oder 0) | Variante im Zustand erlaubt, nicht `Entzogen`; Versuch noch frei; kein Gesandter zu dieser Forderung unterwegs | Reise, dann Wurf bzw. Anfrage, 3.4.8 |
-| `BelehnungErbittenCommand` | Afterlehen in der Folgefrist, Person (oder 0 = Oberhaupt) | vor Ort oder Gesandter | Belehnung durch den Oberherrn, 3.3.10 (Vorschlag, Frage 31) |
+| `BelehnungErbittenCommand` | Afterlehen in der Folgefrist, Person (oder 0 = Oberhaupt) | vor Ort oder Gesandter | Belehnung durch den Oberherrn, 3.3.10 |
 | `HerausgebenCommand` | Forderung | Zustand `Entzogen` | Ergebnis `Heimgefallen` |
 | `SetzeLeitlinieCommand` | Rolle (Schuldner/Gläubiger), Leitlinie, Gläubiger oder 0 (= allgemein) | – | ändert die Leitlinie; Ausnahme je Gläubiger, 0 setzt die allgemeine |
 | `DelegierenCommand` | Pflicht, Haus B, Recht R', Anteil (Bruch) | 3.5.2 | erzeugt P', 3.5.3 und 3.5.5 |
@@ -389,7 +389,7 @@ Alle Werte sind Platzhalter und stehen in `werte.md`. Ganzzahlig; Promille-Rechn
 | Vorlauf Delegation | 14 | Spieltage | Zeit zum Nachbeschaffen |
 | Botenlaufzeit Anweisung, Reisezeit Gesandter | 0 | Spieltage | bis zum Reisesystem |
 | Botenlaufzeit mit Reisesystem | Entfernung / 40 km, aufgerundet, mindestens 1 | Spieltage | Vorschlag: Tagesstrecke eines Reiters |
-| Folgefrist Afterlehen | 407 | Spieltage | sechs Wochen und ein Jahr (42 + 365), Vorschlag zu Frage 31 |
+| Folgefrist Afterlehen | 407 | Spieltage | sechs Wochen und ein Jahr (42 + 365), Frage 31 |
 | Rücklage `vorrat_schonen` | 120 | Pfennig | Platzhalter |
 | Wintervorrat `vorrat_schonen` | Köpfe × 11 | Scheffel | Verbrauch von Martini bis Michaelis (≈ 322 Tage, 1 Scheffel je Kopf und 30 Tage) |
 
@@ -449,8 +449,7 @@ Alle Werte sind Platzhalter und stehen in `werte.md`. Ganzzahlig; Promille-Rechn
 11. **Delegation, Grenzen:** Delegieren von `Erscheinen`, an ein Haus ohne Recht mit Herr = A, mit Summe der Anteile
     über 1 oder mit Menge 0 wird abgelehnt. Dreimal 1/3 ist erlaubt. Der Termin von P' liegt 14 Tage vor dem von P, auch über den Jahreswechsel.
 12. **Heimfall:** `HerausgebenCommand` in `Entzogen` macht den Gläubiger zum Inhaber des Rechts; Afterlehen daran haben
-    danach den Gläubiger als Herrn; Delegationen an diese Afterlehnsnehmer sind gelöscht. Nur bei Annahme von Vorschlag
-    3.3.10: Mit Bitte binnen 407 Spieltagen bleibt das Afterlehen, ohne Bitte fällt es am Fristende heim.
+    danach den Gläubiger als Herrn; Delegationen an diese Afterlehnsnehmer sind gelöscht. Mit Bitte binnen 407 Spieltagen bleibt das Afterlehen, ohne Bitte fällt es am Fristende heim.
 13. **Spieler als Gläubiger:** Unter `nach_recht` entzieht der Verwalter des Spielers nie ohne `GlaeubigerEntscheidenCommand`;
     ohne Antwort bleibt die Forderung nach der Entscheidungsfrist in `Drohung`. Fehde entsteht nie ohne Befehl.
 14. **Determinismus:** Zwei Läufe mit gleichem Seed und gleichen Befehlen liefern dieselbe Prüfsumme; Speichern und Laden
@@ -480,11 +479,12 @@ Alle Werte sind Platzhalter und stehen in `werte.md`. Ganzzahlig; Promille-Rechn
 ## 9. Offene Fragen
 
 1. **Haftung bei Delegation** (Frage 30): beantwortet am 30.12.2026, der Delegierende haftet (3.5.4).
-2. **Afterlehen nach Entzug des Oberlehens** (Frage 31): historischer Befund liegt vor, Vorschlag in 3.3.10. **Der Mensch
-   muss noch entscheiden:** mit Bitte und Frist (Vorschlag) oder vereinfacht ohne beides?
-3. **Anweisungen aus der Ferne** (Frage 32): beantwortet am 30.12.2026, über Boten (3.6.3).
-4. **Gesandter** (Frage 33): beantwortet am 30.12.2026, ja. Zu bestätigen sind Abschlag 150 Promille, der verbrauchte
-   Versuch und die Ausnahme bei `Entzogen` (3.4.8).
+2. **Afterlehen nach Entzug des Oberlehens** (Frage 31): beantwortet am 30.12.2026, sie bleiben bestehen,
+   mit Bitte und Frist (3.3.10).
+3. **Anweisungen aus der Ferne** (Frage 32): beantwortet am 30.12.2026, über Boten (3.6.3). Noch zu
+   bestätigen: Auch Änderungen der Leitlinien reisen per Bote (Vorschlag).
+4. **Gesandter** (Frage 33): beantwortet am 30.12.2026, ja, mit Abschlag 150 Promille, verbrauchtem Versuch und Ausnahme
+   bei `Entzogen` (3.4.8).
 5. **Pflichten ohne Recht** (Rentenkauf, Kredit, Vertrag): Bleibt es nach dem Urteil bei „Fehde oder Erlass“, oder gibt
    es eine Pfändung (Einlager, Pfandnahme)? (`historiker`: Einlager im 13. Jh.)
 6. **Gemeinherrschaft als Gläubiger:** Wer mahnt, wenn ein Dorf sechs Mitherren hat? Vorschlag: der Mitherr mit dem

@@ -33,7 +33,7 @@ Spielwerte, die keine Quellenwerte sind. Jede Zeile nennt Einheit, Begründung u
 | Chancengrenzen | 50 bis 950 Promille | Platzhalter | nie sicher, nie aussichtslos | – (nicht umgesetzt) |
 | Missernte-Zuschlag (Minderung) | 300 Promille | Platzhalter | | – (nicht umgesetzt) |
 | Abschlag Verwalter (Stundungsbitte) | 200 Promille | Platzhalter | Anwesenheit zählt | – (nicht umgesetzt) |
-| Abschlag Gesandter | 150 Promille | Vorschlag (`pflichten-mahnwesen.md` 3.4.8) | schlechter als das Oberhaupt, besser als die Bitte des Verwalters | – (nicht umgesetzt) |
+| Abschlag Gesandter | 150 Promille | entschieden 30.12.2026, Frage 33 (`pflichten-mahnwesen.md` 3.4.8) | schlechter als das Oberhaupt, besser als die Bitte des Verwalters | – (nicht umgesetzt) |
 | Gunstskala | −1000 bis +1000 Gunstpunkte, Start 0 | Platzhalter | bis zur Spezifikation Beziehungen | – (nicht umgesetzt) |
 | Gunstverlust Mahnung / Buße / Klage / Drohung / Entzug | 20 / 50 / 100 / 150 / 300 Gunstpunkte | Platzhalter | wachsend mit der Stufe | – (nicht umgesetzt) |
 | Gunstverlust Verweigerung (einmalig) | 100 Gunstpunkte | Platzhalter | bewusstes Verweigern wiegt schwerer als Unvermögen; bei Pflichtkollision entfällt er | – (nicht umgesetzt) |
@@ -46,31 +46,34 @@ Spielwerte, die keine Quellenwerte sind. Jede Zeile nennt Einheit, Begründung u
 | Vorlauf Delegation | 14 Spieltage | Platzhalter | Zeit zum Nachbeschaffen vor dem Termin des Oberherrn | – (nicht umgesetzt) |
 | Botenlaufzeit Anweisung, Reisezeit Gesandter | 0 Spieltage | Platzhalter | bis zum Reisesystem | – (nicht umgesetzt) |
 | Botenlaufzeit mit Reisesystem | Entfernung / 40 km in Spieltagen, aufgerundet, mindestens 1 | Vorschlag (`pflichten-mahnwesen.md`) | Tagesstrecke eines Reiters | – (nicht umgesetzt) |
-| Folgefrist Afterlehen (Bitte um Belehnung beim Oberherrn) | 407 Spieltage | Vorschlag zu Frage 31 (`pflichten-mahnwesen.md` 3.3.10) | sechs Wochen und ein Jahr (42 + 365) | – (nicht umgesetzt) |
+| Folgefrist Afterlehen (Bitte um Belehnung beim Oberherrn) | 407 Spieltage | entschieden 30.12.2026, Frage 31 (`pflichten-mahnwesen.md` 3.3.10) | sechs Wochen und ein Jahr (42 + 365) | – (nicht umgesetzt) |
 | Rücklage / Wintervorrat (`vorrat_schonen`) | 120 Pfennig / Köpfe × 11 Scheffel | Platzhalter | Verbrauch Martini bis Michaelis | – (nicht umgesetzt) |
 | Kaufpreisfaktor Anteile | 15 Jahreserträge | Vorschlag (`erbfolge-ki-anforderungen.md`) | Rentenkauf-Größenordnung, prüfen | – (nicht umgesetzt) |
-| Kleinster Anteil je Titel | 1/64 der ganzen Sache | Vorschlag (`erbfolge-ki-anforderungen.md`, Abschnitt 9) | höchstens 64 Titel je Recht; 1/6 bleibt zweimal durch drei teilbar | – (nicht umgesetzt) |
-| Leistungsfrist Abfindung bei ungeteiltem Erbe | 365 Spieltage | Vorschlag (`erbfolge-ki-anforderungen.md`, Abschnitt 9) | ein Jahresertrag Zeit zum Ansparen | – (nicht umgesetzt) |
-| Zins Erbleihe | 60 Pfennig je Hufe und Jahr | Vorschlag (`leihe-rechtsstand.md`) | gleich dem Zins des Startbauern mit 30 Morgen | – (nicht umgesetzt) |
-| Zins Zeitleihe | 12 Scheffel je Hufe und Jahr | Vorschlag (`leihe-rechtsstand.md`) | 72 Pfennig zum Ablösepreis, etwas mehr als Erbleihe | – (nicht umgesetzt) |
-| Laufzeit Zeitleihe / Kündigungsfrist bei neuem Grundherrn | 12 / 2 Spieljahre | Vorschlag (`leihe-rechtsstand.md`) | kürzeste belegte Dauer / Vorbild 1241 | – (nicht umgesetzt) |
-| Fuhren Erbleihe | 6 Arbeitstage je Hufe und Jahr | Vorschlag (`leihe-rechtsstand.md`) | Ersatzgeld 12 Pfennig, unter dem Zins | – (nicht umgesetzt) |
-| Besthaupt vom Hof (an den Grundherrn) | 80 Pfennig, Leistungsfrist 30 Spieltage | Vorschlag (`leihe-rechtsstand.md`) | halbe Mark, solange Vieh nicht einzeln geführt wird | – (nicht umgesetzt) |
-| Generationswechsel im Pool (für Besthaupt) | 25 Spieljahre | Vorschlag (`leihe-rechtsstand.md`) | verteilt das Besthaupt gleichmäßig | – (nicht umgesetzt) |
-| Leibzins / Heiratsabgabe / Todfall (an den Leibherrn) | 6 Pfennig je Jahr / 24 / 40 Pfennig | Vorschlag (`leihe-rechtsstand.md`) | zusammen kleiner als der Hofzins | – (nicht umgesetzt) |
-| Loskaufsumme `eigenmann` / je Kind | 240 / 60 Pfennig | Vorschlag (`leihe-rechtsstand.md`) | etwa die Einnahmen einer Generation (268 Pfennig) | – (nicht umgesetzt) |
-| Loskaufsumme `ministerial` / je Kind | 4.800 / 1.200 Pfennig | Vorschlag (`leihe-rechtsstand.md`) | zehn Jahre Ersatzgeld Burghut | – (nicht umgesetzt) |
-| Umwandlung Dienstgut in freies Lehen | 5 Jahreserträge | Vorschlag (`leihe-rechtsstand.md`) | ein Drittel des Kaufpreisfaktors | – (nicht umgesetzt) |
-| Angebot bei Verdienst oder Herrenfall | 500 Promille der Loskaufsumme | Vorschlag (`leihe-rechtsstand.md`) | Gelegenheit soll sich lohnen | – (nicht umgesetzt) |
-| Freilassung zum Seelenheil | höchstens 3 Personen | Vorschlag (`leihe-rechtsstand.md`) | Geschenk, aber kein ganzer Hausstand | – (nicht umgesetzt) |
-| Basischance Freilassung / Abschlag bei Amt oder Burglehen | 300 / 200 Promille | Vorschlag (`leihe-rechtsstand.md`) | schwer wie ein Vergleich nach Urteil | – (nicht umgesetzt) |
-| Gültigkeit Angebot Freilassung / Sperre nach Bitte | 90 / 365 Spieltage | Vorschlag (`leihe-rechtsstand.md`) | Zeit zum Geldsammeln / kein Dauerbitten | – (nicht umgesetzt) |
-| Gunstschwelle Freilassung bei Verdienst / Herrenfall / Heirat | 600 / 200 / 0 Gunstpunkte | Vorschlag (`leihe-rechtsstand.md`) | über der Grenze durch Pflichttreue (300) / freundlich / nicht verstimmt | – (nicht umgesetzt) |
-| Gunst nach Freilassung umsonst / Loskauf | +200 / +50 Gunstpunkte | Vorschlag (`leihe-rechtsstand.md`) | Geschenk bindet stärker als Kauf | – (nicht umgesetzt) |
-| Ansehen Kirche bei Freilassung zum Seelenheil | +20 Ansehenspunkte | Vorschlag (`leihe-rechtsstand.md`) | Skala folgt mit Ansehen | – (nicht umgesetzt) |
-| Vertragsschwelle Herrenvertrag | −200 Gunstpunkte | Vorschlag (`leihe-rechtsstand.md`) | nur verfeindete Herren verweigern | – (nicht umgesetzt) |
-| Ausgleich beim Tausch eines Ehepartners | 240 Pfennig | Vorschlag (`leihe-rechtsstand.md`) | gleich der Loskaufsumme `eigenmann` | – (nicht umgesetzt) |
-| Ehe ohne Zustimmung des Herrn | 48 Pfennig Buße, −50 Gunstpunkte | Vorschlag (`leihe-rechtsstand.md`) | doppelte Heiratsabgabe | – (nicht umgesetzt) |
+| Kleinster Anteil je Titel | 1/64 der ganzen Sache | entschieden 30.12.2026, Frage 50 (`erbfolge-ki-anforderungen.md`, Abschnitt 9) | höchstens 64 Titel je Recht; 1/6 bleibt zweimal durch drei teilbar | – (nicht umgesetzt) |
+| Leistungsfrist Abfindung bei ungeteiltem Erbe | 365 Spieltage | Regel entschieden 30.12.2026, Zahl Platzhalter (`erbfolge-ki-anforderungen.md`, Abschnitt 9) | ein Jahresertrag Zeit zum Ansparen | – (nicht umgesetzt) |
+| Zins Erbleihe | 60 Pfennig je Hufe und Jahr | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | gleich dem Zins des Startbauern mit 30 Morgen | – (nicht umgesetzt) |
+| Zins Zeitleihe | 12 Scheffel je Hufe und Jahr | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | 72 Pfennig zum Ablösepreis, etwas mehr als Erbleihe | – (nicht umgesetzt) |
+| Laufzeit Zeitleihe / Kündigungsfrist bei neuem Grundherrn | 12 / 2 Spieljahre | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | kürzeste belegte Dauer / Vorbild 1241 | – (nicht umgesetzt) |
+| Fuhren Erbleihe | 6 Arbeitstage je Hufe und Jahr | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | Ersatzgeld 12 Pfennig, unter dem Zins | – (nicht umgesetzt) |
+| Besthaupt vom Hof (an den Grundherrn) | 80 Pfennig, Leistungsfrist 30 Spieltage | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | halbe Mark, solange Vieh nicht einzeln geführt wird | – (nicht umgesetzt) |
+| Generationswechsel im Pool (für Besthaupt) | 25 Spieljahre | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | verteilt das Besthaupt gleichmäßig | – (nicht umgesetzt) |
+| Leibzins / Heiratsabgabe / Todfall (an den Leibherrn) | 6 Pfennig je Jahr / 24 / 40 Pfennig | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | zusammen kleiner als der Hofzins | – (nicht umgesetzt) |
+| Loskaufsumme `eigenmann` / je Kind | 240 / 60 Pfennig | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | etwa die Einnahmen einer Generation (268 Pfennig) | – (nicht umgesetzt) |
+| Loskaufsumme `ministerial` / je Kind | 4.800 / 1.200 Pfennig | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | zehn Jahre Ersatzgeld Burghut | – (nicht umgesetzt) |
+| Umwandlung Dienstgut in freies Lehen | 5 Jahreserträge | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | ein Drittel des Kaufpreisfaktors | – (nicht umgesetzt) |
+| Angebot bei Verdienst oder Herrenfall | 500 Promille der Loskaufsumme | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | Gelegenheit soll sich lohnen | – (nicht umgesetzt) |
+| Freilassung zum Seelenheil | höchstens 3 Personen | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | Geschenk, aber kein ganzer Hausstand | – (nicht umgesetzt) |
+| Basischance Freilassung / Abschlag bei Amt oder Burglehen | 300 / 200 Promille | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | schwer wie ein Vergleich nach Urteil | – (nicht umgesetzt) |
+| Gültigkeit Angebot Freilassung / Sperre nach Bitte | 90 / 365 Spieltage | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | Zeit zum Geldsammeln / kein Dauerbitten | – (nicht umgesetzt) |
+| Gunstschwelle Freilassung bei Verdienst / Herrenfall / Heirat | 600 / 200 / 0 Gunstpunkte | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | über der Grenze durch Pflichttreue (300) / freundlich / nicht verstimmt | – (nicht umgesetzt) |
+| Gunst nach Freilassung umsonst / Loskauf | +200 / +50 Gunstpunkte | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | Geschenk bindet stärker als Kauf | – (nicht umgesetzt) |
+| Ansehen Kirche bei Freilassung zum Seelenheil | +20 Ansehenspunkte | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | Skala folgt mit Ansehen | – (nicht umgesetzt) |
+| Vertragsschwelle Herrenvertrag | −200 Gunstpunkte | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | nur verfeindete Herren verweigern | – (nicht umgesetzt) |
+| Ausgleich beim Tausch eines Ehepartners | 240 Pfennig | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | gleich der Loskaufsumme `eigenmann` | – (nicht umgesetzt) |
+| Ehe ohne Zustimmung des Herrn | 48 Pfennig Buße, −50 Gunstpunkte | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | doppelte Heiratsabgabe | – (nicht umgesetzt) |
+| Startgunst des Herrn, Eigenmann / freier Bauer | +100 / 0 Gunstpunkte | Vorschlag zu Frage 41 (`leihe-rechtsstand.md`, Abschnitt 10) | gleicht die Mehrlast des Eigenmanns aus | – (nicht umgesetzt) |
+| Gunst für Aufnahme oder Ergebung / freien Dienst (Stufe 3) | 200 / 400 Gunstpunkte | Vorschlag zu Frage 41 (`leihe-rechtsstand.md`, Abschnitt 10) | nicht allein durch Zinszahlen erreichbar | – (nicht umgesetzt) |
+| Ausrüstung für freien Dienst (Stufe 3) | 480 Pfennig | Vorschlag zu Frage 41 (`leihe-rechtsstand.md`, Abschnitt 10) | zwei Pfund für Pferd und Waffen, acht Jahre Hofzins | – (nicht umgesetzt) |
 | Berufungsfrist | 42 Spieltage | Vorschlag (`chronik.md`, Abschnitt 4 „Berufung“) | sechs Wochen, Reise zum Lehnsherrn | – (nicht umgesetzt) |
 | Aufbewahrung Meldungsliste | 365 Spieltage | Vorschlag (`chronik.md`) | ein Spieljahr = 12 Minuten Echtzeit, ein Zins- und Erntezyklus | – (Frontend, nicht umgesetzt) |
 | Höchstzahl Meldungsliste | 500 Meldungen | Vorschlag (`chronik.md`) | Schutz gegen Meldungsfluten | – (Frontend, nicht umgesetzt) |

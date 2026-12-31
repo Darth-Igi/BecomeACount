@@ -239,8 +239,8 @@ mit folgenden Anhaltspunkten)
   auf geliehenem Gut“ oder zu einem Hofmann/Hübner mit gesicherter Erbleihe. Ein Eigenmann ist nicht unmöglich,
   hätte aber Heiratserlaubnis, Todfall und Leibzins zu tragen (ergänzt).
 
-Für Trais selbst (Ortsherr Münzenberg, Grundbesitz Arnsburgs) ist der Rechtsstand der Bauern nicht belegt; prüfen mit
-Küther 1959 und dem Arnsburger Urkundenbuch (offene Frage 11).
+Für Trais selbst (Ortsherr Münzenberg, Grundbesitz Arnsburgs) ist der Rechtsstand der Bauern nicht belegt. Küther 1959
+schweigt dazu (geprüft 31.12.2026); es bleibt das Arnsburger Urkundenbuch ab 1300.
 
 ### Setzt Stufe 9 (Graf) Freiheit voraus?
 
@@ -270,4 +270,4 @@ freigelassener Ministeriale oder ein freier Bauer wird nicht von selbst Edelherr
 2. Rechtsstand der Angehörigen des Freigerichts Kaichen (Hardt-Friederichs 1976).
 3. Stadtluft-Regel in Frankfurt und Friedberg im 13. Jh.
 4. Wortlaut X 4.9.1 und Schwabenspiegel-Stelle zur „ärgeren Hand“.
-5. Rechtsstand der Bauern in Trais 1250 (Küther 1959, AUB).
+5. Rechtsstand der Bauern in Trais 1250 (Küther 1959 schweigt; AUB Heft 2 und 3 prüfen).

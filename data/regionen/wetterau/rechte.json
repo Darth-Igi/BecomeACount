@@ -14,9 +14,11 @@
       "quelle": "ergaenzt",
       "nachweis": [
         {
-          "art": "wikipedia",
-          "titel": "Trais (Münzenberg). In: Wikipedia, nach Küther 1959 (Fulda als Oberherr, Lehen der Münzenberger)",
-          "url": "https://de.wikipedia.org/wiki/Trais-Münzenberg"
+          "art": "fachliteratur",
+          "titel": "Trais-Münzenberg. Geschichte eines Dorfes und seiner Kirche im Mittelalter. In: Wetterauer Geschichtsblätter 7/8, S. 17–66",
+          "autor": "Waldemar Küther",
+          "erscheinungsjahr": 1959,
+          "fundstelle": "S. 40 f. (Fuldaer Lehen; für die Zeit vor 1273 Vermutung)"
         },
         {
           "art": "lexikon",
@@ -31,7 +33,7 @@
           "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=89"
         }
       ],
-      "anmerkung": "Widerspruch in der Literatur: Wikipedia nennt Trais einerseits Fuldaer Lehen der Münzenberger, andererseits Allod im Erbe von 1255. Gewählt ist die Lehnsform, weil Fuldaer Rechte in Trais (Kirche, Zehnt) und im Nachbarort Eberstadt belegt sind. Klärung durch Küther 1959."
+      "anmerkung": "Belegt ist das Dorf Trais als Fuldaer Mannlehen erst 1273 bei Hanau (Schannat, nach Küther S. 41 zitiert, nicht eingesehen). Küther hält das für eine Wiederbelehnung aus Münzenberger Erbe; der Rückschluss auf 1250 ist seine Vermutung, daher ergänzt. Für die Angabe der Wikipedia, Trais sei 1255 Allod gewesen, bietet Küther keine Stütze; sie wird nicht übernommen. Dazu passen die Fuldaer Rechte an Kirche und Zehnt und im Nachbarort Eberstadt. Details in docs/historie/kuether-1959.md."
     },
     {
       "id": "recht-niedergericht-trais",
@@ -41,7 +43,7 @@
       "inhaber": "haus-muenzenberg",
       "form": "eigen",
       "quelle": "ergaenzt",
-      "anmerkung": "Normalform in der Wetterau: Dorfgericht mit Schultheiß und Schöffen unter dem Ortsherrn. Für Trais um 1250 nicht einzeln belegt. Als Eigen gesetzt, weil Gericht und Vogtei die wahrscheinlichen Allodteile der Mischlage sind (siehe recht-grundherrschaft-trais)."
+      "anmerkung": "Normalform in der Wetterau: Dorfgericht mit Schultheiß und Schöffen unter dem Ortsherrn. Für Trais um 1250 nicht einzeln belegt; Küther 1959 nennt dort weder Schultheiß noch Schöffen. Ob das Gericht Eigen oder Lehen der Münzenberger war, entscheidet Küther nicht. Eigen bleibt gesetzt (Entscheidung des Menschen, 31.12.2026): Hanau behält 1323 die Gerichtsbarkeit, als es das Dorf an Arnsburg gibt, und um 1420 ist das Gericht Münzenberger Mannlehen der Vögte (Küther S. 42, 44, 49); beides liegt nach 1250. Dagegen könnte sprechen, dass 1294 zu Münzenberg gehörende Dörfer als Lehen gelten (Reimer I 747, nach Küther S. 38 zitiert, nicht eingesehen); Trais ist dort nicht genannt."
     },
     {
       "id": "recht-vogtei-trais",
@@ -49,7 +51,7 @@
       "bezeichnung": "Vogtei zu Trais",
       "ort": "ort-trais",
       "inhaber": "haus-trais",
-      "form": "lehen",
+      "form": "amt",
       "herr": "haus-muenzenberg",
       "quelle": "belegt",
       "nachweis": [
@@ -61,12 +63,21 @@
           "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=49"
         },
         {
-          "art": "wikipedia",
-          "titel": "Trais (Münzenberg). In: Wikipedia, nach Küther 1959 (Herren von Trais zeitweise Inhaber der Vogtei)",
-          "url": "https://de.wikipedia.org/wiki/Trais-Münzenberg"
+          "art": "edition",
+          "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
+          "autor": "Ludwig Baur",
+          "fundstelle": "Nr. 80 (25.1.1259), S. 53 f.: Werner von Bellersheim als Vogt von Trais (OCR, am Scan prüfen)",
+          "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=63"
+        },
+        {
+          "art": "fachliteratur",
+          "titel": "Trais-Münzenberg. Geschichte eines Dorfes und seiner Kirche im Mittelalter. In: Wetterauer Geschichtsblätter 7/8, S. 17–66",
+          "autor": "Waldemar Küther",
+          "erscheinungsjahr": 1959,
+          "fundstelle": "S. 46 (1250 „advocatus noster“; 1259 anderer Vogt), S. 48 (1345 Wittum in Gericht und Vogtei)"
         }
       ],
-      "anmerkung": "Belegt ist, dass 1250 Konrad als Vogt von Trais auftritt. Ergänzt sind Form und Herr: Lehen der Münzenberger, weil die Herren von Trais als deren Burgmannen gelten. Möglich ist auch ein Amt auf Widerruf oder eine Untervogtei Fuldas."
+      "anmerkung": "Belegt: Inhaber und Herr. Konrad ist 1250 Vogt von Trais, und Ulrich von Münzenberg nennt ihn „advocatus noster“ (Gudenus III Nr. 659, nach Küther S. 46 zitiert, nicht eingesehen). Ergänzt: die Form. Das Amt auf Widerruf ist erschlossen, weil 1259 mit Werner von Bellersheim ein Mann aus einer anderen Familie Vogt ist; keine Quelle nennt um 1250 die Rechtsform. Die Vogtei ist damit neu besetzbar (Entscheidung des Menschen, 31.12.2026). Erblich ist sie spätestens 1345, als Konrad Vogt seiner Frau darin ihr Wittum anweist. Details in docs/historie/kuether-1959.md."
     },
     {
       "id": "recht-zehnt-trais",
@@ -83,19 +94,34 @@
           "titel": "Hessisches Staatsarchiv Marburg, Urk. 76 Fulda, Lehenreverse, Nr. 2837 (2.10.1378)",
           "fundstelle": "Halber Zehnt zu Trais bei den Herren von Muschenheim, Verkauf mit Zustimmung von Fulda, Hanau, Falkenstein",
           "url": "https://www.archivportal-d.de/item/PECIZLK4UYNK5V3GCTBJA5GSZY6W7ZWD"
+        },
+        {
+          "art": "fachliteratur",
+          "titel": "Trais-Münzenberg. Geschichte eines Dorfes und seiner Kirche im Mittelalter. In: Wetterauer Geschichtsblätter 7/8, S. 17–66",
+          "autor": "Waldemar Küther",
+          "erscheinungsjahr": 1959,
+          "fundstelle": "S. 42, 44 f. (Zehnt 1323 von Hanau an Arnsburg)"
         }
       ],
-      "anmerkung": "Rückschluss aus 1378: Der Zehnt ist Fuldaer Lehen; Hanau und Falkenstein müssen zustimmen, sind also Zwischenlehnsherren als Münzenberger Erben. Für 1250 daher Münzenberg als Fuldaer Lehnsträger angesetzt. Ob die Muschenheimer schon 1250 einen Teil als Afterlehen hielten, ist offen."
+      "anmerkung": "Rückschluss aus 1378: Der Zehnt ist Fuldaer Lehen; Hanau und Falkenstein müssen zustimmen, sind also Zwischenlehnsherren als Münzenberger Erben. Für 1250 daher Münzenberg als Fuldaer Lehnsträger angesetzt. Ein Afterlehen der Muschenheimer ist für 1250 nicht belegt; die Familie ist in Trais nach Küther erst ab 1321 bezeugt."
     },
     {
       "id": "recht-patronat-trais",
       "art": "patronat",
       "bezeichnung": "Kirchensatz der Pfarrkirche Trais",
       "ort": "ort-trais",
-      "inhaber": "haus-fulda",
-      "form": "eigen",
+      "inhaber": "haus-muenzenberg",
+      "form": "lehen",
+      "herr": "haus-fulda",
       "quelle": "ergaenzt",
       "nachweis": [
+        {
+          "art": "fachliteratur",
+          "titel": "Trais-Münzenberg. Geschichte eines Dorfes und seiner Kirche im Mittelalter. In: Wetterauer Geschichtsblätter 7/8, S. 17–66",
+          "autor": "Waldemar Küther",
+          "erscheinungsjahr": 1959,
+          "fundstelle": "S. 40–42 (Fuldaer Lehen mit Kirchsatz als Vermutung; 1323 verfügt Hanau)"
+        },
         {
           "art": "lexikon",
           "titel": "Trais, Wetteraukreis. In: Historisches Ortslexikon Hessen (LAGIS), Patronat",
@@ -103,7 +129,7 @@
           "url": "https://lagis.hessen.de/de/orte/historisches-ortslexikon/alle-eintraege/12105_trais"
         }
       ],
-      "anmerkung": "Fulda ist vor und nach 1250 Obereigentümer des Patronats. Ob es 1250 schon als Lehen ausgegeben war (an Münzenberg, über die Erbteilung später an Hanau?), ist nicht belegt; daher Fulda als unmittelbarer Inhaber. Azzola (Wetterauer Geschichtsblätter 41, 1992, S. 58 f.) erwägt, dass schon die Herren von Hagen-Arnsburg in der 1. Hälfte des 12. Jh. die Kirche als Fuldaer Lehen hatten und dort begraben wurden. Er nennt das selbst Spekulation, eine Verbindung sei nicht fassbar. Kein Beleg für ein Lehnsverhältnis um 1250."
+      "anmerkung": "Fulda ist vor und nach 1250 Obereigentümer des Patronats. Als Lehen ausgegeben ist es erst in der 1. Hälfte des 14. Jh. an Hanau belegt; 1323 verfügt Hanau darüber zugunsten Arnsburgs, der Abt von Fulda stimmt zu. Dass Münzenberg es schon 1250 als Fuldaer Lehen hielt, ist ergänzt: Rückschluss aus dem Münzenberger Erbe und aus der These von Heß, die Küther (S. 40 f.) ohne Urkunde für ansprechend hält (Entscheidung des Menschen, 31.12.2026). Azzola (Wetterauer Geschichtsblätter 41, 1992, S. 58 f.) erwägt, dass schon die Herren von Hagen-Arnsburg in der 1. Hälfte des 12. Jh. die Kirche als Fuldaer Lehen hatten und dort begraben wurden. Er nennt das selbst Spekulation, eine Verbindung sei nicht fassbar. Kein Beleg für ein Lehnsverhältnis um 1250."
     },
     {
       "id": "recht-muehlenbann-trais",
@@ -115,12 +141,14 @@
       "quelle": "ergaenzt",
       "nachweis": [
         {
-          "art": "wikipedia",
-          "titel": "Trais (Münzenberg). In: Wikipedia (Kirche und Mühle um 800 genannt)",
-          "url": "https://de.wikipedia.org/wiki/Trais-Münzenberg"
+          "art": "fachliteratur",
+          "titel": "Trais-Münzenberg. Geschichte eines Dorfes und seiner Kirche im Mittelalter. In: Wetterauer Geschichtsblätter 7/8, S. 17–66",
+          "autor": "Waldemar Küther",
+          "erscheinungsjahr": 1959,
+          "fundstelle": "S. 23 (Mühlplatz an der Wetter 793 oder 796), S. 58 (Mühle 1323/25)"
         }
       ],
-      "anmerkung": "Eine Mühle ist seit etwa 800 genannt (nur Wikipedia). Bannrecht und Inhaber um 1250 sind ergänzt: Bannmühlen lagen in der Regel beim Ortsherrn."
+      "anmerkung": "Belegt ist die Mühle: Ein Mühlplatz an der Wetter kommt 793 oder 796 an Lorsch (Codex Laureshamensis Nr. 2984, nach Küther zitiert, nicht eingesehen), 1323/25 hat Konrad Rost die Mühle. Nicht belegt sind Bannrecht und Inhaber um 1250; Küther schweigt dazu. Ergänzt nach der Regel, dass Bannmühlen beim Ortsherrn lagen. Möglich wäre statt Eigen auch ein Fuldaer Lehen: Küther vermutet eine Lehnsabhängigkeit der Mühle von Fulda."
     },
     {
       "id": "recht-burg-muenzenberg",
@@ -140,12 +168,19 @@
           "url": "https://www.deutsche-biographie.de/gnd119295091.html"
         },
         {
+          "art": "fachliteratur",
+          "titel": "Trais-Münzenberg. Geschichte eines Dorfes und seiner Kirche im Mittelalter. In: Wetterauer Geschichtsblätter 7/8, S. 17–66",
+          "autor": "Waldemar Küther",
+          "erscheinungsjahr": 1959,
+          "fundstelle": "S. 38 (1294: Burg und Altstadt Münzenberg als Eigen)"
+        },
+        {
           "art": "wikipedia",
           "titel": "Münzenberg. In: Wikipedia (Münzenberg 1255 als Allod in der Erbschaft)",
           "url": "https://de.wikipedia.org/wiki/Münzenberg"
         }
       ],
-      "anmerkung": "Burg und Inhaber sind belegt, die Rechtsform nicht sicher: Wikipedia nennt Münzenberg 1255 Allod; dazu passt, dass die Töchter erbten. Mit Löffler 1994 prüfen."
+      "anmerkung": "Burg und Inhaber sind belegt, die Rechtsform für 1250 ist erschlossen: 1294 bezeichnet Werner von Falkenstein die Burg als Eigen (Reimer I 747, nach Küther S. 38 zitiert, nicht eingesehen); dazu passt, dass 1255 die Töchter erbten. Mit Löffler 1994 prüfen."
     },
     {
       "id": "recht-niedergericht-muenzenberg",
@@ -164,7 +199,7 @@
           "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=50"
         }
       ],
-      "anmerkung": "Schöffen in Münzenberg sind 1250 belegt, ebenso Ulrichs Zustimmung zu ihren Geschäften. Dass ihm das Gericht als Eigen gehörte, ist erschlossen."
+      "anmerkung": "Schöffen in Münzenberg sind 1250 belegt, ebenso Ulrichs Zustimmung zu ihren Geschäften. Dass ihm das Gericht als Eigen gehörte, ist erschlossen. 1294 gilt nur die Altstadt als Eigen, die Neustadt als Lehen (Reimer I 747, nach Küther 1959, S. 38 zitiert, nicht eingesehen); für 1250 folgt daraus nichts Sicheres."
     },
     {
       "id": "recht-grundherrschaft-gambach",

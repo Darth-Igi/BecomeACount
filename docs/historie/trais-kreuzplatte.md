@@ -41,7 +41,7 @@ Der Sonderdruck enthält einen zweiten Aufsatz (siehe unten, Abschnitt Butzbach)
 2. **Herren von Arnsburg bzw. Hagen** als Kandidaten (S. 58 f.): Falls sie die Kirche von Trais schon in der 1. Hälfte des 12. Jh. **als fuldisches Lehen** besaßen, sei sie ihre **Grablege** gewesen. Mögliche Tote: Eberhard von Hagen († 1122), „Kuno I. von Hagen († 1130)“, eine der Frauen oder ein nicht überliefertes Familienmitglied.
    - Azzola nennt das selbst **„Spekulation“**: Eine Verbindung der Hagen mit der Kirche in Trais ist in der 1. Hälfte des 12. Jh. **nicht fassbar** (S. 59).
    - Der Satz setzt voraus, dass die Kirche fuldisch war. Das deckt sich mit LAGIS (Fuldaer Anteile seit dem 10. Jh.). Ein Lehnsverhältnis zu den Hagen-Arnsburg belegt er nicht.
-3. Andere Möglichkeit: die **örtlichen Herren von Trais** oder eine andere niederadelige bzw. ministeriale Familie der nördlichen Wetterau (S. 59). Anmerkung: Die Herren von Trais sind erst 1198 urkundlich bezeugt (Baur, AUB Nr. 2), also rund zwei Generationen nach der Platte.
+3. Andere Möglichkeit: die **örtlichen Herren von Trais** oder eine andere niederadelige bzw. ministeriale Familie der nördlichen Wetterau (S. 59). Anmerkung: Die Herren von Trais sind erst 1151 bezeugt (Wasmud und Heinrich, Küther 1959, S. 45 f.; bei Baur ab 1198, AUB Nr. 2), also etwa eine Generation nach der Platte.
 4. Das zugehörige Grab vermutet er im Ostteil des Langhauses vor dem Altar in der Mittelachse. Es könnte durch den Einbau der Heizung gestört sein (S. 59).
 
 ## Genealogie Hagen-Arnsburg bei Azzola, abgeglichen mit der NDB
@@ -59,16 +59,16 @@ Azzola stützt sich auf Küther 1959 und Küther 1968 (Anm. 16 auf S. 60).
 Befunde:
 - Azzolas Jahreszahlen sind offenbar Spannen der Erwähnung. Die „†“-Angaben auf S. 59 sind wohl letzte Erwähnungen, keine belegten Todesjahre.
 - **Innerer Widerspruch:** Auf S. 58 nennt Azzola Konrad I. (1093–1130), auf S. 59 einen „Kuno I.“ († 1130). Gemeint ist dieselbe Person. „Kuno I.“ heißt in der NDB-Zählung erst der Erbauer von Münzenberg (Sohn Konrads II.). **Im Projekt die Zählung der NDB verwenden** und Azzolas „Kuno I. († 1130)“ nicht übernehmen.
-- Konrad II.: Azzola nennt den Beginn mit 1129, die NDB mit 1138. Bis Küther 1959 vorliegt, gilt die NDB.
+- Konrad II.: Azzola nennt den Beginn mit 1129, die NDB mit 1138. Küther 1959 sagt dazu nichts (geprüft 31.12.2026); die Zahl stammt vielleicht aus Küther 1968 (nicht eingesehen). Es gilt weiter die NDB.
 
 ## Was der Aufsatz nicht enthält
 
 Er sagt nichts über die Zeit 1250–1400: kein Patronat 1323, kein Zehnt, keine Pfarreigrenzen, kein Gericht, keine Vogtei, nichts zu den Herren von Trais über die bloße Erwähnung hinaus.
-Allod oder Lehen (offener Punkt 1 in `heimatort.md`) bleibt ungeklärt.
+Zu Allod oder Lehen hilft er nicht weiter; siehe dazu `kuether-1959.md`, Abschnitt 1.
 
 ## Literaturhinweise aus den Anmerkungen (für Trais nützlich)
 
-- Waldemar Küther: *Trais-Münzenberg. Geschichte eines Dorfes und seiner Kirche im Mittelalter*, in: WGB 7/8 (1959), **S. 17–66** nach Azzola, Anm. 16. In `heimatort.md` steht nach Wikipedia S. 6–66; das ist am Band zu prüfen.
+- Waldemar Küther: *Trais-Münzenberg. Geschichte eines Dorfes und seiner Kirche im Mittelalter*, in: WGB 7/8 (1959), **S. 17–66** (am Band geprüft, 31.12.2026). Ausgewertet in `kuether-1959.md`.
 - Waldemar Küther: *Münzenberg – Geschlechter und Geschicke*, in: Karl Gruber/Waldemar Küther, *Minzinberg. Burg Stadt Kirche*, Gießen 1968, S. 59–75.
 - Rudolf Adamy: *Trais-Münzenberg*, in: *Kunstdenkmäler im Großherzogtum Hessen. Provinz Oberhessen. Kreis Friedberg*, Darmstadt 1895, S. 272–276. Das Werk ist gemeinfrei und wahrscheinlich digitalisiert; es liefert eine Baubeschreibung der Kirche.
 - Horst Wolfgang Böhme: *Burgen der Salierzeit in Hessen, in Rheinland-Pfalz und im Saarland*, in: ders. (Hg.), *Burgen der Salierzeit* Teil 2, Sigmaringen 1991, S. 7–80, darin Arnsburg Nr. 10, S. 22–24.

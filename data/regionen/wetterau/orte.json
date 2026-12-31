@@ -22,13 +22,13 @@
         },
         {
           "form": "Dreise",
-          "jahr": 1259,
+          "jahr": 1258,
           "nachweis": [
             {
               "art": "edition",
               "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
               "autor": "Ludwig Baur",
-              "fundstelle": "Nr. 80 (25.1.1259), S. 53 f., Zeuge Cunradus advocatus de Dreise (OCR, am Scan prüfen)",
+              "fundstelle": "Nr. 78 (1258), S. 52 f., Zeuge Cunradus advocatus de Dreise (OCR, am Scan prüfen)",
               "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=63"
             }
           ]
@@ -43,15 +43,17 @@
       },
       "ersterwaehnung": {
         "wert": 790,
-        "quelle": "ergaenzt",
+        "quelle": "belegt",
         "nachweis": [
           {
-            "art": "wikipedia",
-            "titel": "Trais (Münzenberg). In: Wikipedia",
-            "url": "https://de.wikipedia.org/wiki/Trais-Münzenberg"
+            "art": "fachliteratur",
+            "titel": "Trais-Münzenberg. Geschichte eines Dorfes und seiner Kirche im Mittelalter. In: Wetterauer Geschichtsblätter 7/8, S. 17–66",
+            "autor": "Waldemar Küther",
+            "erscheinungsjahr": 1959,
+            "fundstelle": "S. 21 (24.6.790, Schenkung Wolfhelms an Lorsch, Codex Laureshamensis Nr. 2983 = 3756c)"
           }
         ],
-        "anmerkung": "Schenkung an Lorsch 790 nach Wikipedia (Lorscher Codex); Nummer im Codex Laureshamensis (Glöckner) noch nicht geprüft. LAGIS nennt nur die Kirche im 10. Jahrhundert."
+        "anmerkung": "Schenkung an Lorsch in der „Treisere marca“. Küther hält auch die Lesung 793 für möglich. Codex Laureshamensis nach Küther zitiert, nicht eingesehen. LAGIS nennt nur die Kirche im 10. Jahrhundert."
       },
       "siedlung": { "zustand": "bewohnt" },
       "einwohner": {
@@ -64,11 +66,11 @@
         "min": 15,
         "max": 40,
         "quelle": "ergaenzt",
-        "anmerkung": "Schätzung. Obergrenze aus der Ackerfläche 1854 (1427 Morgen, LAGIS) bei rund 30 Morgen je Hufe; um 1250 vermutlich kleiner, Teile als Herren- und Kirchenland. Mit Küther 1959 prüfen."
+        "anmerkung": "Schätzung. Obergrenze aus der Ackerfläche 1854 (1427 Morgen, LAGIS) bei rund 30 Morgen je Hufe; um 1250 vermutlich kleiner, Teile als Herren- und Kirchenland. Küther 1959 nennt keine Hufenzahl des Dorfes, nur 7 Huben beim Vogthof im Jahr 1452 (S. 50)."
       },
       "pfarrei": "ort-trais",
       "nachbarorte": ["ort-muenzenberg", "ort-gambach", "ort-arnsburg"],
-      "beschreibung": "Pfarrdorf mit Mutterkirche (Maria, später auch Pankratius) für Münzenberg und Eberstadt; die Städter von Münzenberg gehören bis 1376 hierher. Kirchliche Rechte der Abtei Fulda. Ortsadel: die Herren von Trais, seit 1198 bezeugt, 1250 mit Konrad als Vogt. In der Kirche deckt eine schlichte Kreuzplatte das Grab eines Vornehmen aus der ersten Hälfte des 12. Jahrhunderts; eine Inschrift, die den Toten nennt, trägt sie nicht. Mühle an der Wetter. Erzbistum Mainz, Archidiakonat Mariengreden, Dekanat Friedberg.",
+      "beschreibung": "Pfarrdorf mit Mutterkirche (Maria, später auch Pankratius) für Münzenberg und Eberstadt; die Städter von Münzenberg haben einen eigenen Pleban, gehören aber zum Sendgericht von Trais. Kirchliche Rechte der Abtei Fulda. Ortsadel: die Herren von Trais, seit 1151 bezeugt, 1250 mit Konrad als Vogt. In der Kirche deckt eine schlichte Kreuzplatte das Grab eines Vornehmen aus der ersten Hälfte des 12. Jahrhunderts; eine Inschrift, die den Toten nennt, trägt sie nicht. Mühle an der Wetter. Erzbistum Mainz, Archidiakonat Mariengreden, Dekanat Friedberg.",
       "quelle": "belegt",
       "nachweis": [
         {
@@ -92,12 +94,14 @@
           "fundstelle": "S. 58 f. und Abb. 4 (S. 64): Grabplatte in der Kirche, 1. Hälfte 12. Jh., heute Altarmensa"
         },
         {
-          "art": "wikipedia",
-          "titel": "Trais (Münzenberg). In: Wikipedia (Einzelnachweise u. a. Küther 1959)",
-          "url": "https://de.wikipedia.org/wiki/Trais-Münzenberg"
+          "art": "fachliteratur",
+          "titel": "Trais-Münzenberg. Geschichte eines Dorfes und seiner Kirche im Mittelalter. In: Wetterauer Geschichtsblätter 7/8, S. 17–66",
+          "autor": "Waldemar Küther",
+          "erscheinungsjahr": 1959,
+          "fundstelle": "S. 21–23 (Schenkungen, Mühle), S. 34, 39 f. (Filialen, Send), S. 45–47 (Herren von Trais)"
         }
       ],
-      "anmerkung": "Heimatort des Spielers (Entscheidung 13.12.2026, offene Frage 9). Der heutige Name Trais-Münzenberg ist erst 1854 belegt (LAGIS) und liegt außerhalb des Spielzeitraums, daher nicht unter namensformen. Mühle (um 800) und Lage der Filiale Münzenberg bis 1376 nur nach Wikipedia; LAGIS nennt für 1323 Trais als Pfarrei mit den Filialen Eberstadt und Münzenberg. Kreuzplatte (Azzola 1992): Die Datierung ist stilkritisch, eine Inschrift gibt es nicht. Ergänzt ist, dass sie 1250 noch über dem Grab im Langhaus lag; wann sie zur Mensa in der Sakristei wurde, ist unbekannt. Azzolas Zuweisung an die Herren von Hagen-Arnsburg (als mögliche Fuldaer Lehnsträger der Kirche) oder an die Herren von Trais ist nach seiner eigenen Aussage Spekulation und wird nicht übernommen. Details in docs/historie/trais-kreuzplatte.md."
+      "anmerkung": "Heimatort des Spielers (Entscheidung 13.12.2026, offene Frage 9). Der heutige Name Trais-Münzenberg ist erst 1854 belegt (LAGIS) und liegt außerhalb des Spielzeitraums, daher nicht unter namensformen. Mühlplatz an der Wetter 793 oder 796 (Küther S. 23). LAGIS nennt für 1323 Trais als Pfarrei mit den Filialen Eberstadt und Münzenberg; wann sich Münzenberg löste, ist strittig (siehe ort-muenzenberg). Kreuzplatte (Azzola 1992): Die Datierung ist stilkritisch, eine Inschrift gibt es nicht. Ergänzt ist, dass sie 1250 noch über dem Grab im Langhaus lag; wann sie zur Mensa in der Sakristei wurde, ist unbekannt. Azzolas Zuweisung an die Herren von Hagen-Arnsburg (als mögliche Fuldaer Lehnsträger der Kirche) oder an die Herren von Trais ist nach seiner eigenen Aussage Spekulation und wird nicht übernommen. Details in docs/historie/trais-kreuzplatte.md."
     },
     {
       "id": "ort-gambach",
@@ -182,9 +186,16 @@
           "art": "wikipedia",
           "titel": "Gambach (Münzenberg). In: Wikipedia",
           "url": "https://de.wikipedia.org/wiki/Gambach_(Münzenberg)"
+        },
+        {
+          "art": "fachliteratur",
+          "titel": "Trais-Münzenberg. Geschichte eines Dorfes und seiner Kirche im Mittelalter. In: Wetterauer Geschichtsblätter 7/8, S. 17–66",
+          "autor": "Waldemar Küther",
+          "erscheinungsjahr": 1959,
+          "fundstelle": "S. 34 (Trennung von Trais bis Ende des 13. Jh., Vizepleban 1291)"
         }
       ],
-      "anmerkung": "Kein pfarrei-Eintrag für 1250: Ortsverein und Wikipedia nennen eine Lösung von Trais um 1200, LAGIS dagegen Kirche 1289 und Pfarrei 1364; LAGIS Trais nennt 1323 nur Eberstadt und Münzenberg als Filialen. Die kirchliche Zugehörigkeit um 1250 ist damit offen (Kleinfeldt, Kirchenorganisation, S. 21 prüfen). Gericht auf dem Kirchhof nur nach Ortsverein."
+      "anmerkung": "Kein pfarrei-Eintrag für 1250: Nach Küther (S. 34) war Gambach bis Ende des 13. Jh. von Trais getrennt; das Jahr nennt er nicht. Ortsverein und Wikipedia nennen eine Lösung um 1200, LAGIS dagegen Kirche 1289 und Pfarrei 1364; LAGIS Trais nennt 1323 nur Eberstadt und Münzenberg als Filialen. Die kirchliche Zugehörigkeit um 1250 ist damit offen (Kleinfeldt, Kirchenorganisation, S. 21 prüfen). Gericht auf dem Kirchhof nur nach Ortsverein."
     },
     {
       "id": "ort-muenzenberg",
@@ -232,7 +243,7 @@
       },
       "pfarrei": "ort-trais",
       "nachbarorte": ["ort-arnsburg"],
-      "beschreibung": "Stammburg der Herren von Münzenberg mit kleiner Stadt am Burgberg (Stadt seit 1244/45). 1250 urkundet ein Schöffe von Münzenberg mit Zustimmung Ulrichs II. Kirchlich Filiale von Trais bis 1376. Nach 1255 Sitz der Gemeinherrschaft der Münzenberger Erben; Falkenstein baut um 1260 einen neuen Palas.",
+      "beschreibung": "Stammburg der Herren von Münzenberg mit kleiner Stadt am Burgberg (Stadt seit 1244/45). 1250 urkundet ein Schöffe von Münzenberg mit Zustimmung Ulrichs II. Kirchlich Filiale von Trais mit eigenem Pleban und Friedhof; das Sendgericht liegt bei Trais. Nach 1255 Sitz der Gemeinherrschaft der Münzenberger Erben; Falkenstein baut um 1260 einen neuen Palas.",
       "quelle": "belegt",
       "nachweis": [
         {
@@ -247,8 +258,15 @@
           "art": "edition",
           "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
           "autor": "Ludwig Baur",
-          "fundstelle": "Nr. 57 (April 1250), S. 40: Wigand Faber, Schöffe in Münzenberg",
+          "fundstelle": "Nr. 57 (April 1250), S. 40: Wigand Faber, Schöffe in Münzenberg; Pleban Berthold",
           "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=50"
+        },
+        {
+          "art": "fachliteratur",
+          "titel": "Trais-Münzenberg. Geschichte eines Dorfes und seiner Kirche im Mittelalter. In: Wetterauer Geschichtsblätter 7/8, S. 17–66",
+          "autor": "Waldemar Küther",
+          "erscheinungsjahr": 1959,
+          "fundstelle": "S. 34, 39 f. (Pleban, Friedhof 1248, Send bei Trais)"
         },
         {
           "art": "fachliteratur",
@@ -259,12 +277,18 @@
           "url": "https://adw-goe.de/fileadmin/forschungsprojekte/resikom/dokumente/pdfs/HBIV/A_B_C_Falkenstein.pdf"
         },
         {
+          "art": "lexikon",
+          "titel": "Münzenberg, Wetteraukreis. In: Historisches Ortslexikon Hessen (LAGIS)",
+          "fundstelle": "1376 eigenständige Pfarrei nach Trennung von der Mutterkirche Trais",
+          "url": "https://lagis.hessen.de/de/orte/historisches-ortslexikon/alle-eintraege/12059_muenzenberg"
+        },
+        {
           "art": "wikipedia",
           "titel": "Münzenberg. In: Wikipedia (Stadtrecht 1244/45, Pfarrei 1376)",
           "url": "https://de.wikipedia.org/wiki/Münzenberg"
         }
       ],
-      "anmerkung": "Burg und Stadt als ein Ort geführt. Stadtjahr 1244 oder 1245 schwankt in den Quellen; Lösung von Trais 1376 nur nach Wikipedia. Koordinate des Stadtkerns (Wikipedia)."
+      "anmerkung": "Burg und Stadt als ein Ort geführt. Stadtjahr 1244 oder 1245 schwankt in den Quellen; Kirche 1250: Eigener Pleban (1226, 1250) und Friedhof (1248) sind belegt, das Sendrecht blieb nach Küther bis zur Reformation bei Trais. Wann sich Münzenberg löste, ist strittig: Küther nennt S. 39 die Zeit um 1200, S. 34 und 40 eine zweite Etappe im 14. Jh.; LAGIS nennt Münzenberg 1323 als Filiale und 1376 als eigenständige Pfarrei. pfarrei bleibt daher ort-trais (Entscheidung des Menschen, 31.12.2026). Koordinate des Stadtkerns (Wikipedia)."
     },
     {
       "id": "ort-arnsburg",

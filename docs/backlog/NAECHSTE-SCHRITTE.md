@@ -68,9 +68,10 @@ Bis `2903140` ist alles gepusht; die Commits vom 23.12. pusht der Mensch.
 ### Besorgen / prüfen
 
 - Titel und Herausgeber der Eppsteiner Lehnsverzeichnisse (Paul Wagner) prüfen (`haus-eppstein`).
-- Küther 1959 (bestellt, ca. 20.12.), Löffler 1994 Band 2 (Fernleihe), Löwenstein 2014 – nötig für Geleit Münzenbergs und Rechte Hanaus (Frage 11).
+- Küther 1959 ist ausgewertet (31.12., `docs/historie/kuether-1959.md`; Entscheidungen: Fragen 58–62). Er schweigt zu Hufenzahl, Bauernstand, Leihe, Mühlenbann und Geleit.
+- Löffler 1994 Band 2 (Fernleihe, noch nicht beschafft), Löwenstein 2014 – nötig für Geleit Münzenbergs und Rechte Hanaus (Frage 11).
 - T11: lokale Modelle einrichten (`docs/pipeline/LOKAL-EINRICHTEN.md`). Blockiert auch T30.
-- Weitere Literatur nach Frage 49 (Freigericht Kaichen, Kleines Kaiserrecht, Weistümer, Adamy 1895); bei Küther die Seitenzahlen prüfen (6–66 oder 17–66).
+- Weitere Literatur nach Frage 49 (Freigericht Kaichen, Kleines Kaiserrecht, Weistümer, Adamy 1895).
 - Commits vom 30.12. pushen.
 
 ## Für das Team (Lead verteilt)

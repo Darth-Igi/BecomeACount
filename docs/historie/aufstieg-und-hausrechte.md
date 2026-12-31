@@ -24,7 +24,8 @@ Kennzeichnung: **belegt** = Quelle aus der Liste eingesehen; **ergänzt** (`erga
 
 **Nicht zugänglich, aber einschlägig:** Spieß, Aufstieg in den Adel und Kriterien der Adelszugehörigkeit im
 Spätmittelalter (in: *Zwischen Nicht-Adel und Adel*, 2001, S. 1–26); Rösener, Grundherrschaft und Bauerntum (Westfalen);
-Hechberger 2004; Rack 1988; Schnur, *Die Juden in Frankfurt am Main und in der Wetterau im Mittelalter*; Küther 1959.
+Hechberger 2004; Rack 1988; Schnur, *Die Juden in Frankfurt am Main und in der Wetterau im Mittelalter*.
+Küther 1959 ist inzwischen ausgewertet (`kuether-1959.md`).
 
 ---
 
@@ -182,9 +183,9 @@ Zu Frage 51 (Ortsvogtei vor Klostervogtei): Ich habe dafür keine Quelle gesucht
 
 ## Offen
 
-1. Namentlicher Aufstieg einer Bauern- oder Bürgerfamilie in den Wetterauer Niederadel (Spieß 2001; Rack 1988; Küther 1959
-   zu den Herren von Trais).
-2. Rechtsstand der Bauern in Trais (Küther 1959, bestellt).
+1. Namentlicher Aufstieg einer Bauern- oder Bürgerfamilie in den Wetterauer Niederadel (Spieß 2001; Rack 1988). Küther 1959
+   bietet keinen solchen Fall.
+2. Rechtsstand der Bauern in Trais: Küther 1959 schweigt dazu; weiter offen.
 3. Wortlaut des Gesetzes von 1186 und Friedberger Privilegien 1275 und 1285 (MGH, Regesta Imperii VI).
 4. Wer übte um 1250 tatsächlich den Schirm über Arnsburg aus: Burg Friedberg für den König, Münzenberg als Stifterfamilie
    oder beide?

@@ -345,7 +345,7 @@
           "art": "edition",
           "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
           "autor": "Ludwig Baur",
-          "fundstelle": "Nr. 80 (25.1.1259), S. 53 f., Zeuge (OCR „Dreise“, am Scan prüfen)",
+          "fundstelle": "Nr. 78 (1258), S. 52 f.: Zeuge Cunradus advocatus de Dreise (OCR, am Scan prüfen)",
           "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=63"
         },
         {
@@ -354,9 +354,16 @@
           "autor": "Ludwig Baur",
           "fundstelle": "Nr. 53 (März 1248), S. 37: Zeuge in der Gruppe der milites",
           "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=47"
+        },
+        {
+          "art": "fachliteratur",
+          "titel": "Trais-Münzenberg. Geschichte eines Dorfes und seiner Kirche im Mittelalter. In: Wetterauer Geschichtsblätter 7/8, S. 17–66",
+          "autor": "Waldemar Küther",
+          "erscheinungsjahr": 1959,
+          "fundstelle": "S. 46 f. (Vogt 1243/44 bis 1258, „advocatus noster“ 1250), S. 62 (Stammtafel)"
         }
       ],
-      "anmerkung": "1248 als Ritter (miles) unter Münzenberger Zeugen. Ein „Cunradus advocatus de Treise“ ist noch 1287 Zeuge (Baur S. 143); ob derselbe oder ein gleichnamiger Sohn, ist offen. Der Zeuge „Cunradus de Trese“ von 1220 (Nr. 9, S. 6) ist bei dieser Geburtsschätzung eher der Vater oder ein älterer Verwandter. Ehefrau nicht ermittelt."
+      "anmerkung": "Als Vogt 1243/44 bis 1258 bezeugt, 1248 als Ritter (miles) unter Münzenberger Zeugen; 1259 ist Werner von Bellersheim Vogt von Trais (Baur Nr. 80). Historisch gestorben vor dem 13.12.1272. Der „Cunradus advocatus de Treise“ von 1287 (Baur S. 143) ist daher ein Nachfahre oder Verwandter. Geburtsjahr unsicher: Küther (S. 46, 62) setzt ihn mit dem Zeugen Konrad von 1220 (Baur Nr. 9, S. 6) und dem Münzenberger Burgmann Konrad von 1231 gleich. Trifft das zu, wäre er eher um 1195–1210 geboren; sonst ist der Konrad von 1220 der Vater oder ein älterer Verwandter. Ehefrau nicht ermittelt."
     },
     {
       "id": "person-konrad-pfarrer-trais",
@@ -383,7 +390,7 @@
           "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=31"
         }
       ],
-      "anmerkung": "Erster namentlich bekannter Pfarrer von Trais. Nur 1242 belegt; dass er 1250 noch im Amt ist, ist ergänzt. Keinem Haus zugeordnet; eine Verwandtschaft mit dem gleichnamigen Vogt ist nicht belegt."
+      "anmerkung": "Nicht der erste bekannte Pfarrer von Trais: Schon 1226 ist ein Priester Heinrich genannt (Küther 1959, S. 43); 1263 heißt der Pfarrer Hartmann. Konrad ist nur 1242 belegt; dass er 1250 noch im Amt ist, ist ergänzt. Keinem Haus zugeordnet; eine Verwandtschaft mit dem gleichnamigen Vogt ist nicht belegt."
     },
     {
       "id": "person-eberwin-cranich",
@@ -441,9 +448,16 @@
           "autor": "Ludwig Baur",
           "fundstelle": "S. 212, Regest 13.12.1272: Tochter des Vogts zu Trais schenkt Güter in Ober-Hörgern an Arnsburg",
           "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=222"
+        },
+        {
+          "art": "fachliteratur",
+          "titel": "Trais-Münzenberg. Geschichte eines Dorfes und seiner Kirche im Mittelalter. In: Wetterauer Geschichtsblätter 7/8, S. 17–66",
+          "autor": "Waldemar Küther",
+          "erscheinungsjahr": 1959,
+          "fundstelle": "S. 47 (Tochter des verstorbenen Vogts Konrad), S. 62 (Stammtafel)"
         }
       ],
-      "anmerkung": "Belegt als Tochter „des Advokaten zu Treise“, Schwester des Ritters Wernher; Schwester verheiratet mit Gerhard von Huftersheim; Sohn Konrad Mönch in Arnsburg. Der Name des Vaters steht nicht in der Urkunde; Konrad ist erschlossen. Ehemann nicht ermittelt; um 1250 vermutlich verheiratet oder vor der Heirat."
+      "anmerkung": "Belegt als Tochter „des Advokaten zu Treise“, Schwester des Ritters Wernher; Schwester verheiratet mit Gerhard von Huftersheim; Sohn Konrad Mönch in Arnsburg. Bei der Schenkung von 1272 behält sie den Genuss auf Lebenszeit. Das Regest bei Baur nennt den Vater nicht mit Namen; nach Küther S. 47 heißt er Konrad und ist 1272 tot (Gudenus III Nr. 686, nach Küther zitiert, nicht eingesehen). Ehemann nicht ermittelt; um 1250 vermutlich verheiratet oder vor der Heirat."
     },
     {
       "id": "person-wernher-trais",
@@ -470,9 +484,16 @@
           "autor": "Ludwig Baur",
           "fundstelle": "S. 212 (Regest 13.12.1272, Ritter Wernher); S. 217 (Nr. 124, 18.12.1293, Richter zu Kaichen)",
           "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=227"
+        },
+        {
+          "art": "fachliteratur",
+          "titel": "Trais-Münzenberg. Geschichte eines Dorfes und seiner Kirche im Mittelalter. In: Wetterauer Geschichtsblätter 7/8, S. 17–66",
+          "autor": "Waldemar Küther",
+          "erscheinungsjahr": 1959,
+          "fundstelle": "S. 46 f. und S. 62 (Stammtafel)"
         }
       ],
-      "anmerkung": "Bruder Elisabeths, Sohn „des Advokaten zu Treise“; Konrad als Vater erschlossen. Dass der Ritter von 1272 und der Richter von 1293 dieselbe Person sind, ist wahrscheinlich, aber nicht gesichert."
+      "anmerkung": "Bruder Elisabeths, Sohn des Vogts Konrad (Name des Vaters nach Küther S. 47). Küther hält den Ritter von 1272 und den Richter von 1293 für dieselbe Person. Historisch 1292 mit einer Elisabeth verheiratet (Baur Nr. 246) und vor dem 9.4.1312 gestorben. Ein Wernher ist schon 1255 Zeuge; ob er dieser Sohn oder ein Bruder Konrads ist, bleibt bei Küther widersprüchlich (S. 46 gegen S. 62)."
     }
   ]
 }

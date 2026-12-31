@@ -26,7 +26,7 @@ erfunden; **[Fachwissen, prüfen]** = aus der Literatur bekannt, hier nicht nach
 
 **Nicht zugänglich:** Rösener, Hofämter an mittelalterlichen Fürstenhöfen (DA 45, 1989); Latzke, Hofamt, Erzamt und
 Erbamt (1970); Residenzen-Handbuch 15.I zum Königshof (Abruf gesperrt); Krieger zum Lehnsdienst (gesperrt); Spieß zum
-Lehnswesen; Homeyer, System des Lehnrechts; Küther 1959. Zu Hessen fand ich keine Spezialstudie über Hörigkeit.
+Lehnswesen; Homeyer, System des Lehnrechts. Küther 1959 ist inzwischen ausgewertet (`kuether-1959.md`). Zu Hessen fand ich keine Spezialstudie über Hörigkeit.
 
 ---
 
@@ -255,5 +255,5 @@ Rückfall bleibt `ergaenzt`.
 2. Folge an den Oberherrn in fränkischen oder Wetterauer Urkunden (Falkensteiner und Eppsteiner Lehnsbücher; Löffler 1994).
 3. Am Scan prüfen: AUB Nr. 43, 50, 116, 198, 212, 217, 280, 283 sowie S. 19 f. und S. 52 f. (Beträge, Ortsnamen; Lage von
    „Wanebach“ nicht ermittelt).
-4. Leiheform und Rechtsstand der Bauern in Trais selbst (Küther 1959, bestellt).
+4. Leiheform und Rechtsstand der Bauern in Trais selbst: Küther 1959 schweigt dazu; weiter offen.
 5. Wetterauer Regel für Kinder ungleicher Ehen (Weistümer, Kleines Kaiserrecht).

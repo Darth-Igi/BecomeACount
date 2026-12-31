@@ -32,13 +32,13 @@ Nur Fakten mit Fundstelle, keine Textwiedergabe.
 | 1198 | Nr. 2, S. 1 f. | Abt Heinrich von Fulda beurkundet einen Tausch Arnsburgs mit Kuno d. Ä. von Münzenberg (drei Hufen in Gulle); Zeuge **Wernher von Trais mit seinen Söhnen**, daneben Siegfried von Muschenheim | haus-trais (ältester Beleg), Fuldaer Präsenz |
 | 6.4.1250 | Nr. 56, S. 39 f. | Die Brüder von Klingenberg verkaufen Güter an Arnsburg (85 Mark Kölner Pfennige); **Konrad, Vogt von Trais**, ist einer der Bürgen; Zeugen u. a. Burggraf Erwin von Friedberg und Friedberger Schöffen; Einlager in Friedberg | recht-vogtei-trais, person-konrad-trais |
 | April 1250 | Nr. 57, S. 40 | **Ulrich von Münzenberg** bestätigt eine Schenkung des Wigand Faber, **Schöffe in Münzenberg** | person-ulrich-2-muenzenberg, Stadt Münzenberg |
-| 1258 | S. 52 f. | **Philipp von Falkenstein und alle Miterben in Münzenberg** schlichten zu Münzenberg einen Streit Arnsburgs mit den Leuten von Eberstadt (Weizenabgabe statt Diensten); vermittelt durch die Burgmannen (castrenses) Werner von Colnhausen und Werner von Birklar | Gemeinherrschaft nach 1255; Burgmannen |
-| 25.1.1259 | Nr. 80, S. 53 f. | Engelhard und Konrad von Weinsberg, **Miterben in Münzenberg**, verkaufen Land bei Holzheim an Arnsburg; Zeuge u. a. **Konrad, Vogt von Trais** (OCR „Dreise“) | Weinsberger 1259 noch Miterben (siehe K3) |
+| 1258 | Nr. 78, S. 52 f. | **Philipp von Falkenstein und alle Miterben in Münzenberg** schlichten in ihrem Hof zu **Eberstadt** (berichtigt 31.12.2026, vorher „zu Münzenberg“) einen Streit Arnsburgs mit den Leuten von Eberstadt (Weizenabgabe statt Diensten); vermittelt durch die Burgmannen (castrenses) Werner von Colnhausen und Werner von Birklar; Zeuge **Konrad, Vogt von Trais** (OCR „Dreise“) | Gemeinherrschaft nach 1255; Burgmannen; person-konrad-trais |
+| 25.1.1259 | Nr. 80, S. 53 f. | Engelhard und Konrad von Weinsberg, **Miterben in Münzenberg**, verkaufen Land bei Holzheim an Arnsburg; Zeuge u. a. **Werner von Bellersheim, Vogt von Trais** (berichtigt 31.12.2026, vorher irrtümlich Konrad) | Vogtei wechselt den Inhaber; Weinsberger 1259 noch Miterben (siehe K3) |
 | Jan. 1259 | Nr. 81, S. 54 | **Philipp von Falkenstein, imperialis aule camerarius**, und alle Miterben in Münzenberg: Verkauf eines Hofes in Eberstadt an Arnsburg | Kämmereramt 1259 |
 | 8.3.1270 | Nr. 125, S. 79 | Philipp d. Ä. von Falkenstein verkauft mit Zustimmung seiner Kinder Philipp und Wernher das Drittel am Hof Eberstadt an Arnsburg | Söhne Philipp II., Werner I. |
 | 18.8.1270 | Nr. 126, S. 79 | Abt Bertho und Konvent von Fulda billigen den Verkauf; Eberstadt war Fuldaer Lehen | Fulda als Lehnsherr im Münzenberger Raum |
 | Juli 1277 | S. 103 | Reinhard von Hanau als **nobilis vir**; Reitersiegel mit Löwenschild | Hanau edelfrei (K1) |
-| 1287 | S. 143 | Zeuge **Konrad, Vogt von Trais**, neben Werner von Muschenheim und Schöffen von Münzenberg | Vogtei bleibt bei der Familie |
+| 1287 | S. 143 | Zeuge **Konrad, Vogt von Trais**, neben Werner von Muschenheim und Schöffen von Münzenberg | Vogtei wieder bei der Familie (1259 war sie es nicht) |
 | 25.4.1291 | S. 162 f. | **Arnold, Schultheiß in Gambach**, urkundet über seinen Hof in Gambach; Zeuge Winrich, Vizepleban in Gambach; ausgestellt in Gambach | Gericht und Pfarrei Gambach |
 | 13.12.1272 | S. 212 (Regest) | Philipp und Wernher von Falkenstein beurkunden: **Elisabeth, Tochter des Vogts von Trais**, schenkt mit Zustimmung ihres Bruders, des **Ritters Wernher**, ihre Güter in Ober-Hörgern an Arnsburg; ihr Sohn Konrad ist Mönch dort; ihr Schwager ist Gerhard von Huftersheim | person-elisabeth-trais, person-wernher-trais |
 | 18.12.1293 | Nr. 124, S. 217 (Regest) | **Werner, Ritter von Trais, Richter des Gerichts zu Kaichen**, entscheidet einen Güterstreit zu Heldenbergen | Aufstieg der Familie in Gerichtsämter |
@@ -80,15 +80,15 @@ Gambach als Kleeberger Gut ist aber nur beim Ortsverein (Stufe 3) belegt.
 - Erzbistum Mainz, Archidiakonat Mariengreden (St. Maria ad Gradus), Dekanat Friedberg, Sendbezirk Trais-Münzenberg.
 - Fläche 1854: 1803 Morgen, davon 1427 Acker, 187 Wiesen, 190 Wald (Grundlage der Hufenschätzung).
 - Ehemals römischer Gutshof im Bereich der heutigen Autobahn.
-- LAGIS nennt **keine** Ersterwähnung 790 und keine Mühle; beides bleibt bei Wikipedia (ergänzt).
+- LAGIS nennt **keine** Ersterwähnung 790 und keine Mühle. Beides ist inzwischen über Küther 1959 (S. 21, 23) nach dem Codex Laureshamensis belegt.
 
 ## Entscheidungen beim Übertragen in `data/`
 
 | Punkt | Festlegung | Grund |
 |---|---|---|
-| Trais: Lehen oder Allod | Grundherrschaft und Zehnt als Fuldaer Lehen Münzenbergs, Gericht und Mühlenbann als Eigen | Fuldaer Rechte an Kirche und Zehnt belegt; Mischlage wie in `heimatort.md` vermutet; alles `ergaenzt` bis Küther 1959 |
-| Vogtei Trais | Herren von Trais, Lehen Münzenbergs | Vogt Konrad 1250 belegt; Lehnsherr erschlossen |
-| Patronat Trais | Fulda als unmittelbarer Inhaber | Ausgabe als Lehen vor 1300 nicht belegt |
+| Trais: Lehen oder Allod | Grundherrschaft und Zehnt als Fuldaer Lehen Münzenbergs, Gericht und Mühlenbann als Eigen | Fuldaer Rechte an Kirche und Zehnt belegt; Dorf als Fuldaer Lehen ab 1273 belegt (Küther S. 41), für 1250 Rückschluss; Form von Gericht und Mühle entscheidet Küther nicht; alles `ergaenzt` |
+| Vogtei Trais (geändert 31.12.2026) | Herren von Trais, **Amt** unter Münzenberg, vorher Lehen | Vogt Konrad 1250 als „advocatus noster“ belegt; Form erschlossen aus dem Wechsel 1259 (Küther S. 46) |
+| Patronat Trais (geändert 31.12.2026) | Münzenberg als Fuldaer Lehen, vorher Fulda unmittelbar | Rückschluss aus dem Münzenberger Erbe (Küther S. 40–42), `ergaenzt` |
 | Falkenstein | Haus der Wetterau ohne Stammsitz | Stammburg am Donnersberg liegt außerhalb; Schwerpunkt nach 1255 in der Wetterau |
 | Hanau | ohne `dienstherr` | edelfrei nach RHB-H |
 | Isenburg | Haus ohne Region und Personen | nur als Grundherr von Gambach nötig |
@@ -104,7 +104,7 @@ Die OCR-Datei deckt Heft 1 (bis 1299) samt Regestenteil ab; spätere Teile (14. 
 |---|---|---|
 | Konrad von Trais Zeuge 1220 | AUB Nr. 9, S. 6 | Nachweis haus-trais |
 | **Konrad, Pfarrer (plebanus) in Trais**, 6.6.1242 | AUB Nr. 32, S. 21 | neue Person `person-konrad-pfarrer-trais` |
-| Ulrich „junior“ von Münzenberg urkundet 1.12.1247 und März 1248; Konrad Vogt von Trais in der Zeugengruppe der **milites**; Werner Schultheiß in Münzenberg | AUB S. 36 f.; Nr. 53, S. 37 | Stand `ritter` gestützt; Sterbejahr Ulrichs I. auf 1239–1249 erweitert |
+| Ulrich „junior“ von Münzenberg urkundet 1.12.1247 und März 1248; Konrad Vogt von Trais in der Zeugengruppe der **milites**; Werner Schultheiß in Münzenberg | AUB S. 36 f.; Nr. 53, S. 37 | Stand `ritter` gestützt (seit 31.12.2026 `burgmann`, Küther S. 46, 55); Sterbejahr Ulrichs I. auf 1239–1249 erweitert |
 | Gambach: Ersterwähnung 798 (CL III Nr. 2917 = 3762d), genaue Koordinate, 1266 Güter des G. von Limburg, Patronat 1289–1304 Limburg, Kirche 1289, Pfarrei 1364, Wüstungen Altstadt und Bockenheim | LAGIS Gambach | Ersterwähnung belegt; Limburg-Nachweise an den Rechten; **`pfarrei` für 1250 entfernt** |
 | Ober-Hörgern: Ersterwähnung 1222; Gericht 1271 bei der Falkensteiner Teilung; **1250/60 halber Zehnt zu Hörgern Eppsteiner Lehen Eberwin Cranichs von Kransberg** | LAGIS Ober-Hörgern, nach Wagner, Eppsteinsche Lehensverzeichnisse S. 61 Nr. 72 | neuer Ort, Haus Eppstein, Person Eberwin Cranich, zwei Rechte |
 
@@ -114,6 +114,7 @@ Entscheidung: Wert 1240 nach NDB, Spanne bis 1249. Für den Start 1250 ändert s
 
 **Gambach, Pfarrei:** Widerspruch zwischen Ortsverein/Wikipedia (Lösung von Trais um 1200) und LAGIS (Kirche 1289, Pfarrei 1364).
 LAGIS Trais nennt 1323 nur Eberstadt und Münzenberg als Filialen. Für 1250 bleibt die Zugehörigkeit offen; prüfen über Kleinfeldt, Kirchenorganisation, S. 21.
+Küther (S. 34) setzt die Trennung bis Ende des 13. Jh. an, ohne ein Jahr zu nennen.
 
 ## Nachtrag 15.12.2026: Antworten zu den Fragen 5, 10, 15 und 22
 
@@ -126,9 +127,13 @@ LAGIS Trais nennt 1323 nur Eberstadt und Münzenberg als Filialen. Für 1250 ble
 
 Einzelheiten in `trais-kreuzplatte.md`.
 - **Belegt:** In der Kirche von Trais lag in der 1. Hälfte des 12. Jh. (stilkritisch, am ehesten um 1125) eine Grabplatte mit schlichtem Kreuz. Sie ist heute die Mensa des Altars in der Sakristei. Die Kirche war also schon vor 1150 Begräbnisort eines Vornehmen.
-- **Nur vermutet:** Die Herren von Hagen-Arnsburg könnten die Kirche als Fuldaer Lehen gehabt und dort ihre Grablege gehabt haben. Azzola nennt das selbst Spekulation, eine Verbindung sei nicht fassbar. Daraus folgt nichts für Patronat oder Lehnsform 1250. `recht-patronat-trais` bleibt unverändert und hat nur einen Hinweis in der `anmerkung` bekommen.
+- **Nur vermutet:** Die Herren von Hagen-Arnsburg könnten die Kirche als Fuldaer Lehen gehabt und dort ihre Grablege gehabt haben. Azzola nennt das selbst Spekulation, eine Verbindung sei nicht fassbar. Daraus folgt nichts für Patronat oder Lehnsform 1250. `recht-patronat-trais` bekam damals nur einen Hinweis in der `anmerkung`; geändert wurde es erst am 31.12.2026 nach Küther 1959.
 - **Genealogie Hagen-Arnsburg:** Azzola folgt Küther: Kuno 1057, Gertrud ∞ Eberhard von Hagen, Konrad I., Konrad II. Seine Datierungen weichen von der NDB ab (Konrad II.: 1129 statt 1138). Außerdem nennt er Konrad I. einmal „Kuno I.“. In den Daten gilt die Zählung der NDB.
-- **Seitenzahl Küther 1959:** Azzola nennt S. 17–66, Wikipedia S. 6–66. Am Band prüfen.
+- **Seitenzahl Küther 1959:** S. 17–66, am Band geprüft (31.12.2026). Die Angabe der Wikipedia (S. 6–66) ist falsch. Zu Konrad II. 1129/1138 sagt der Aufsatz nichts.
+
+## Nachtrag 31.12.2026: Küther 1959
+
+Auswertung, Entscheidungen des Menschen und Stand der Umsetzung in `kuether-1959.md`.
 
 ## Nicht angelegt, aber für den Erbfall 1255 nötig
 
@@ -138,9 +143,9 @@ erbberechtigte Schwestern und eine siebte als Äbtissin. Ob sie angelegt werden,
 
 ## Noch zu beschaffen bzw. zu prüfen
 
-1. **Küther 1959** (bestellt): Allod oder Lehen, Gericht, Vogtei, Herren von Trais, Hufen, Mühle.
+1. ~~**Küther 1959**~~: erledigt (31.12.2026), siehe `kuether-1959.md`. Hufen, Bauernstand und Mühlenbann bleiben offen.
 2. **LAGIS Gambach** als Textkopie (Datei enthält nur die Adresse), dazu LAGIS Münzenberg und Ober-Hörgern.
 3. **Löffler 1994**, Bd. 2 (Regesten): Ankaufsjahre der Anteile (K3), Falkensteiner Genealogie, Heirat Isengard.
 4. Regesta Imperii V (Richard von Cornwall) für die Vergabe des Kämmereramts 1257.
-5. Am Scan prüfen: AUB S. 53 f. (Konrad von Trais als Zeuge 1259), S. 143 (Urkundennummer 1287), S. 162 f. (Gambach 1291).
-6. Codex Laureshamensis (Glöckner) für Trais 790 und Gambach 798.
+5. Am Scan prüfen: AUB S. 52–54 (Vogt von Trais 1258 Konrad, 1259 Werner von Bellersheim), S. 143 (Urkundennummer 1287), S. 162 f. (Gambach 1291).
+6. Codex Laureshamensis (Glöckner) für Trais 790 (Nr. 2983 = 3756c, nach Küther) und Gambach 798.

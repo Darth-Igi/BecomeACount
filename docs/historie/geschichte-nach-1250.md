@@ -31,8 +31,8 @@ Kürzel der Quellen wie in `wetterau-1250.md` und `stand-der-haeuser.md` (AUB, N
 | Namen der Erbinnen | Isengard (Falkenstein), Adelheid (Hanau) belegt; Mechtild (Engelhard von Weinsberg), Irmengard (Konrad von Weinsberg), Agnes (Schöneberg), Hedwig (Pappenheim) **unsicher** | RHB-F S. 415; RHB-H S. 550; übrige nach Wikipedia „Münzenberger Erbschaft“ (Demandt 1972, Löwenstein 2014) |
 | Gemeinsam verwaltete Herrschaften | Münzenberg, Assenheim, Dreieichenhain, mit Landgericht Assenheim, Wildbann Dreieich und Burg Hain | RHB-F S. 415 |
 | Real geteilt | u. a. Burg und Ort Babenhausen 1255 ungeteilt an Hanau | RHB-H (Babenhausen) S. 553 |
-| Miterben handeln gemeinsam | 1258 Philipp von Falkenstein „und alle Miterben in Münzenberg“ schlichten zu Münzenberg; 25.1.1259 Engelhard und Konrad von Weinsberg als Miterben | AUB S. 52 f.; Nr. 80, S. 53 f. |
-| Rechtsform | Burg Münzenberg Allod oder Lehen **unsicher** (Wikipedia: Allod) | `heimatort.md`, mit Löffler 1994 prüfen |
+| Miterben handeln gemeinsam | 1258 Philipp von Falkenstein „und alle Miterben in Münzenberg“ schlichten in Eberstadt; 25.1.1259 Engelhard und Konrad von Weinsberg als Miterben | AUB S. 52 f.; Nr. 80, S. 53 f. |
+| Rechtsform | Burg Münzenberg 1255 wohl Eigen (Wikipedia: Allod); 1294 gelten Burg und Altstadt als Eigen, Neustadt und zugehörige Dörfer als Lehen | Reimer I 747, nach Küther 1959, S. 38 zitiert, nicht eingesehen; mit Löffler 1994 prüfen |
 
 ## Anteilskäufe Falkensteins
 
@@ -56,9 +56,9 @@ Käufer waren nach Rabeler die Söhne Philipps I. (Philipp II. und Werner I.), n
 | Werner I. von Falkenstein (`person-werner-1-falkenstein`) | 1271 Linie Lich; begründet die Burg Lich als neuen Mittelpunkt; gest. 1298/1300 | RHB-F S. 413, 417 |
 | Reinhard I. von Hanau (`person-reinhard-1-hanau`) | 1269 Mainzer Truchsessenamt; 1275 Landvogt in der Wetterau; gest. 1281 **unsicher** | RHB-H S. 550; Todesjahr nur Wikipedia |
 | Adelheid von Münzenberg (`person-adelheid-muenzenberg`) | 1273 durch König Rudolf aus dem Ministerialenstand entlassen; 1283 Bestätigung mit Einbeziehung des Sohnes Ulrich | RHB-H S. 550 |
-| Konrad, Vogt von Trais (`person-konrad-trais`) | 1259 Zeuge; 1287 ein Konrad, Vogt von Trais, Zeuge (derselbe oder Sohn) | AUB Nr. 80; S. 143 |
-| Elisabeth von Trais (`person-elisabeth-trais`) | 13.12.1272 Schenkung in Ober-Hörgern an Arnsburg | AUB S. 212 |
-| Wernher von Trais (`person-wernher-trais`) | 1272 Ritter; 18.12.1293 Richter des Gerichts zu Kaichen | AUB S. 212; S. 217 |
+| Konrad, Vogt von Trais (`person-konrad-trais`) | 1258 zuletzt als Vogt bezeugt; am 25.1.1259 ist Werner von Bellersheim Vogt; gest. vor 13.12.1272. 1287 und 1295 wieder ein Konrad, Vogt von Trais (Nachfahre oder Verwandter) | AUB Nr. 78, 80; S. 143; Küther 1959, S. 46 f. |
+| Elisabeth von Trais (`person-elisabeth-trais`) | 13.12.1272 Schenkung in Ober-Hörgern an Arnsburg, Genuss auf Lebenszeit vorbehalten | AUB S. 212 |
+| Wernher von Trais (`person-wernher-trais`) | 1272 Ritter; 1292 mit Frau Elisabeth Verkauf in Langgöns; 18.12.1293 Richter des Gerichts zu Kaichen; gest. vor 9.4.1312 | AUB S. 212; Nr. 246; S. 217; Küther 1959, S. 47 |
 | Eberwin Cranich von Kransberg (`person-eberwin-cranich`) | vor 1258 Verkauf von Gütern in Eberstadt an Arnsburg | AUB S. 52 f. |
 
 ## Weitere Ereignisse der Region bis 1400 (Auswahl)
@@ -72,10 +72,12 @@ Käufer waren nach Rabeler die Söhne Philipps I. (Philipp II. und Werner I.), n
 | 1280 | Eppstein erwirbt ein Viertel des Cleeberger Erbes mit Anteilen an den Burgen Cleeberg und Obermörlen | RHB-E S. 379 |
 | 1289–1305 | Gerhard (II.) von Eppstein Erzbischof von Mainz | RHB-E S. 378 |
 | 1308–1320 | Butzbach geht von Hanau an Falkenstein; Stadtrecht 1321 | RHB-F (Butzbach) S. 418 |
-| 1323 | Trais eigene Pfarrei mit Filialen Eberstadt und Münzenberg; Hanau schenkt das Patronat an Arnsburg | LAGIS Trais (`wetterau-1250.md`) |
+| 1323 | Trais eigene Pfarrei mit Filialen Eberstadt und Münzenberg; Hanau gibt Dorf, Zehnt und Kirche an Arnsburg, behält aber Gerichtsbarkeit und Herbergsrecht; 30.8. Inkorporation der Kirche | LAGIS Trais (`wetterau-1250.md`); Küther 1959, S. 42, 44 |
+| 1345 | Die Vogtei Trais ist erblich: Konrad Vogt weist seiner Frau darin ihr Wittum an | Küther 1959, S. 48 |
+| 1360/61 | Eberstadt wird eigene Pfarrei (Entfernung, Hochwasser der Wetter) | Küther 1959, S. 35; LAGIS Eberstadt (1361) |
 | 1364–1366 | Reichskrieg gegen Philipp VI. von Falkenstein als Landfriedensbrecher (Ulrich III. von Hanau Landvogt, Wetterauer Städte unter Frankfurt) | RHB-F S. 415 f. |
 | 1374 | Reifenberger Fehde, Erstürmung Königsteins, Lösegeld 10.500 Gulden | RHB-F S. 416 |
-| 1376 | Münzenberg löst sich von der Mutterkirche Trais **unsicher** | Wikipedia (`heimatort.md`) |
+| 1376 | Münzenberg eigene Pfarrei, Lösung von Trais; Zeitpunkt **strittig** (Küther: um 1200, zweite Etappe im 14. Jh.; Send bis zur Reformation bei Trais) | LAGIS Münzenberg; Küther 1959, S. 34, 39 f. |
 | bis 1380 | Kloster Arnsburg Grablege der Herren von Hanau | RHB-H S. 551 |
 | 1397 | König Wenzel erhebt Philipp VII. von Falkenstein in den Grafenstand; Ende der Ministerialität | RHB-F S. 413 |
 | 1418 | Falkenstein erlischt im Mannesstamm (Erzbischof Werner von Trier) | RHB-F S. 414, 416 |

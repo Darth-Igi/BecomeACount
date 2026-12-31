@@ -2,6 +2,8 @@
 
 Stand: 13.12.2026, Agent `historiker`. Status: Recherche abgeschlossen, Empfehlung offen zur Entscheidung durch den Lead bzw. Menschen.
 
+**Nachtrag 31.12.2026:** Küther 1959 ist ausgewertet (`kuether-1959.md`). Die betroffenen Angaben zu Trais sind unten berichtigt; Übertragungsvorlage und Beschaffungsanleitung bleiben als Stand von damals stehen.
+
 ## Kennzeichnung
 
 - **[B: …]** = belegt, mit Kurzverweis auf die Quellenliste am Ende (Q1, Q2 …).
@@ -37,19 +39,19 @@ Nicht zu verwechseln mit Trais-Horloff (Stadt Hungen).
 | Koordinaten | 50,465 N, 8,789 O | [B: Q3] |
 | Entfernung Arnsburg | etwa 3 km nordöstlich | [E] aus Karte abgeleitet |
 | Entfernung Reichsburg Friedberg | etwa 17 km südlich | [E] aus Karte abgeleitet |
-| Ersterwähnung | 790: Schenkung des Wolfhelm an Lorsch (Lorscher Codex); im 8. Jh. weitere Schenkungen an Lorsch und Fulda; um 800 werden Kirche und Mühle genannt | [B?: Q3; Jubiläumsschrift „1200 Jahre“ 1990 bestätigt das Jahr indirekt, Q14] |
-| Oberherr / Lehnsherr | Abtei Fulda als Oberherr; Lehen an die Herren von Münzenberg | [B?: Q3] |
-| Rechtsstatus 1255 | in Q3 und Q11 zugleich als **Allod** im Münzenberger Erbe bezeichnet | Widerspruch, siehe unten |
+| Ersterwähnung | 790: Schenkung des Wolfhelm an Lorsch (Lorscher Codex); im 8. Jh. weitere Schenkungen an Lorsch und Fulda; 793 oder 796 ein Mühlplatz, um 800 die Kirche | [B: Küther 1959, S. 21–28, nach Codex Laureshamensis und Fuldaer Urkundenbuch; Lesung 793 statt 790 möglich] |
+| Oberherr / Lehnsherr | Abtei Fulda als Oberherr; Lehen an die Herren von Münzenberg | Fuldaer Lehen belegt ab 1273 (Hanau) [B: Küther 1959, S. 41]; für 1250 Rückschluss [E] |
+| Rechtsstatus 1255 | Fuldaer Lehen, nicht Allod | [E]; die Allod-Angabe in Q3 und Q11 hat bei Küther keine Stütze |
 | Herrschaft nach 1255 | Gemeinherrschaft: ab 1256 3/6 Falkenstein, ab 1272 4/6, ab 1286 5/6; Hanau 1/6 | [B: Q3, Q11] |
-| Ortsadel / Vogtei | „Herren von Trais“ als Burgmannen Konrads von Münzenberg; zeitweise Inhaber der Vogtei über den Ort | [B?: Q3, gestützt auf Küther 1959] |
+| Ortsadel / Vogtei | „Herren von Trais“ als Burgmannen in Münzenberg (1231); 1243/44–1258 Konrad als Vogt, 1259 Werner von Bellersheim; Vogtei erblich spätestens 1345 | [B: Küther 1959, S. 46, 48, 55] |
 | Gericht um 1250 | Dorfgericht unter Münzenberger Vogtei; Schultheiß und Schöffen aus dem Dorf | [E] Normalform in der Wetterau; Trais-spezifisch nicht ermittelt |
-| Pfarrei | **Mutterkirche** (Marien- und Pankratiuspatrozinium); Filialen Münzenberg und Eberstadt; Erzbistum Mainz, Archidiakonat St. Maria ad Gradus, Dekanat Friedberg. Münzenberg löst sich erst 1376 als eigene Pfarrei; Gambach schon um 1200 | [B?: Q3, Q11, Q5; zu Kleinfeldt/Weirich 1937, S. 34] |
+| Pfarrei | **Mutterkirche** (Marien- und Pankratiuspatrozinium); Filialen Münzenberg und Eberstadt; Erzbistum Mainz, Archidiakonat St. Maria ad Gradus, Dekanat Friedberg. Münzenberg hat 1250 einen eigenen Pleban, das Sendgericht bleibt bei Trais; Zeitpunkt der Lösung strittig (um 1200 oder 14. Jh., LAGIS 1376). Eberstadt löst sich 1360/61, Gambach bis Ende des 13. Jh. | [B: Küther 1959, S. 34 f., 39 f.; LAGIS] |
 | Patronat | zunächst Fulda; in der ersten Hälfte des 14. Jh. Fuldaer Lehen an Hanau, 1323 von Hanau an Arnsburg gegeben | [B?: Q3] |
 | Kirchenbau | älteste Teile um 1100 | [B?: Q3] |
 | Grablege (Nachtrag 19.12.2026) | In der Sakristei liegt eine inschriftlose Kreuzplatte (1,73 × bis 0,60 m), heute als Altarmensa genutzt, ursprünglich Grabplatte in der Kirche. Stilkritisch datiert in die 1. Hälfte des 12. Jh. (um 1100 bis vor 1150, am ehesten um 1125). Wer dort begraben lag, ist unbekannt. Hagen-Arnsburg oder die Herren von Trais vermutet Azzola nur (selbst „Spekulation“). Eine zweite, ungeschmückte Grabplatte aus wohl dem 14. Jh. ist in die Kirchhofmauer eingelassen | [B: Q18, S. 58 f., Anm. 17]; Zuordnung [E]; Details `trais-kreuzplatte.md` |
 | Zehnt | Fuldaer Lehen. Der halbe Zehnt liegt (spätestens 1378) bei den Herren von Muschenheim; ein Drittel davon wird an Arnsburg verkauft, mit Zustimmung von Fulda, Hanau und Falkenstein | [B: Q6, HStAM Urk. 76, 2837, 2.10.1378] |
 | Flurname | „vor dem Eiling bei Münzenberg“ (Eigengüter der Muschenheimer) | [B: Q6] |
-| Mühle | Mühle seit etwa 800 genannt; Lage an der Wetter | [B?: Q3]; Mühlenbann im 13. Jh. [E] |
+| Mühle | Mühlplatz an der Wetter 793 oder 796 genannt | [B: Küther 1959, S. 23]; Mühlenbann im 13. Jh. [E] |
 | Abgaben der Bauern um 1250 | Zehnt (Groß- und Kleinzehnt), Grundzins an Grund- bzw. Lehnsherren, Bede, Fastnachtshuhn, Fronden für die Burg | [E] typische Lasten in der Wetterau; Einzelnachweis für Trais fehlt |
 | Einwohner um 1250 | 80–180 (etwa 15–30 Hofstellen) | [E] Schätzung |
 | Römisches | Limeskastell Alteburg nördlich des Orts; eine Römerstraße durchzieht die Gemarkung | [B: Q3 nach Baatz/Herrmann 2002, S. 446] |
@@ -61,13 +63,13 @@ Nicht zu verwechseln mit Trais-Horloff (Stadt Hungen).
 - **Altenburg** bei Arnsburg: Benediktinergründung 1151, von Kuno I. zugunsten der Zisterze Arnsburg aufgegeben. Ehemalige Klosterstelle, keine Dorfwüstung. [B: Q1]
 - **Hammelshausen**: Wüstung südlich von Münzenberg an einem „Judenpfad“. [B?: nur Suchauszug eines Aufsatzes in den *Denkmalpflege & Kulturgeschichte*-Heften (UB Heidelberg), Volltext nicht abrufbar]
 
-**Quellenlage:** Gut. Es gibt eine eigene Monographie zum mittelalterlichen Dorf (Küther 1959, 60 Seiten), eine Jubiläumsschrift (1990), Kirchenorganisation (Kleinfeldt/Weirich), die Denkmaltopographie, Urkunden im Arnsburger Urkundenbuch (Baur) und Fuldaer Lehnsreverse im Staatsarchiv Marburg (Urk. 76).
+**Quellenlage:** Gut. Es gibt eine eigene Monographie zum mittelalterlichen Dorf (Küther 1959, S. 17–66), eine Jubiläumsschrift (1990), Kirchenorganisation (Kleinfeldt/Weirich), die Denkmaltopographie, Urkunden im Arnsburger Urkundenbuch (Baur) und Fuldaer Lehnsreverse im Staatsarchiv Marburg (Urk. 76).
 
-**Offener Widerspruch:** Wikipedia nennt Trais einerseits Fuldaer Lehen der Münzenberger und andererseits Allod im Erbe von 1255. Denkbar ist eine Mischlage: Grundherrschaft und Zehnt unter Fulda, Gerichts- und Vogteirechte als Eigen. Klärung über Küther 1959 oder Löffler 1994.
+**Lehen oder Allod (geklärt, soweit möglich, 31.12.2026):** Wikipedia nennt Trais einerseits Fuldaer Lehen der Münzenberger und andererseits Allod im Erbe von 1255. Küther stützt nur das Lehen, belegt ab 1273. Die Rechtsform des Gerichts entscheidet er nicht; in den Daten bleibt es Eigen (`ergaenzt`). Löffler 1994 steht noch aus.
 
 **Spielerisches Potenzial (Beschreibung, keine Regel):**
 - Die Burg Münzenberg ist in Sichtweite. Der Aufstieg vom Dorf in die Burgmannschaft ist durch die Herren von Trais vorgezeichnet.
-- Die Städter von Münzenberg gehen bis 1376 in Trais zur Kirche. Das Dorf ist damit kirchlich der Mittelpunkt, und die Abspaltung ist ein historischer Konflikt mit Datum.
+- Trais ist kirchlich der Mittelpunkt: Mutterkirche und Sendgericht auch für die Städter von Münzenberg, die 1250 aber schon einen eigenen Pleban haben. Die Abspaltung ist ein historischer Konflikt, ihr Zeitpunkt strittig.
 - Vier Akteure mit eigenen Ansprüchen auf ein und dasselbe Dorf: Fulda (Oberherr, Patronat, Zehnt), Münzenberg bzw. nach 1255 die Ganerben (Falkenstein, Hanau …), Kloster Arnsburg (kauft Zehntanteile und Patronat) und der Ortsadel (Trais, Muschenheim).
 - Mühle an der Wetter, Römerruinen (Steinbruch, Sagen), Nähe zur Straße über Butzbach.
 
@@ -147,7 +149,7 @@ Nicht zu verwechseln mit Heuchelheim bei Gießen (Lahn).
 3. **Spielerisches Potenzial:** Mutterkirche der Stadt Münzenberg, Fuldaer Zehnt in Händen des Niederadels, Verkäufe an Arnsburg, Ganerbschaft ab 1255 mit dem Aufkauf durch Falkenstein bis 1286. Daraus ergeben sich viele belegte Konfliktlinien, ohne dass etwas erfunden werden muss. Die Herren von Trais als Burgmannen sind das historische Vorbild für den Weg, den der Spieler gehen soll.
 4. **Variante:** Gambach eignet sich als Nachbarort der Detailkarte (fremde Herrschaft direkt an der Gemarkungsgrenze), Heuchelheim als möglicher Alternativstart im Süden.
 
-**Einschränkung:** Vor einer Festlegung von Einzelheiten sollte Küther 1959 eingesehen werden (Allod oder Lehen, Gericht, Vogtei, Hufenzahl). Die Grundentscheidung hängt davon nicht ab.
+**Einschränkung:** Küther 1959 ist eingesehen (31.12.2026). Er klärt Lehen und Vogtei weitgehend, nicht aber Hufenzahl, Bauernstand und Dorfgericht um 1250.
 
 ---
 
@@ -206,7 +208,7 @@ Rangstufen nach Skill `historische-quellen`: 1 = Edition/Regest, 2 = Fachliterat
 |---|---|---|
 | Q1 | Dieter Rübsamen: Münzenberg, von. In: NDB 18 (1997), S. 551–552. https://www.deutsche-biographie.de/gnd119295091.html | 2 |
 | Q2 | Staatliche Schlösser und Gärten Hessen: Burgruine Münzenberg, Geschichte. https://schloesser-hessen.de/en/burgruine-muenzenberg/geschichte | 3 |
-| Q3 | Wikipedia: Trais (Münzenberg). https://de.wikipedia.org/wiki/Trais-Münzenberg. Die Einzelnachweise dort: Küther, *Trais-Münzenberg. Geschichte eines Dorfes und seiner Kirche im Mittelalter*, Wetterauer Geschichtsblätter 7/8 (1959), S. 6–66; Kleinfeldt/Weirich 1937, S. 34; Baatz/Herrmann 2002, S. 446; LAGIS Trais (ID 440015040) | 4 (Einstieg) |
+| Q3 | Wikipedia: Trais (Münzenberg). https://de.wikipedia.org/wiki/Trais-Münzenberg. Die Einzelnachweise dort: Küther, *Trais-Münzenberg. Geschichte eines Dorfes und seiner Kirche im Mittelalter*, Wetterauer Geschichtsblätter 7/8 (1959), dort irrtümlich S. 6–66, richtig S. 17–66; Kleinfeldt/Weirich 1937, S. 34; Baatz/Herrmann 2002, S. 446; LAGIS Trais (ID 440015040) | 4 (Einstieg) |
 | Q4 | Wikipedia: Ober-Hörgern. https://de.wikipedia.org/wiki/Ober-H%C3%B6rgern. Darin: Baur AUB Nr. 19, 261; Kuczera 2003, S. 166; Müller 1986, S. 31–33; Reichardt 1973, S. 192 f. | 4 (Einstieg) |
 | Q5 | Wikipedia: Gambach (Münzenberg). https://de.wikipedia.org/wiki/Gambach_(Münzenberg). Darin: Glöckner, Codex Laureshamensis III Nr. 2917; Baur AUB Nr. 541, 869, 877; Kuczera 2003 | 4 (Einstieg) |
 | Q6 | Hessisches Staatsarchiv Marburg, Urk. 76 Fulda, Lehenreverse, Nr. 2837, 2.10.1378 (Lehnsauftrag Richards von Muschenheim; Zehnt zu Trais). https://www.archivportal-d.de/item/PECIZLK4UYNK5V3GCTBJA5GSZY6W7ZWD (CC BY 4.0) | 1 |
@@ -223,13 +225,13 @@ Rangstufen nach Skill `historische-quellen`: 1 = Edition/Regest, 2 = Fachliterat
 | Q17 | Stadt Reichelsheim: Geschichte von Heuchelheim (PDF, Suchauszug). https://www.stadt-reichelsheim.de/freizeit-tourismus/tourismus/heuchelheimer-runde/geschichte-von-heuchelheim-1.pdf | 3 |
 | Q18 | Friedrich Karl Azzola: Die frühe, hochmittelalterliche Kreuzplatte in der Sakristei der Kirche von Trais-Münzenberg. In: Wetterauer Geschichtsblätter 41 (1992), S. 57–67. Der Sonderdruck liegt als Scan in `quellen-lokal/` (nicht im Repo). Der maschinenschriftliche Vermerk „Das Kleindenkmal 19 (1995), 2“ bezeichnet eine Zweitverwertung, keine Neufassung. Auswertung in `trais-kreuzplatte.md` | 2 |
 
-**Nachtrag 19.12.2026 zu Q3/Küther:** Azzola (Q18, Anm. 16) zitiert Küther 1959 mit **S. 17–66**, Wikipedia mit S. 6–66. Die Seitenzahlen am gelieferten Band prüfen.
+**Nachtrag 19.12.2026 zu Q3/Küther:** Azzola (Q18, Anm. 16) zitiert Küther 1959 mit **S. 17–66**, Wikipedia mit S. 6–66. Am Band geprüft (31.12.2026): **S. 17–66** ist richtig.
 
 ## Beschaffung und Ablage der Quellen (Stand 13.12.2026)
 
 | Werk | Stand | Zweck |
 |---|---|---|
-| Waldemar Küther: *Trais-Münzenberg. Geschichte eines Dorfes und seiner Kirche im Mittelalter*, Wetterauer Geschichtsblätter 7/8 (1959), S. 6–66 | bestellt, kommt in etwa einer Woche | Schlüsselquelle für Kandidat 1: Allod oder Lehen, Gericht, Vogtei, Herren von Trais, Hufen |
+| Waldemar Küther: *Trais-Münzenberg. Geschichte eines Dorfes und seiner Kirche im Mittelalter*, Wetterauer Geschichtsblätter 7/8 (1959), S. 17–66 | liegt vor, ausgewertet in `kuether-1959.md` (31.12.2026) | Schlüsselquelle für Kandidat 1: Allod oder Lehen, Gericht, Vogtei, Herren von Trais, Hufen |
 | Ludwig Baur: *Urkundenbuch des Klosters Arnsburg in der Wetterau*, Darmstadt 1849–1851 (abgekürzt AUB) | liegt dem Menschen als PDF vor | Primärquelle für Trais, Gambach und Hörgern |
 | LAGIS, Historisches Ortslexikon Hessen | vom Menschen abzurufen (Anleitung unten) | Ersterwähnung, Herrschaft, Gericht, Kirche, Einwohner, Wüstungen |
 | Anette Löffler: *Die Herren und Grafen von Falkenstein (Taunus). Studien zur Territorial- und Besitzgeschichte, zur reichspolitischen Stellung und zur Genealogie eines führenden Ministerialengeschlechts 1255–1418* (Quellen und Forschungen zur hessischen Geschichte 99), Darmstadt 1994, ISBN 3-88443-188-9 | nicht gefunden; Fernleihe, Ersatz unten | Erbteilung 1255–1286, Falkensteiner Besitz, Prüfung der Angabe „Richard von Cornwall 1257“ |
@@ -344,7 +346,7 @@ Die Liste ist nach Priorität geordnet: Trais, Gambach und Heuchelheim zuerst, d
 
 ## Offene historische Punkte
 
-1. Trais 1255: Allod oder Fuldaer Lehen? (Widerspruch in Q3 und Q11)
-2. Gericht und Vogtei in Trais um 1250: Wer war Schultheiß bzw. Vogt? Ab wann treten die Herren von Trais auf?
-3. Ein Archivportal-Regest (Fulda-Lehen an Hanau, Dorf „Treysa“) identifiziert den Ort als „Stadtteil Echzell“. Ob Trais bei Münzenberg, Trais-Horloff oder ein anderer Ort gemeint ist, ist ungeklärt. Bis zur Klärung nicht für Trais bei Münzenberg verwenden.
+1. ~~Trais 1255: Allod oder Fuldaer Lehen?~~ Fuldaer Lehen, belegt ab 1273, für 1255 Rückschluss (Küther 1959, S. 40 f.).
+2. Gericht in Trais um 1250: Schultheiß weiter unbekannt. Vogt ist Konrad (1243/44–1258); die Herren von Trais treten ab 1151 auf (Küther 1959, S. 45 f.).
+3. Ein Archivportal-Regest (Fulda-Lehen an Hanau, Dorf „Treysa“) identifiziert den Ort als „Stadtteil Echzell“. Ob Trais bei Münzenberg, Trais-Horloff oder ein anderer Ort gemeint ist, war ungeklärt. **Nachtrag 31.12.2026:** Küther (S. 41) bezieht das Fuldaer Lehen Hanaus auf unser Trais. Der Widerspruch zur Ortsangabe des Archivportals bleibt vermerkt; wir folgen Küther.
 4. Lage der Wüstungen Hammelshausen und „Altstadt“ (Gambach). Außerdem prüfen, ob „Dudilinsheim“ dasselbe ist wie Düdelsheim. Prüfen über LAGIS (Wüstungen) oder das Hessische Ortsnamenbuch.

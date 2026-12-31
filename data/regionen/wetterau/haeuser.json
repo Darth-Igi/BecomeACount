@@ -95,19 +95,19 @@
       "id": "haus-trais",
       "name": "Herren von Trais",
       "typ": "geschlecht",
-      "stand": "ritter",
+      "stand": "burgmann",
       "region": "region-wetterau",
       "stammsitz": "ort-trais",
       "oberhaupt": "person-konrad-trais",
       "dienstherr": "haus-muenzenberg",
-      "beschreibung": "Ortsadel von Trais. 1198 bezeugt Wernher von Trais mit seinen Söhnen eine Fuldaer Urkunde. 1250 bürgt Konrad, Vogt von Trais, neben Friedberger Burgmannen für einen Verkauf an Arnsburg; er erscheint noch 1259 und (er selbst oder ein gleichnamiger Nachfolger) 1287 als Zeuge. Sein Sohn Wernher ist 1272 Ritter, 1293 Richter des Gerichts zu Kaichen. Das historische Vorbild für den Aufstieg aus dem Dorf in die Burgmannschaft.",
+      "beschreibung": "Ortsadel von Trais und Burgmannen auf der Burg Münzenberg. Schon 1151 werden Wasmud und Heinrich von Trais genannt; 1198 bezeugt Wernher von Trais mit seinen Söhnen eine Fuldaer Urkunde. 1250 bürgt Konrad, Vogt von Trais, neben Friedberger Burgmannen für einen Verkauf an Arnsburg; 1258 ist er zuletzt als Vogt bezeugt, 1259 hat Werner von Bellersheim das Amt. Konrads Sohn Wernher ist 1272 Ritter, 1293 Richter des Gerichts zu Kaichen. Das Wappen zeigt zwei Querbalken. Das örtliche Vorbild für den Dienst in der Burgmannschaft.",
       "quelle": "belegt",
       "nachweis": [
         {
           "art": "edition",
           "titel": "Ludwig Baur (Hg.): Urkundenbuch des Klosters Arnsburg in der Wetterau, Darmstadt 1849–1851",
           "autor": "Ludwig Baur",
-          "fundstelle": "Nr. 2 (1198) S. 2; Nr. 9 (1220) S. 6; Nr. 56 (6.4.1250) S. 39 f.; Nr. 80 (1259) S. 53 f.; S. 143 (1287)",
+          "fundstelle": "Nr. 2 (1198) S. 2; Nr. 9 (1220) S. 6; Nr. 56 (6.4.1250) S. 39 f.; Nr. 78 (1258) S. 52 f.; S. 143 (1287)",
           "url": "https://mdz-nbn-resolving.de/details:bsb11697662"
         },
         {
@@ -125,12 +125,14 @@
           "url": "https://www.digitale-sammlungen.de/de/view/bsb11697662?page=222"
         },
         {
-          "art": "wikipedia",
-          "titel": "Trais (Münzenberg). In: Wikipedia, nach Küther 1959 (Herren von Trais als Burgmannen der Münzenberger)",
-          "url": "https://de.wikipedia.org/wiki/Trais-Münzenberg"
+          "art": "fachliteratur",
+          "titel": "Trais-Münzenberg. Geschichte eines Dorfes und seiner Kirche im Mittelalter. In: Wetterauer Geschichtsblätter 7/8, S. 17–66",
+          "autor": "Waldemar Küther",
+          "erscheinungsjahr": 1959,
+          "fundstelle": "S. 45–47 (1151; 1231 Konrad Burgmann), S. 55 (Burgmannen), S. 61 (Wappen), S. 62 (Stammtafel)"
         }
       ],
-      "anmerkung": "Existenz (seit 1198, 1220 Konrad von Trais als Zeuge), Vogtamt 1250 und Ritterstand sind belegt: 1248 steht der Vogt Konrad in einer Urkunde Ulrichs von Münzenberg in der Gruppe der milites, 1272 sein Sohn Wernher als Ritter. Damit ist Stand „ritter“ (Stufe 4) für 1250 gestützt; das Vogtamt über das eigene Dorf entspricht eher dem Dorfvogt (Stufe 2) als Stufe 6, „burgmann“ erst nach Bestätigung durch Küther 1959 (docs/historie/stand-der-haeuser.md). Ergänzt ist dienstherr Münzenberg (Burgmannen der Münzenberger nur nach Wikipedia/Küther; die Zeugenschaft 1248 unter Münzenberger Leuten passt dazu). Küther 1959 abgleichen. Azzola (Wetterauer Geschichtsblätter 41, 1992, S. 59) nennt die Herren von Trais als möglichen Familienkreis zur Kreuzplatte des frühen 12. Jh. in der Kirche. Das ist nur eine Vermutung, denn die Familie ist erst 1198 bezeugt; nicht als Tatsache übernehmen."
+      "anmerkung": "Belegt sind Existenz (1151 nach Küther, 1198 und 1220 bei Baur), Vogtamt 1250 und Ritterstand: 1248 steht der Vogt Konrad in einer Urkunde Ulrichs von Münzenberg in der Gruppe der milites, 1272 sein Sohn Wernher als Ritter. Stand „burgmann“ (Stufe 5): Konrad ist 1231 Burgmann in Münzenberg (Gudenus III 1100, nach Küther S. 46 zitiert, nicht eingesehen); Küther nennt die Familie S. 55 zusammenfassend Burgmannen. Ein Burglehen beschreibt erst ein Verzeichnis um 1420, daher ist für 1250 keines als Recht angelegt. Das Vogtamt über das eigene Dorf entspricht eher dem Dorfvogt (Stufe 2) als Stufe 6 (docs/historie/stand-der-haeuser.md). Ergänzt ist dienstherr Münzenberg: Burgmannschaft und „advocatus noster“ 1250 stützen den Dienst; dass die Familie rechtlich unfrei war, sagt Küther nicht ausdrücklich. Für einen Aufstieg aus dem Bauernstand gibt es keinen Beleg. 1287 und 1295 heißt wieder ein Konrad Vogt, wohl ein Nachfahre. Azzola (Wetterauer Geschichtsblätter 41, 1992, S. 59) nennt die Herren von Trais als möglichen Familienkreis zur Kreuzplatte des frühen 12. Jh. in der Kirche. Das ist nur eine Vermutung, denn die Familie ist erst 1151 bezeugt; nicht als Tatsache übernehmen."
     },
     {
       "id": "haus-arnsburg",

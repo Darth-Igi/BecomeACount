@@ -59,12 +59,12 @@ neues Feld (siehe unten).
 | Hanau | 9 (anerkannter Herrenstand) | edelfrei | – | Edelfreie Herren (vorher von Dorfelden), *nobilis vir* (AUB S. 103). Nach GDD zählen edelfreie Herren zum Hochadel; die Stufe 9 lautet „Graf bzw. anerkannter Herrenstand“. Der Besitz 1250 ist klein (Burg Hanau, Dorfelder Erbe); Grafenrang erst 1429 | RHB-H S. 550; AUB S. 103; GDD-Korrekturtabelle |
 | Eppstein | 9 (anerkannter Herrenstand) | edelfrei | – | Edelfrei, mit Blutgerichtsbarkeit seit dem 12. Jh., Landgerichten (Comitia Hainhausen, Mechtildshausen), Lehen von 35 Lehnsherren, Besitz in rund 400 Orten; übten schon im 13. Jh. Grafenrechte aus, Grafenrang aber erst 1505. Mehrere Mainzer Erzbischöfe aus dem Haus (Siegfried II., Siegfried III. bis 1249, Werner 1259–1284) | RHB-E S. 377–381 |
 | Isenburg | 9 (anerkannter Herrenstand) | edelfrei | – | Edelherren mit Grafentitel bis ins frühe 11. Jh., Grafenrechte im Maifeld, Vogteien über Trierer Kirchengut; Erzbischof Arnold von Trier (1242–1259) aus dem Haus. Reichsgrafenerhebung erst 1442 | RHB-I S. 704 f. |
-| Trais | 4 `ritter` | unfrei (Ministerialen) | Münzenberg (ergänzt) | Konrad Vogt von Trais 1248 unter den *milites*; Sohn Wernher 1272 Ritter. Das Vogtamt über das eigene Dorf entspricht eher Stufe 2 („Dorfvogt“) als Stufe 6. Stufe 5 (Burgmann) nur, wenn Küther 1959 die Burgmannschaft auf Münzenberg bestätigt | AUB Nr. 53, 56, S. 212; Wikipedia nach Küther (Stufe 4) |
+| Trais | 5 `burgmann` (bis 31.12.2026: 4 `ritter`) | unfrei (Ministerialen, ergänzt) | Münzenberg (ergänzt) | Konrad von Trais 1231 Burgmann in Münzenberg, die Familie insgesamt als Burgmannen bezeichnet; Konrad 1248 als Vogt unter den *milites*, Sohn Wernher 1272 Ritter. Das Vogtamt über das eigene Dorf entspricht eher Stufe 2 („Dorfvogt“) als Stufe 6 | Küther 1959, S. 46, 55; AUB Nr. 53, 56, S. 212 |
 | Arnsburg, Fulda, Reich | – | – | – | `typ` `geistlich`/`reich`, kein Stand (Antwort des Menschen zu Frage 5) | – |
 
 **Unfreiheit der Herren von Trais:** Dass der Ortsadel von Trais Ministerialen (der Münzenberger) waren, ist nicht
-einzeln belegt, aber der Normalfall für Ritter im Dienst eines Reichsministerialenhauses. `ergaenzt`, mit Küther 1959
-prüfen.
+einzeln belegt, aber der Normalfall für Ritter im Dienst eines Reichsministerialenhauses. `ergaenzt`. Küther 1959
+belegt Burgmannschaft und Dienst, äußert sich zur Unfreiheit aber nicht ausdrücklich.
 
 ## Problem für die Daten: Was heißt „Herr“?
 
@@ -108,8 +108,8 @@ verwenden (Korrekturtabelle), stattdessen „edelfrei“ bzw. „schöffenbarfre
 ## Offen
 
 1. Geleitrechte der Münzenberger: nicht nachgewiesen. Prüfen mit Löffler 1994 oder Bosl, *Die Reichsministerialität der
-   Salier und Staufer* (1950/51).
-2. Reichskämmereramt der Münzenberger im 12. Jahrhundert (Kuno I.): nur ein Münzhandelskatalog gefunden; nicht
-   verwenden, bis ein Fachbeleg vorliegt.
+   Salier und Staufer* (1950/51). Küther 1959 schweigt dazu.
+2. ~~Reichskämmereramt der Münzenberger im 12. Jahrhundert (Kuno I.)~~: erledigt (31.12.2026). Kuno ist sicher im Juni
+   1161 als Kämmerer bezeugt (Küther 1959, S. 29, 36 f.). Für 1250 folgt daraus kein Hofamt.
 3. Rechte Hanaus um 1250 (Gericht, Vogteien) nicht ermittelt; Löwenstein, *Grafschaft Hanau* (Handbuch der hessischen
    Geschichte 3, 2014) einsehen.

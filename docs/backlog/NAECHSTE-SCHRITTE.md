@@ -1,17 +1,17 @@
-# Nächste Schritte (Stand 30.12.2026)
+# Nächste Schritte (Stand 31.12.2026, Feierabend)
 
 Übergabe für die nächste Claude-Code-Sitzung. Nach Erledigung aktualisieren oder löschen.
 
 ## Stand
 
 - **Plattform:** .NET 10, Godot 4.8 (ADR 0005). Windows-Export läuft.
-- **Kern:** 237 Tests grün (lokal geprüft 23.12.). CI „sim-tests“ unter Ubuntu und Windows grün (15.12.): Prüfsummen auf Linux gleich.
+- **Kern:** 237 Tests grün (lokal geprüft 31.12., nach den Datenänderungen; Godot-Prüfsumme unverändert). CI „sim-tests“ unter Ubuntu und Windows grün (15.12.): Prüfsummen auf Linux gleich.
 - **Referenzprüfsummen:**
   - T02 (150 Jahre, Seed 42, mit Befehlen): `AAEA04BA05274737`.
   - Godot-Prüflauf `godot --headless --path game -- --tage=400 --verkauf=100`: `FAB50FE1240EA6B2`.
 - **Frontend:** Prototyp-HUD (T04) mit Fenster ausprobiert (14.12.): Spiel startet, Knöpfe funktionieren.
 - **Daten:** Wetterau 1250 (Format v1), Heimatort Trais. 9 Häuser, 13 Personen, 13 Rechte.
-- **Lokale Quellen** (`quellen-lokal/`, nicht im Repo): Baur als Text (bis 1299); LAGIS-Auszüge Trais, Gambach, Ober-Hörgern, **neu** Münzenberg, Burg Münzenberg, Eberstadt, Heuchelheim, Nieder-Hörgern, Altenburg.
+- **Lokale Quellen** (`quellen-lokal/`, nicht im Repo): Baur als Text (bis 1299); **neu** Küther 1959 (Scan und `kuether-1959-ocr.txt`; Fußnoten am Seitenbild prüfen); LAGIS-Auszüge Trais, Gambach, Ober-Hörgern, Münzenberg, Burg Münzenberg, Eberstadt, Heuchelheim, Nieder-Hörgern, Altenburg.
 
 ## Erledigt am 14.–23.12.
 
@@ -43,26 +43,31 @@ Bis `2903140` ist alles gepusht; die Commits vom 23.12. pusht der Mensch.
   `docs/design/leihe-rechtsstand.md` Abschnitt 10, `schirm` in ADR 0007 Abschnitt 4.
 - Backlog: T14 in T20 aufgegangen, T20 startbar, T21/T22/T27/T28 neu zugeschnitten.
 
+## Erledigt am 31.12.
+
+- Küther 1959 ausgewertet (`docs/historie/kuether-1959.md`), Trais-Daten berichtigt, Fragen 58–62 entschieden (`334bdfb`).
+- Fragen 40, 51, 53, 54, 55, 56 vom Menschen beantwortet.
+- Fragen 41, 48, 57, 63 geklärt und angenommen: Bauer startet als **Eigenmann der Münzenberger** ohne Wahl; keine
+  Freiheitsbedingung ab Stufe 4; neue Stufentexte 1, 3, 4, 8, 9; ebenbürtige Ehen in 2 von 3 Generationen; Zins und Besthaupt
+  teilen sich anteilig. Grundlage: `docs/historie/freiheit-und-dienst.md`, `docs/design/leihe-rechtsstand.md` Abschnitt 10.
+- Neue Fragen 64 (sim-architekt) und 65 (historiker).
+
 ## Für den Menschen
 
 ### Entscheiden (blockiert Arbeit)
 
-1. **Fragen 41, 48 (Startstand) und 40, zusammen:** Vorschlag liegt vor (Spieler wählt, Eigenmann vorausgewählt; neue
-   Texte der Stufen 1, 3, 8, 9; Lesart A). Danach G4 und G5 ins GDD. Folge: Frage 55 (königliche Erhebung).
-2. **Fragen 42, 43, 47:** Feld `titel`, Werteliste Rechtsstand, `zensual`. Blockieren mit 40 T21 und T22 (b).
-3. **Frage 52:** neue Rechtsart `schirm`, am besten vor oder mit T20. **Frage 54:** Vormundschaft als Zustand (vor T18).
-   **Frage 35:** Vertretung bei Gleichstand, blockiert T28. **Frage 7:** Pflichten an Rechten, Empfehlung C.
+1. **GDD-Übernahme:** G4 und G5 sind inhaltlich entschieden (zuerst Claude-Doc, dann `docs/GDD.md`). G1–G3 sind noch offen.
+2. **Fragen 42, 43, 47:** Feld `titel`, Werteliste Rechtsstand, `zensual`. Blockieren T21 und T22 (b).
+3. **Frage 52:** neue Rechtsart `schirm`, am besten vor oder mit T20. **Frage 35:** Vertretung bei Gleichstand, blockiert T28. **Frage 7:** Pflichten an Rechten, Empfehlung C.
 4. **Frage 18:** Ausdehnung der Region (vorläufig: nördliche Wetterau). Blockiert T29.
-5. **GDD-Vorschläge G1–G5** in `docs/design/gdd-vorschlaege.md`.
-6. **CLAUDE.md:** Besitz eintragen – `data/glossar/` historiker, `data/uebersetzungen/` ui-programmierer? Dazu „Bruch“ in
+5. **CLAUDE.md:** Besitz eintragen – `data/glossar/` historiker, `data/uebersetzungen/` ui-programmierer? Dazu „Bruch“ in
    der Kurzfassung Determinismus und im Skill `determinismus` (Anteile stehen dort noch als Promille).
 
 ### Entscheiden (blockiert nichts sofort)
 
 - **Chronik E1–E5** (`docs/design/chronik.md`, Abschnitt 12), Empfehlung: E1 kein vollständiges Protokoll, E2 Ereignisse der KI-Häuser der Region, E3 Geburt/Tod/Heirat aus `PersonState`, E4 Meldungen 1 Spieljahr / höchstens 500, E5 Endchronik automatisch. Beantwortet auch **Frage 13**.
 - **Frage 12**, Teilfrage: Bleibt eine Partie nach Inhaltsabgleich „wahre Chronik“?
-- **Fragen 34, 37, 51, 56:** Pfändung (für den Eigenmann-Start gebraucht), Heimfall ans Reich, Vorrang der
-  Ortsvogtei, Boten und Berufungsfrist.
+- **Fragen 34, 37:** Pfändung (für den Eigenmann-Start gebraucht), Heimfall ans Reich.
 - **ADR 0003, Nachtrag N1:** erst nach dem Vergleich in T30.
 
 ### Besorgen / prüfen
@@ -72,7 +77,7 @@ Bis `2903140` ist alles gepusht; die Commits vom 23.12. pusht der Mensch.
 - Löffler 1994 Band 2 (Fernleihe, noch nicht beschafft), Löwenstein 2014 – nötig für Geleit Münzenbergs und Rechte Hanaus (Frage 11).
 - T11: lokale Modelle einrichten (`docs/pipeline/LOKAL-EINRICHTEN.md`). Blockiert auch T30.
 - Weitere Literatur nach Frage 49 (Freigericht Kaichen, Kleines Kaiserrecht, Weistümer, Adamy 1895).
-- Commits vom 30.12. pushen.
+- Commits vom 30. und 31.12. pushen (`8935e01` und alle späteren fehlen laut lokalem Stand auf `origin/main`).
 
 ## Für das Team (Lead verteilt)
 
@@ -80,11 +85,14 @@ Bis `2903140` ist alles gepusht; die Commits vom 23.12. pusht der Mensch.
 |---|---|---|---|
 | 1 | **T20** Format 2 (mit T14, Bruch) oder **T25** Pflichten und Forderungen | sim-programmierer, danach qa-tester | **ja**, nacheinander, nie parallel; T25 braucht neue Referenzprüfsumme T02 |
 | 2 | **T18** ADR 0008 „Im Spiel entstehende Objekte“ | sim-architekt | **ja** (Frage 19 beantwortet) |
-| 3 | historische Fragen 34, 38, 39, 53, 57 klären | historiker | **ja**, nach OK des Menschen |
+| 3 | Nacharbeit aus `freiheit-und-dienst.md` Abschnitt 6: `rechtsstand.md` E3, `ehen_zwischen_ständen.md`, Stufen von Hanau (7), Eppstein und Isenburg (8) in `stand-der-haeuser.md` und `haeuser.json` prüfen | historiker | **ja** |
+| 3a | historische Fragen 34, 38, 39, 65 klären | historiker | **ja**, nach OK des Menschen |
+| 3b | Frage 55: Spezifikation königliche Erhebung | game-designer | **ja** |
+| 3c | Frage 64: halbe Hufen; Antworten 51 und 54 in ADR 0007/0008 übernehmen | sim-architekt | **ja**, 54 mit T18 |
 | 4 | **T26** Spielerbefehle Pflichten | sim-programmierer | nach T25 |
 | 5 | **T22 (a)**, **T23**, **T24** Daten, Glossar | historiker, ui-programmierer | nach T20 |
 | 6 | **T05/T06** Detail- und Regionalkarte, **T16** Speichern/Laden im Frontend, danach **T19** | godot-, ui-programmierer | ja |
-| 7 | **T21**, **T22 (b)** Rechtsstand | sim-programmierer, historiker | nach Fragen 40, 42, 43, 47 |
+| 7 | **T21**, **T22 (b)** Rechtsstand | sim-programmierer, historiker | nach Fragen 42, 43, 47 |
 | 8 | **T27, T28, T29** | siehe Backlog | wartet auf Fragen |
 | 9 | **T07/T08/T11** Asset-Pipeline, **T10** Prototyp-Bericht | art-director, asset-produzent, qa-tester | T11 durch den Menschen |
 | 10 | **T30** Vergleich Bauernhaus: Blender-Skript gegen Meshy | asset-produzent, art-director | nach T11 (Meshy-Bauernhaus) |
@@ -92,7 +100,7 @@ Bis `2903140` ist alles gepusht; die Commits vom 23.12. pusht der Mensch.
 
 ## Merkposten
 
-- **Einstieg nächste Sitzung:** zuerst die Fragen 41/48/40 und 52, dann T20 starten. T20 kann auch ohne Antworten beginnen.
+- **Einstieg nächste Sitzung:** T20 starten; parallel die Nacharbeit des `historiker` (Zeile 3), aber nicht gleichzeitig in `haeuser.json` (T20 migriert die Daten).
 - `rechtsstand.md` ist in zwei Punkten überholt: Besthaupt (`grundhoerigkeit-hofaemter.md` 3.7) und freier Startbauer
   (`aufstieg-und-hausrechte.md`).
 - Der Blender-MCP-Server ließ sich am 23.12. nicht verbinden („Connection closed“). Für T30 nicht nötig (Blender headless).

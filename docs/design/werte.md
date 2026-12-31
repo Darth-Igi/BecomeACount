@@ -71,9 +71,10 @@ Spielwerte, die keine Quellenwerte sind. Jede Zeile nennt Einheit, Begründung u
 | Vertragsschwelle Herrenvertrag | −200 Gunstpunkte | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | nur verfeindete Herren verweigern | – (nicht umgesetzt) |
 | Ausgleich beim Tausch eines Ehepartners | 240 Pfennig | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | gleich der Loskaufsumme `eigenmann` | – (nicht umgesetzt) |
 | Ehe ohne Zustimmung des Herrn | 48 Pfennig Buße, −50 Gunstpunkte | Regel entschieden 30.12.2026, Zahl Platzhalter (`leihe-rechtsstand.md`) | doppelte Heiratsabgabe | – (nicht umgesetzt) |
-| Startgunst des Herrn, Eigenmann / freier Bauer | +100 / 0 Gunstpunkte | Vorschlag zu Frage 41 (`leihe-rechtsstand.md`, Abschnitt 10) | gleicht die Mehrlast des Eigenmanns aus | – (nicht umgesetzt) |
-| Gunst für Aufnahme oder Ergebung / freien Dienst (Stufe 3) | 200 / 400 Gunstpunkte | Vorschlag zu Frage 41 (`leihe-rechtsstand.md`, Abschnitt 10) | nicht allein durch Zinszahlen erreichbar | – (nicht umgesetzt) |
-| Ausrüstung für freien Dienst (Stufe 3) | 480 Pfennig | Vorschlag zu Frage 41 (`leihe-rechtsstand.md`, Abschnitt 10) | zwei Pfund für Pferd und Waffen, acht Jahre Hofzins | – (nicht umgesetzt) |
+| Startgunst des Herrn, Eigenmann / freier Bauer | +100 / 0 Gunstpunkte | Regel entschieden 31.12.2026 (Frage 41), Zahl Platzhalter (`leihe-rechtsstand.md`, Abschnitt 10) | gleicht die Mehrlast des Eigenmanns aus | – (nicht umgesetzt) |
+| Gunst für Aufnahme oder Ergebung / freien Dienst (Stufe 3) | 200 / 400 Gunstpunkte | Regel entschieden 31.12.2026 (Frage 41), Zahl Platzhalter (`leihe-rechtsstand.md`, Abschnitt 10) | durch Zinszahlen allein erst nach 20 (Eigenmann) oder 40 Jahren (freier Bauer), 400 gar nicht | – (nicht umgesetzt) |
+| Ausrüstung für freien Dienst (Stufe 3) | 480 Pfennig | Regel entschieden 31.12.2026 (Frage 41), Zahl Platzhalter (`leihe-rechtsstand.md`, Abschnitt 10) | zwei Pfund für Pferd und Waffen, acht Jahre Hofzins | – (nicht umgesetzt) |
+| Ebenbürtige Ehen für Stufe 8 und 9 | 2 von 3 Generationen der Stammfolge | Regel entschieden 31.12.2026 (Frage 57), Zahl Platzhalter (`leihe-rechtsstand.md`, Abschnitt 10.7) | eine gute Heirat ist Glück, zwei sind Anerkennung | – (nicht umgesetzt) |
 | Berufungsfrist | 42 Spieltage | Vorschlag (`chronik.md`, Abschnitt 4 „Berufung“) | sechs Wochen, Reise zum Lehnsherrn | – (nicht umgesetzt) |
 | Aufbewahrung Meldungsliste | 365 Spieltage | Vorschlag (`chronik.md`) | ein Spieljahr = 12 Minuten Echtzeit, ein Zins- und Erntezyklus | – (Frontend, nicht umgesetzt) |
 | Höchstzahl Meldungsliste | 500 Meldungen | Vorschlag (`chronik.md`) | Schutz gegen Meldungsfluten | – (Frontend, nicht umgesetzt) |

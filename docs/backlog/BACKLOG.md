@@ -26,7 +26,7 @@ Der Lead verteilt die Tickets in dieser Reihenfolge; Tickets ohne gegenseitige A
 | T18 | ADR 0008 „Im Spiel entstehende Objekte“ (Häuser, Orte, Rechte mit Bezug und `amt`, Nebenlinien, erloschene Titel, Afterlehen unter geteiltem Oberrecht) | sim-architekt | Frage 19 (ja) | offen |
 | T19 | Leistung Spielstand (Budget ADR 0006, Maßnahmen N6) | sim-programmierer, qa-tester | T16 | offen |
 | T20 | Loader und Schemas Format 2 mit Migrationsskript (ADR 0007 ohne Abschnitt 6), Anteile als Bruch, Stichjahr im Spielstandkopf, dazu T14; `amt` mit `kuechenmeister` (Frage 29), bei Zustimmung `schirm` (Frage 52) | sim-programmierer, historiker | – | offen (nicht parallel zu T25: beide erhöhen `SaveFormat.Version`) |
-| T21 | Zustand: `PersonState.Rechtsstand` und Loader-Erweiterung | sim-programmierer | T20, Fragen 40, 42, 43, 47, Nachtrag zu ADR 0007 Abschnitt 6 | wartet |
+| T21 | Zustand: `PersonState.Rechtsstand` und Loader-Erweiterung | sim-programmierer | T20, Fragen 42, 43, 47, Nachtrag zu ADR 0007 Abschnitt 6 | wartet |
 | T22 | Daten auf Format 2: (a) `historischGestorben`, Reichstruchsess als `hofamt`, belegte Klostervogteien (nicht über vogtfreie Klöster wie Arnsburg); (b) Rechtsstand-Werte | historiker | (a) T20, (b) T21 | wartet |
 | T23 | Glossar-Grundtext Deutsch (Ticket T-D) | historiker | T20 | wartet |
 | T24 | Glossar englisch (Ticket T-E) | ui-programmierer | T23 | wartet |

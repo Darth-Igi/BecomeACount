@@ -45,7 +45,7 @@ Bis `2903140` ist alles gepusht; die Commits vom 23.12. pusht der Mensch.
 
 ## Erledigt am 31.12.
 
-- Küther 1959 ausgewertet (`docs/historie/kuether-1959.md`), Trais-Daten berichtigt, Fragen 58–62 entschieden (`334bdfb`).
+- Küther 1959 ausgewertet (`docs/historie/kuether-1959.md`), Trais-Daten berichtigt, Fragen 58–62 entschieden (`f55100a`).
 - Fragen 40, 51, 53, 54, 55, 56 vom Menschen beantwortet.
 - Fragen 41, 48, 57, 63 geklärt und angenommen: Bauer startet als **Eigenmann der Münzenberger** ohne Wahl; keine
   Freiheitsbedingung ab Stufe 4; neue Stufentexte 1, 3, 4, 8, 9; ebenbürtige Ehen in 2 von 3 Generationen; Zins und Besthaupt
@@ -77,7 +77,7 @@ Bis `2903140` ist alles gepusht; die Commits vom 23.12. pusht der Mensch.
 - Löffler 1994 Band 2 (Fernleihe, noch nicht beschafft), Löwenstein 2014 – nötig für Geleit Münzenbergs und Rechte Hanaus (Frage 11).
 - T11: lokale Modelle einrichten (`docs/pipeline/LOKAL-EINRICHTEN.md`). Blockiert auch T30.
 - Weitere Literatur nach Frage 49 (Freigericht Kaichen, Kleines Kaiserrecht, Weistümer, Adamy 1895).
-- Commits vom 30. und 31.12. pushen (`8935e01` und alle späteren fehlen laut lokalem Stand auf `origin/main`).
+- Commits vom 30. und 31.12. pushen (`c663934` und alle späteren fehlen laut lokalem Stand auf `origin/main`).
 
 ## Für das Team (Lead verteilt)
 
